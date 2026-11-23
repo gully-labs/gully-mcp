@@ -4,11 +4,21 @@
   "description": "Model Context Protocol server for the Gully ecosystem: read-only chain, token, contract and Gully Core data for Claude, Cursor and other MCP clients.",
   "license": "MIT",
   "type": "module",
-  "bin": { "gully-mcp": "dist/cli.js" },
+  "bin": {
+    "gully-mcp": "dist/cli.js"
+  },
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
-  "files": ["dist", "docs", "examples", "README.md", "LICENSE"],
-  "engines": { "node": ">=20" },
+  "files": [
+    "dist",
+    "docs",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
@@ -16,8 +26,17 @@
     "integration": "node scripts/integration.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build"
   },
-  "keywords": ["mcp", "model-context-protocol", "gully", "web3", "evm"],
-  "repository": { "type": "git", "url": "git+https://github.com/gully-labs/gully-mcp.git" },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "gully",
+    "web3",
+    "evm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gully-labs/gully-mcp.git"
+  },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "viem": "^2.21.0",
@@ -27,5 +46,13 @@
     "@types/node": "^22.0.0",
     "typescript": "^5.6.0",
     "vitest": "^3.0.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
   }
 }

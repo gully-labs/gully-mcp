@@ -2,7 +2,7 @@
 
 Replace `gully-mcp` with `npx -y gully-mcp` once the package is on npm. Until then run it from a checkout (`node /path/to/gully-mcp/dist/cli.js`) or the Docker image.
 
-NOTE: these formats are written from the clients' documented conventions as of 2026-11 and were NOT re-checked against the live docs by the author (the docs sites were unreachable from the build environment). Check the links before publishing:
+NOTE: only the Claude Desktop format is verified (see its heading). The Claude Code, Cursor and VS Code formats are written from the clients' documented conventions as of 2026-11 and were NOT re-checked against the live docs by the author (the docs sites were unreachable from the build environment). Check the links before publishing:
 - MCP specification: https://modelcontextprotocol.io/specification
 - Claude Desktop: https://modelcontextprotocol.io/quickstart/user
 - Claude Code: https://docs.claude.com/en/docs/claude-code/mcp
@@ -11,7 +11,7 @@ NOTE: these formats are written from the clients' documented conventions as of 2
 
 The optional key goes in the `env` block: `GULLY_API_KEY` (a Gully RPC key). Never paste it in chat.
 
-## Claude Desktop (`claude_desktop_config.json`)
+## Claude Desktop (`claude_desktop_config.json`) (VERIFIED against modelcontextprotocol.io/quickstart/user on 2026-11-23: `mcpServers`, `command`, `args`, `env`)
 
 ```json
 {

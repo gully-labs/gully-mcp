@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { encodeAbiParameters, encodeFunctionData, parseAbi } from "viem";
+import { createRunner } from "../src/index.js";
+import { loadConfig } from "../src/config.js";
 import { connect, fakeFetch, rpcRoute } from "./helpers.js";
 import { usd, thinChip, fromUnits } from "../src/format.js";
 import tokenFx from "./fixtures/token.json" with { type: "json" };
@@ -222,5 +224,23 @@ describe("key handling", () => {
     expect((indexerCall.init!.headers as Record<string, string>).authorization).toBeUndefined();
     expect(r.text).not.toContain("secret-key-123");
     await close();
+  });
+});
+
+describe('createRunner (in-process)', () => {
+  it('returns the same envelope as the server, validates input and refuses unknown tools', async () => {
+    const f = fakeFetch([(u) => (u.includes('/tokens/') ? tokenFx : undefined)]);
+    const r = createRunner(loadConfig({}), { fetch: f });
+    const ok = await r.call('get_token', { address: TOKEN });
+    const json = JSON.parse(ok.content[0]!.text);
+    expect(json).toMatchObject({ ok: true, tool: 'get_token' });
+    expect(json.data.marketCap).toBe('$10.0K MC');
+    const bad = await r.call('get_balance', { chainId: 485590, address: '0x12' });
+    expect(bad.isError).toBe(true);
+    expect(JSON.parse(bad.content[0]!.text).error.code).toBe('bad_input');
+    const unk = await r.call('send_transaction', {});
+    expect(unk.isError).toBe(true);
+    expect(r.tools.map((t) => t.name)).not.toContain('send_transaction');
+    expect(r.tools.length).toBe(16);
   });
 });

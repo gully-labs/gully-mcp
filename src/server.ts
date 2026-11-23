@@ -45,6 +45,33 @@ export async function runTool(ctx: Ctx, tool: Tool, args: unknown) {
   }
 }
 
+/** In-process runner: same tools, envelope, caps and timeouts as the servers. Read-only; no signing. */
+export interface Runner {
+  call(name: string, args?: Record<string, unknown>): Promise<ReturnType<typeof runTool> extends Promise<infer R> ? R : never>;
+  tools: { name: string; title: string; description: string }[];
+}
+
+export function createRunner(cfg?: Config, opts: { fetch?: FetchLike } = {}): Runner {
+  const config = cfg ?? loadConfig();
+  const ctx = makeCtx(config, makeHttp(config, opts.fetch));
+  const byName = new Map(TOOLS.map((t) => [t.name, t]));
+  return {
+    tools: TOOLS.map((t) => ({ name: t.name, title: t.title, description: t.description })),
+    async call(name, args = {}) {
+      const tool = byName.get(name);
+      if (!tool) {
+        return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify({ ok: false, tool: name, error: { code: 'bad_input', message: 'Unknown tool.' } }, null, 2) }] } as never;
+      }
+      // same strict schema validation the MCP server applies
+      const parsed = z.object(tool.inputSchema).safeParse(args);
+      if (!parsed.success) {
+        return { isError: true, content: [{ type: 'text' as const, text: JSON.stringify({ ok: false, tool: name, error: { code: 'bad_input', message: parsed.error.issues.map((i) => i.path.join('.') + ': ' + i.message).join('; ').slice(0, 400) } }, null, 2) }] } as never;
+      }
+      return runTool(ctx, tool, parsed.data);
+    },
+  };
+}
+
 export function createServer(opts: { config?: Config; fetch?: FetchLike } = {}): McpServer {
   const cfg = opts.config ?? loadConfig();
   const ctx = makeCtx(cfg, makeHttp(cfg, opts.fetch));
