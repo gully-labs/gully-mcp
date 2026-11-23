@@ -1,0 +1,10 @@
+{
+  "_provenance": "Synthetic fixture modelled on the Sourcify v2 /v2/contract/{chainId}/{address} response. Refresh by hand from a live answer (npm run integration).",
+  "match": "exact_match", "creationMatch": "exact_match", "runtimeMatch": "exact_match",
+  "abi": [
+    { "type": "function", "name": "totalSupply", "stateMutability": "view", "inputs": [], "outputs": [{ "name": "", "type": "uint256" }] },
+    { "type": "function", "name": "transfer", "stateMutability": "nonpayable", "inputs": [{ "name": "to", "type": "address" }, { "name": "value", "type": "uint256" }], "outputs": [{ "name": "", "type": "bool" }] }
+  ],
+  "compilation": { "name": "Tok", "compilerVersion": "0.8.26", "language": "Solidity" },
+  "sources": { "src/Tok.sol": { "content": "contract Tok {}" } }
+}

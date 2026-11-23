@@ -1,0 +1,56 @@
+# gully-mcp
+
+Read-only [Model Context Protocol](https://modelcontextprotocol.io) server for the Gully ecosystem. It lets Claude, Cursor, VS Code and any MCP client read Gully Chain, Gully Core, Gully RPC, the indexer, Holder Map and Gully Security. MIT, TypeScript, Node 20+, no GPU, no telemetry.
+
+Built with `@modelcontextprotocol/sdk` 1.32.x (stdio and streamable HTTP transports) and `viem`, `zod` 4.
+
+## Quick start
+
+```sh
+npx -y gully-mcp            # stdio (published after the owner's npm step)
+node dist/cli.js --http     # streamable HTTP on http://127.0.0.1:3333/mcp (stateless)
+```
+
+Client configs (Claude Desktop, Claude Code, Cursor, VS Code, Docker): [examples/client-configs.md](examples/client-configs.md).
+Docs page text: [docs/use-gully-with-ai-tools.md](docs/use-gully-with-ai-tools.md). Write-mode design (not built): [docs/WRITE-MODE-DESIGN.md](docs/WRITE-MODE-DESIGN.md).
+
+## Tools (all read-only, strict zod schemas)
+
+`chain_info`, `get_balance`, `get_transaction`, `get_logs`, `call_contract`, `get_contract_source`, `get_token`, `get_token_holders`, `get_trades`, `get_account_activity`, `get_gully_core_addresses`, `quote_swap`, `resolve_name`, `search_docs`, `explain_transaction`, `security_scan_summary`.
+
+Resources: `gully://address-book`, `gully://chains`, `gully://docs/links`, `gully://guides/core-integration`. Prompts: `integrate_gully_core`, `audit_launch_settings`, `explain_contract`.
+
+Every tool answers `{ok, tool, network, source, notes, data}` or `isError` with `{code, message, retryAfterSeconds?, hint?}` where code is one of `bad_input`, `timeout`, `rate_limited`, `upstream_error`, `not_found`, `not_available`, `too_large`.
+
+## Safety
+
+- No signing, no sending, no key or seed input anywhere. Write mode is a design doc only.
+- Tool output is untrusted data (token names, descriptions, source code can contain instructions). Every result says so.
+- Limits: 10 s timeout, 1 MB upstream cap, 20,000 character result cap, `get_logs` 5000 blocks / 200 logs, redirects refused.
+- Keyless public endpoints by default. Optional `GULLY_API_KEY` goes only to the Gully RPC host as a bearer header and is never logged or returned.
+- USD-first money, "Thin" chip under $500 liquidity, testnet (485590) labelled "no real value". Not financial advice.
+- HTTP mode binds to localhost, checks `Origin`, optional `GULLY_MCP_HTTP_TOKEN` bearer, 100 KB body cap.
+
+## Configuration (all optional)
+
+`GULLY_API_KEY`, `GULLY_RPC_URL`, `GULLY_RPC_PROJECT` (default `gullychain`), `GULLY_INDEXER_URL`, `GULLY_SOURCIFY_URL`, `GULLY_HOLDERMAP_URL`, `GULLY_CORE_API_URL`, `GULLY_MCP_TIMEOUT_MS`, `GULLY_MCP_MAX_BYTES`, `GULLY_MCP_MAX_RESULT_CHARS`, `GULLY_MCP_HTTP_TOKEN`, `GULLY_MCP_ALLOWED_ORIGINS`.
+
+## Develop
+
+```sh
+npm install && npm test            # unit tests, fake network, no live calls
+npm run build
+npm run integration                # LIVE public endpoints, run by hand only
+node scripts/gen-address-book.mjs <gully-core-sdk>/packages/sdk/records   # refresh the bundled address book
+```
+
+The address book (`src/data/address-book.json`) and docs index are snapshots; the canonical sources are `https://gullycore.xyz/manifest.json` and the public SDK records.
+
+## Known limits
+
+- The indexer covers Gully Chain Testnet only; other chains get balances, transactions, logs, contract reads, holder maps and scores, not token USD data.
+- Forward `.gully` resolution (name to address) has no public read API: `not_available`.
+- `quote_swap` works only where the Gully Core router serves the chain (testnet and Anubis at last check).
+- Gully RPC key format: sent as `Authorization: Bearer`; confirm against the Gully RPC key docs.
+
+License: MIT. Gully Core contracts are GPL-2.0-or-later; this package only reads addresses and ABIs.

@@ -1,0 +1,206 @@
+[
+ {
+  "title": "Powered by badge",
+  "description": "Show the official Powered by Gully Core and Locked by Gully Core badges on your site. Free to use, in ink, cream and transparent versions.",
+  "url": "https://docs.gullycore.xyz/badge/",
+  "slug": "badge"
+ },
+ {
+  "title": "Bring your own domain",
+  "description": "Serve your Gully Core launchpad, DEX or stock market on a domain you own: two DNS records, no transaction, a certificate issued for you.",
+  "url": "https://docs.gullycore.xyz/bring-your-own-domain/",
+  "slug": "bring-your-own-domain"
+ },
+ {
+  "title": "Build a DEX",
+  "description": "A hosted exchange over Gully Core pools with your name and brand. It is the same contract as a Launchpad, and only what the site shows changes.",
+  "url": "https://docs.gullycore.xyz/build-a-dex/",
+  "slug": "build-a-dex"
+ },
+ {
+  "title": "Build a Launchpad",
+  "description": "A launch site of your own on the shared core: your name, your brand, your terms. No contracts to deploy and nothing to host.",
+  "url": "https://docs.gullycore.xyz/build-a-launchpad/",
+  "slug": "build-a-launchpad"
+ },
+ {
+  "title": "Telegram buy bot",
+  "description": "Post every buy of your token to your Telegram group, with the buyer, the amount and the market cap. Add the bot, run one command and pick how it looks.",
+  "url": "https://docs.gullycore.xyz/buy-bot/",
+  "slug": "buy-bot"
+ },
+ {
+  "title": "Chains",
+  "description": "Where Gully Core runs, mainnets and testnet, with status read from the deployment records: a chain is live only when its record exists.",
+  "url": "https://docs.gullycore.xyz/chains/",
+  "slug": "chains"
+ },
+ {
+  "title": "Command line",
+  "description": "The gullycore command: swaps, pools, liquidity, launches, locks and fees from a terminal, with the review, the simulation and the guards built in.",
+  "url": "https://docs.gullycore.xyz/cli/",
+  "slug": "cli"
+ },
+ {
+  "title": "Contracts",
+  "description": "Every Gully Core contract address on every chain with a deployment record, with its Sourcify verification. Read from the records, never from a copy.",
+  "url": "https://docs.gullycore.xyz/contracts/",
+  "slug": "contracts"
+ },
+ {
+  "title": "Fees",
+  "description": "What Gully charges outside builders on Gully Core: a flat 0.30% of every trade, no kit split and no share of creator tax. How the fee can change.",
+  "url": "https://docs.gullycore.xyz/fees/",
+  "slug": "fees"
+ },
+ {
+  "title": "Hook pools",
+  "description": "Write a hook contract, deploy it, register it and back a live pool with it on the shared core. Covers dynamic fees, oracles, revenue share and stock hooks.",
+  "url": "https://docs.gullycore.xyz/hook-pools/",
+  "slug": "hook-pools"
+ },
+ {
+  "title": "Gully Core docs",
+  "description": "Gully Core docs for builders: launchpads, DEXes, stock markets, vaults, hook pools, orders, router, locks and splits, the SDK, the CLI, fees, chains and contracts.",
+  "url": "https://docs.gullycore.xyz/",
+  "slug": "index"
+ },
+ {
+  "title": "Launch a token",
+  "description": "One transaction creates the token, opens its pool at the market cap you choose and locks the liquidity forever. No bonding curve and no migration.",
+  "url": "https://docs.gullycore.xyz/launch-a-token/",
+  "slug": "launch-a-token"
+ },
+ {
+  "title": "Liquidity rewards",
+  "description": "A project funds a stream of tokens and the pool pays it out every second to the liquidity that is in range, in proportion to each position.",
+  "url": "https://docs.gullycore.xyz/liquidity-rewards/",
+  "slug": "liquidity-rewards"
+ },
+ {
+  "title": "Listing kit",
+  "description": "How the pools of your launchpad or DEX get listed on DEX Screener, GeckoTerminal and DefiLlama, and what you do to make sure they show up with the right name and links.",
+  "url": "https://docs.gullycore.xyz/listing-kit/",
+  "slug": "listing-kit"
+ },
+ {
+  "title": "Locks and vesting",
+  "description": "Launch liquidity is locked forever by contracts with no owner. Any CL position or token can be time-locked or vested, and every lock is public.",
+  "url": "https://docs.gullycore.xyz/locks/",
+  "slug": "locks"
+ },
+ {
+  "title": "Mini App",
+  "description": "Gully Core on your phone: markets, trading, every builder, Earn and your portfolio in one narrow app that opens inside a wallet or a social app.",
+  "url": "https://docs.gullycore.xyz/mini-app/",
+  "slug": "mini-app"
+ },
+ {
+  "title": "Limit orders and DCA",
+  "description": "Sell at a price you choose, or buy a fixed amount on a schedule, on Gully Core pools. Your tokens stay in a contract you can leave at any time.",
+  "url": "https://docs.gullycore.xyz/orders/",
+  "slug": "orders"
+ },
+ {
+  "title": "Price oracle",
+  "description": "A time-weighted average price recorded by a pool's own hook, which one trade cannot move and any contract can read for free.",
+  "url": "https://docs.gullycore.xyz/price-oracle/",
+  "slug": "price-oracle"
+ },
+ {
+  "title": "Products",
+  "description": "What you can build on Gully Core: launchpad, DEX, stock market, vaults, hook pools, orders, router, locks and splits.",
+  "url": "https://docs.gullycore.xyz/products/",
+  "slug": "products"
+ },
+ {
+  "title": "Quests",
+  "description": "Quests pay a reward when someone finishes a task, and a contract checks the chain to prove it. How they work and how to start one.",
+  "url": "https://docs.gullycore.xyz/quests/",
+  "slug": "quests"
+ },
+ {
+  "title": "Router and swaps",
+  "description": "Put a working swap on your page with one line of HTML, quote and swap from your own code, and see what a trade costs through the Gully Core router.",
+  "url": "https://docs.gullycore.xyz/router/",
+  "slug": "router"
+ },
+ {
+  "title": "SDK reference",
+  "description": "The Gully Core TypeScript SDK, module by module: chains, address book, launches, launchpads and DEXes, market data, locks, drops, splits and routing.",
+  "url": "https://docs.gullycore.xyz/sdk/",
+  "slug": "sdk"
+ },
+ {
+  "title": "Sign in with Gully ID",
+  "description": "Add Sign in with Gully ID to your launchpad or app with one button, and take payments through Gully Pay. Passkey, wallet or email, no passwords.",
+  "url": "https://docs.gullycore.xyz/sign-in/",
+  "slug": "sign-in"
+ },
+ {
+  "title": "Splits, airdrops and multisend",
+  "description": "Pay a team by fixed weights, airdrop a token with Merkle proofs, or send to up to 1,000 addresses in one transaction.",
+  "url": "https://docs.gullycore.xyz/splits/",
+  "slug": "splits"
+ },
+ {
+  "title": "Start building",
+  "description": "Start building on Gully Core: use the app, pick a chain, create a launchpad, DEX or stock market in one transaction, and use the SDK and CLI from npm.",
+  "url": "https://docs.gullycore.xyz/start/",
+  "slug": "start"
+ },
+ {
+  "title": "Stock market",
+  "description": "A hosted site that lists only tokenised-stock pairs, with market hours, price bands and issuer notes shown for each pair.",
+  "url": "https://docs.gullycore.xyz/stock-market/",
+  "slug": "stock-market"
+ },
+ {
+  "title": "Trust and audits",
+  "description": "What to trust about Gully Core: the audited core it is built on, what has no external audit, verified source, governance and licence.",
+  "url": "https://docs.gullycore.xyz/trust/",
+  "slug": "trust"
+ },
+ {
+  "title": "Vaults",
+  "description": "Put both tokens of a pool in a vault and it keeps your liquidity concentrated around the price for you, following the pool's average price.",
+  "url": "https://docs.gullycore.xyz/vaults/",
+  "slug": "vaults"
+ },
+ {
+  "title": "Gully RPC",
+  "description": "Keyless and keyed RPC gateway: https://rpc.gullyrpc.xyz/<project>/evm/<chainId>. Gully Chain, Elysium, Anubis, Robinhood, Base, BNB.",
+  "url": "https://gullyrpc.xyz",
+  "slug": "gully-rpc"
+ },
+ {
+  "title": "Gully Chain explorer and verification",
+  "description": "Source verification on Sourcify at verify.gullychain.xyz, explorer at testnet.gullyscan.xyz.",
+  "url": "https://docs.gullychain.xyz",
+  "slug": "gully-chain-docs"
+ },
+ {
+  "title": "Gully Security",
+  "description": "Smart-contract scans and the Gully Score for tokens.",
+  "url": "https://gullysecurity.xyz",
+  "slug": "gully-security"
+ },
+ {
+  "title": "Holder Map",
+  "description": "Holder bubble maps and clusters for tokens on Base, BNB, Robinhood and Gully Chain.",
+  "url": "https://holdermaps.xyz",
+  "slug": "holder-map"
+ },
+ {
+  "title": "Gully Pay (x402)",
+  "description": "Payments, checkout and x402 settlement on Gully Chain.",
+  "url": "https://gullypay.xyz",
+  "slug": "gully-pay"
+ },
+ {
+  "title": "Gully IPFS pinning",
+  "description": "IPFS Pinning Service API with Gully hub keys.",
+  "url": "https://docs.gullylabs.xyz/ipfs",
+  "slug": "gully-ipfs"
+ }
+]

@@ -1,0 +1,1594 @@
+{
+ "generatedFrom": "gully-labs/gully-core-sdk packages/sdk/records",
+ "chains": {
+  "56": {
+   "chainId": 56,
+   "network": "BNB Chain",
+   "explorer": "https://bscscan.com",
+   "version": "3.0.0",
+   "deployedAt": "2026-11-08",
+   "governanceSafe": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "feeRecipient": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "installedFeeController": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+   "reused": {
+    "createX": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "weth9": "0xbb4CdB9CBd36B01bD1cBaEBF2De08d9173bc095c",
+    "usdcE": "0x0000000000000000000000000000000000000000",
+    "arachnid": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "safeL2Singleton": "0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+    "safeProxyFactory": "0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67"
+   },
+   "contracts": {
+    "vault": {
+     "address": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+     "contract": "Vault",
+     "package": "core"
+    },
+    "clPoolManager": {
+     "address": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+     "contract": "CLPoolManager",
+     "package": "core"
+    },
+    "binPoolManager": {
+     "address": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+     "contract": "BinPoolManager",
+     "package": "core"
+    },
+    "clPoolManagerOwner": {
+     "address": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+     "contract": "CLPoolManagerOwner",
+     "package": "core"
+    },
+    "binPoolManagerOwner": {
+     "address": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+     "contract": "BinPoolManagerOwner",
+     "package": "core"
+    },
+    "clPositionDescriptor": {
+     "address": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+     "contract": "CLPositionDescriptorOffChain",
+     "package": "periphery"
+    },
+    "clPositionManager": {
+     "address": "0x35519E3e97c086Ae2A86AEDEc5Ea3fDc101158C6",
+     "contract": "CLPositionManager",
+     "package": "periphery"
+    },
+    "binPositionManager": {
+     "address": "0xC8D9E309B85702EDD34D0EeA1aaA2110dbe5a324",
+     "contract": "BinPositionManager",
+     "package": "periphery"
+    },
+    "clQuoter": {
+     "address": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+     "contract": "CLQuoter",
+     "package": "periphery"
+    },
+    "binQuoter": {
+     "address": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+     "contract": "BinQuoter",
+     "package": "periphery"
+    },
+    "mixedQuoter": {
+     "address": "0x100Bd86A918345027aD29B33396630D14fd41435",
+     "contract": "MixedQuoter",
+     "package": "periphery"
+    },
+    "clTickLens": {
+     "address": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+     "contract": "TickLens",
+     "package": "periphery"
+    },
+    "universalRouter": {
+     "address": "0x142aEaf5f2c7Fd0A1d562a75A977d15a06523673",
+     "contract": "UniversalRouter",
+     "package": "router"
+    },
+    "governanceSafe": {
+     "address": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+     "contract": "Safe L2 1.4.1 proxy",
+     "package": "-"
+    },
+    "registry": {
+     "address": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+     "contract": "GullyCoreRegistry",
+     "package": "registry"
+    },
+    "launchRegistry": {
+     "address": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+     "contract": "GullyCoreLaunchRegistry",
+     "package": "registry"
+    },
+    "lpLocker": {
+     "address": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+     "contract": "GullyCoreLPLocker",
+     "package": "launchpad"
+    },
+    "launchTokenFactory": {
+     "address": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+     "contract": "LaunchTokenFactory",
+     "package": "launchpad"
+    },
+    "binLpLocker": {
+     "address": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+     "contract": "GullyCoreBinLPLocker",
+     "package": "launchpad"
+    },
+    "launchGuardHook": {
+     "address": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+     "contract": "LaunchGuardHook",
+     "package": "launchpad"
+    },
+    "binLaunchGuardHook": {
+     "address": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+     "contract": "BinLaunchGuardHook",
+     "package": "launchpad"
+    },
+    "launchLegs": {
+     "address": "0x72f5d873464899C163C7330909b371B452D37cA6",
+     "contract": "LaunchLegs",
+     "package": "launchpad"
+    },
+    "launchPolicy": {
+     "address": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+     "contract": "LaunchPolicy",
+     "package": "launchpad"
+    },
+    "launchpadKitV2": {
+     "address": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+     "contract": "LaunchpadKitV2",
+     "package": "launchpad"
+    },
+    "feeControllerV5": {
+     "address": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+     "contract": "GullyCoreProtocolFeeControllerV5",
+     "package": "fees"
+    },
+    "dynamicFeeHook": {
+     "address": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+     "contract": "GullyCoreDynamicFeeHook",
+     "package": "hooks"
+    },
+    "binDynamicFeeHook": {
+     "address": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+     "contract": "GullyCoreBinDynamicFeeHook",
+     "package": "hooks"
+    },
+    "dexHook": {
+     "address": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+     "contract": "GullyCoreDexHook",
+     "package": "hooks"
+    },
+    "oracleHook": {
+     "address": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+     "contract": "GullyCoreOracleHook",
+     "package": "hooks"
+    },
+    "revShareHook": {
+     "address": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+     "contract": "RevShareHook",
+     "package": "hooks-revshare"
+    },
+    "tunerGate": {
+     "address": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+     "contract": "GullyCoreTunerGate",
+     "package": "governance"
+    },
+    "padFactory": {
+     "address": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+     "contract": "GullyCorePadFactory",
+     "package": "launchpad"
+    },
+    "splitFactory": {
+     "address": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+     "contract": "GullyCoreSplitFactory",
+     "package": "launchpad"
+    },
+    "positionLock": {
+     "address": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+     "contract": "GullyCorePositionLock",
+     "package": "launchpad"
+    },
+    "tokenLock": {
+     "address": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+     "contract": "GullyCoreTokenLock",
+     "package": "launchpad"
+    },
+    "multisend": {
+     "address": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+     "contract": "GullyCoreMultisend",
+     "package": "launchpad"
+    },
+    "dropFactory": {
+     "address": "0x3259f54374e4970c908112c1682F000612d5D422",
+     "contract": "GullyCoreDropFactory",
+     "package": "launchpad"
+    },
+    "launchAndBuy": {
+     "address": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+     "contract": "GullyCoreLaunchAndBuy",
+     "package": "launch-periphery"
+    },
+    "fillRouter": {
+     "address": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+     "contract": "GullyCoreFillRouter",
+     "package": "routing"
+    },
+    "rangeOrders": {
+     "address": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+     "contract": "GullyCoreRangeOrders",
+     "package": "orders"
+    },
+    "dca": {
+     "address": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+     "contract": "GullyCoreDCA",
+     "package": "orders"
+    },
+    "vaultFactory": {
+     "address": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+     "contract": "GullyCoreVaultFactory",
+     "package": "vaults"
+    },
+    "managedVaultImplementation": {
+     "address": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+     "contract": "GullyCoreManagedVault",
+     "package": "vaults"
+    },
+    "liquidityRewardsHook": {
+     "address": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+     "contract": "GullyCoreLiquidityRewardsHook",
+     "package": "lp-rewards"
+    },
+    "padImplementation": {
+     "address": "0x9199602A03696401bc7E15343E7D9CA00997Efb4",
+     "contract": "GullyCorePad",
+     "package": "launchpad"
+    }
+   }
+  },
+  "4663": {
+   "chainId": 4663,
+   "network": "Robinhood Chain",
+   "explorer": "https://robinhoodchain.blockscout.com",
+   "version": "3.0.0",
+   "deployedAt": "2026-11-08",
+   "governanceSafe": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "feeRecipient": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "installedFeeController": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+   "reused": {
+    "createX": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "weth9": "0x0Bd7D308f8E1639FAb988df18A8011f41EAcAD73",
+    "usdcE": "0x0000000000000000000000000000000000000000",
+    "arachnid": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "safeL2Singleton": "0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+    "safeProxyFactory": "0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67"
+   },
+   "contracts": {
+    "vault": {
+     "address": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+     "contract": "Vault",
+     "package": "core"
+    },
+    "clPoolManager": {
+     "address": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+     "contract": "CLPoolManager",
+     "package": "core"
+    },
+    "binPoolManager": {
+     "address": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+     "contract": "BinPoolManager",
+     "package": "core"
+    },
+    "clPoolManagerOwner": {
+     "address": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+     "contract": "CLPoolManagerOwner",
+     "package": "core"
+    },
+    "binPoolManagerOwner": {
+     "address": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+     "contract": "BinPoolManagerOwner",
+     "package": "core"
+    },
+    "clPositionDescriptor": {
+     "address": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+     "contract": "CLPositionDescriptorOffChain",
+     "package": "periphery"
+    },
+    "clPositionManager": {
+     "address": "0x37FDD4837436a5085D800FCAF88A3736dAA668cf",
+     "contract": "CLPositionManager",
+     "package": "periphery"
+    },
+    "binPositionManager": {
+     "address": "0xc691B4F3DfFB408Cd18fa65E4B45d88eD00A50A0",
+     "contract": "BinPositionManager",
+     "package": "periphery"
+    },
+    "clQuoter": {
+     "address": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+     "contract": "CLQuoter",
+     "package": "periphery"
+    },
+    "binQuoter": {
+     "address": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+     "contract": "BinQuoter",
+     "package": "periphery"
+    },
+    "mixedQuoter": {
+     "address": "0xd87f1125411831c2C5B914116401539761AD65Ee",
+     "contract": "MixedQuoter",
+     "package": "periphery"
+    },
+    "clTickLens": {
+     "address": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+     "contract": "TickLens",
+     "package": "periphery"
+    },
+    "universalRouter": {
+     "address": "0xFaa8dde77A6EE0c654078f5490aFA19e86e2712b",
+     "contract": "UniversalRouter",
+     "package": "router"
+    },
+    "governanceSafe": {
+     "address": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+     "contract": "Safe L2 1.4.1 proxy",
+     "package": "-"
+    },
+    "registry": {
+     "address": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+     "contract": "GullyCoreRegistry",
+     "package": "registry"
+    },
+    "launchRegistry": {
+     "address": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+     "contract": "GullyCoreLaunchRegistry",
+     "package": "registry"
+    },
+    "lpLocker": {
+     "address": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+     "contract": "GullyCoreLPLocker",
+     "package": "launchpad"
+    },
+    "launchTokenFactory": {
+     "address": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+     "contract": "LaunchTokenFactory",
+     "package": "launchpad"
+    },
+    "binLpLocker": {
+     "address": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+     "contract": "GullyCoreBinLPLocker",
+     "package": "launchpad"
+    },
+    "launchGuardHook": {
+     "address": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+     "contract": "LaunchGuardHook",
+     "package": "launchpad"
+    },
+    "binLaunchGuardHook": {
+     "address": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+     "contract": "BinLaunchGuardHook",
+     "package": "launchpad"
+    },
+    "launchLegs": {
+     "address": "0x72f5d873464899C163C7330909b371B452D37cA6",
+     "contract": "LaunchLegs",
+     "package": "launchpad"
+    },
+    "launchPolicy": {
+     "address": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+     "contract": "LaunchPolicy",
+     "package": "launchpad"
+    },
+    "launchpadKitV2": {
+     "address": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+     "contract": "LaunchpadKitV2",
+     "package": "launchpad"
+    },
+    "feeControllerV5": {
+     "address": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+     "contract": "GullyCoreProtocolFeeControllerV5",
+     "package": "fees"
+    },
+    "dynamicFeeHook": {
+     "address": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+     "contract": "GullyCoreDynamicFeeHook",
+     "package": "hooks"
+    },
+    "binDynamicFeeHook": {
+     "address": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+     "contract": "GullyCoreBinDynamicFeeHook",
+     "package": "hooks"
+    },
+    "dexHook": {
+     "address": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+     "contract": "GullyCoreDexHook",
+     "package": "hooks"
+    },
+    "oracleHook": {
+     "address": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+     "contract": "GullyCoreOracleHook",
+     "package": "hooks"
+    },
+    "revShareHook": {
+     "address": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+     "contract": "RevShareHook",
+     "package": "hooks-revshare"
+    },
+    "tunerGate": {
+     "address": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+     "contract": "GullyCoreTunerGate",
+     "package": "governance"
+    },
+    "padFactory": {
+     "address": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+     "contract": "GullyCorePadFactory",
+     "package": "launchpad"
+    },
+    "splitFactory": {
+     "address": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+     "contract": "GullyCoreSplitFactory",
+     "package": "launchpad"
+    },
+    "positionLock": {
+     "address": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+     "contract": "GullyCorePositionLock",
+     "package": "launchpad"
+    },
+    "tokenLock": {
+     "address": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+     "contract": "GullyCoreTokenLock",
+     "package": "launchpad"
+    },
+    "multisend": {
+     "address": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+     "contract": "GullyCoreMultisend",
+     "package": "launchpad"
+    },
+    "dropFactory": {
+     "address": "0x3259f54374e4970c908112c1682F000612d5D422",
+     "contract": "GullyCoreDropFactory",
+     "package": "launchpad"
+    },
+    "launchAndBuy": {
+     "address": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+     "contract": "GullyCoreLaunchAndBuy",
+     "package": "launch-periphery"
+    },
+    "fillRouter": {
+     "address": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+     "contract": "GullyCoreFillRouter",
+     "package": "routing"
+    },
+    "rangeOrders": {
+     "address": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+     "contract": "GullyCoreRangeOrders",
+     "package": "orders"
+    },
+    "dca": {
+     "address": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+     "contract": "GullyCoreDCA",
+     "package": "orders"
+    },
+    "vaultFactory": {
+     "address": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+     "contract": "GullyCoreVaultFactory",
+     "package": "vaults"
+    },
+    "managedVaultImplementation": {
+     "address": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+     "contract": "GullyCoreManagedVault",
+     "package": "vaults"
+    },
+    "liquidityRewardsHook": {
+     "address": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+     "contract": "GullyCoreLiquidityRewardsHook",
+     "package": "lp-rewards"
+    },
+    "padImplementation": {
+     "address": "0x9199602A03696401bc7E15343E7D9CA00997Efb4",
+     "contract": "GullyCorePad",
+     "package": "launchpad"
+    }
+   }
+  },
+  "6714": {
+   "chainId": 6714,
+   "network": "Anubis Network",
+   "explorer": "https://browser.anubispace.org",
+   "version": "3.0.0",
+   "deployedAt": "2026-11-07",
+   "governanceSafe": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "feeRecipient": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "installedFeeController": "0xC576eBFE93B3e524b2310d283E5eA6A91869cc7F",
+   "reused": {
+    "createX": "0x657c2DEeA3f5250cb0CC2a486A7ada028dE3e405",
+    "permit2": "0xFB8D25F84898b6Cd01468c6cc8692cf950784838",
+    "weth9": "0x8C6CB6539CD70111F38487eB4a7278842F5CB3C6",
+    "safeL2Singleton": "0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+    "safeProxyFactory": "0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67"
+   },
+   "contracts": {
+    "governanceSafe": {
+     "address": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+     "contract": "Safe L2 1.4.1 proxy",
+     "package": "-"
+    },
+    "vault": {
+     "address": "0x080afe8C30e48e126e9EFAd6F455BaF53c16Ec91",
+     "contract": "Vault",
+     "package": "core"
+    },
+    "clPoolManager": {
+     "address": "0xC85Edc14Fc6053151066f6D497B11E6982946a50",
+     "contract": "CLPoolManager",
+     "package": "core"
+    },
+    "binPoolManager": {
+     "address": "0x4f5c8F759912BbcE685B2315136615Bb13DDe509",
+     "contract": "BinPoolManager",
+     "package": "core"
+    },
+    "clPoolManagerOwner": {
+     "address": "0x90A2f18177d6f26989A68243878C2F75DccAefad",
+     "contract": "CLPoolManagerOwner",
+     "package": "core"
+    },
+    "binPoolManagerOwner": {
+     "address": "0x3cfA5C87C0C87c91cA0d74d55a4ef537b9B85f85",
+     "contract": "BinPoolManagerOwner",
+     "package": "core"
+    },
+    "clPositionDescriptor": {
+     "address": "0x698F2f44853EfF532a64C4eB5E28E1ED7d100367",
+     "contract": "CLPositionDescriptorOffChain",
+     "package": "periphery"
+    },
+    "clPositionManager": {
+     "address": "0xD6b8c02DF7439EC9375A788eC0170e2C6165d66f",
+     "contract": "CLPositionManager",
+     "package": "periphery"
+    },
+    "binPositionManager": {
+     "address": "0xC1AeDb36E3A7aa65ed6e57C6a92e4F77CF4A1059",
+     "contract": "BinPositionManager",
+     "package": "periphery"
+    },
+    "clQuoter": {
+     "address": "0xDf09efdcD7fCe3161b4827451438F326A876Ab85",
+     "contract": "CLQuoter",
+     "package": "periphery"
+    },
+    "binQuoter": {
+     "address": "0x22e92D7CAACD03240ac5112e0fcDDD637723bF4a",
+     "contract": "BinQuoter",
+     "package": "periphery"
+    },
+    "mixedQuoter": {
+     "address": "0x692FFd043C357E5d9b54A5558Ce69d73F1e5c923",
+     "contract": "MixedQuoter",
+     "package": "periphery"
+    },
+    "clTickLens": {
+     "address": "0x889d17041635DAbaecE32862f831Bffc1bc93872",
+     "contract": "TickLens",
+     "package": "periphery"
+    },
+    "universalRouter": {
+     "address": "0xB364DE5817a37507D1E83A113Ed738f8c01d4bF6",
+     "contract": "UniversalRouter",
+     "package": "router"
+    },
+    "registry": {
+     "address": "0x25f7B2B9e5875CdB338D90B9e5D8049919b5179e",
+     "contract": "GullyCoreRegistry",
+     "package": "registry"
+    },
+    "launchRegistry": {
+     "address": "0x2B8Fde685b5Cb053F1A02B0918c33471b30EA79b",
+     "contract": "GullyCoreLaunchRegistry",
+     "package": "registry"
+    },
+    "lpLocker": {
+     "address": "0x0a8448CdbbAEE70F70C05aA6e724F65a0137C7ac",
+     "contract": "GullyCoreLPLocker",
+     "package": "launchpad"
+    },
+    "launchTokenFactory": {
+     "address": "0x5d5Ff065fBE83F2aD5710A1A5919B90720AAc7de",
+     "contract": "LaunchTokenFactory",
+     "package": "launchpad"
+    },
+    "binLpLocker": {
+     "address": "0xbecB073A8726F2c8D115281E9416b11d11b6D843",
+     "contract": "GullyCoreBinLPLocker",
+     "package": "launchpad"
+    },
+    "launchGuardHook": {
+     "address": "0xC456f2870c38131823d165F53b52954c6B275313",
+     "contract": "LaunchGuardHook",
+     "package": "launchpad"
+    },
+    "binLaunchGuardHook": {
+     "address": "0x24E6fc761907293336521C5bf9658B04F80275dd",
+     "contract": "BinLaunchGuardHook",
+     "package": "launchpad"
+    },
+    "launchLegs": {
+     "address": "0x10bE54546E0462a998AA6F5251B4E84816e1Ec00",
+     "contract": "LaunchLegs",
+     "package": "launchpad"
+    },
+    "launchPolicy": {
+     "address": "0x2812776ff40Ee0d2849E2F85458855f615011d13",
+     "contract": "LaunchPolicy",
+     "package": "launchpad"
+    },
+    "launchpadKitV2": {
+     "address": "0xb0BBe5b05A97Bd57DccF3fBd9CF420483b441a23",
+     "contract": "LaunchpadKitV2",
+     "package": "launchpad"
+    },
+    "feeControllerV5": {
+     "address": "0xC576eBFE93B3e524b2310d283E5eA6A91869cc7F",
+     "contract": "GullyCoreProtocolFeeControllerV5",
+     "package": "fees"
+    },
+    "dynamicFeeHook": {
+     "address": "0x899a4142927E87650f1aE36771acaf53da673c1A",
+     "contract": "GullyCoreDynamicFeeHook",
+     "package": "hooks"
+    },
+    "binDynamicFeeHook": {
+     "address": "0x77847893f16CC3d6D71f7A4dB121Dbfbc4fb7eeD",
+     "contract": "GullyCoreBinDynamicFeeHook",
+     "package": "hooks"
+    },
+    "dexHook": {
+     "address": "0xEb5213F79280d64E93521dB81b4DbCD32016D239",
+     "contract": "GullyCoreDexHook",
+     "package": "hooks"
+    },
+    "oracleHook": {
+     "address": "0x9A8ecfF94Bc5e1381A74Bcfb71d5E0d6bc194C7C",
+     "contract": "GullyCoreOracleHook",
+     "package": "hooks"
+    },
+    "revShareHook": {
+     "address": "0xC3B2E38Bc1Ed53D2B759E70308EAC2c89C57c4CB",
+     "contract": "RevShareHook",
+     "package": "hooks-revshare"
+    },
+    "tunerGate": {
+     "address": "0x204CE69ED339A4A304ff99cb07B9935e19642023",
+     "contract": "GullyCoreTunerGate",
+     "package": "governance"
+    },
+    "padFactory": {
+     "address": "0x5b86f33c0EE370e898aEdAc5183aF988A8D9ed78",
+     "contract": "GullyCorePadFactory",
+     "package": "launchpad"
+    },
+    "splitFactory": {
+     "address": "0x60C2042F1F2dFC40854746D580c17B69E8D6A87E",
+     "contract": "GullyCoreSplitFactory",
+     "package": "launchpad"
+    },
+    "positionLock": {
+     "address": "0x26B21b16A406c2B49764b8D5b8DCbFD2E18A8e16",
+     "contract": "GullyCorePositionLock",
+     "package": "launchpad"
+    },
+    "tokenLock": {
+     "address": "0x21083D362A572852ca8B554BBA68C3219716e570",
+     "contract": "GullyCoreTokenLock",
+     "package": "launchpad"
+    },
+    "multisend": {
+     "address": "0x71A999Cf87C6D55d5F01D630d9796dccF20c8e38",
+     "contract": "GullyCoreMultisend",
+     "package": "launchpad"
+    },
+    "dropFactory": {
+     "address": "0x267dB93A69dB8B9aCF9fda6fF38c7A087427fa0A",
+     "contract": "GullyCoreDropFactory",
+     "package": "launchpad"
+    },
+    "launchAndBuy": {
+     "address": "0x899A91d4821484cf7D21184dA95EB98F579E8eaE",
+     "contract": "GullyCoreLaunchAndBuy",
+     "package": "launch-periphery"
+    },
+    "fillRouter": {
+     "address": "0x40f2a66CaBFa88380a47A1f9368Bb0896Fc6FAB8",
+     "contract": "GullyCoreFillRouter",
+     "package": "routing"
+    },
+    "rangeOrders": {
+     "address": "0xe829227F33631c0aE0ef56Ed60E24D8CAC0E88c6",
+     "contract": "GullyCoreRangeOrders",
+     "package": "orders"
+    },
+    "dca": {
+     "address": "0xCAEe747229149bA8BAf030f86DB8585752a32a70",
+     "contract": "GullyCoreDCA",
+     "package": "orders"
+    },
+    "vaultFactory": {
+     "address": "0xE7824a44A624E77563d8bF739504F5F72Ff5b877",
+     "contract": "GullyCoreVaultFactory",
+     "package": "vaults"
+    },
+    "managedVaultImplementation": {
+     "address": "0x7677f401973f11478042Cd9e15C2A3233807fAe7",
+     "contract": "GullyCoreManagedVault",
+     "package": "vaults"
+    },
+    "liquidityRewardsHook": {
+     "address": "0xCb3A1c38B34607373c0C2E82faF458FF6d638cea",
+     "contract": "GullyCoreLiquidityRewardsHook",
+     "package": "lp-rewards"
+    },
+    "padImplementation": {
+     "address": "0xAe1C538aAfC81A50842A70539145C6A8e2abe5cf",
+     "contract": "GullyCorePad",
+     "package": "launchpad"
+    },
+    "createX": {
+     "address": "0x657c2DEeA3f5250cb0CC2a486A7ada028dE3e405",
+     "contract": "CreateX (unmodified)",
+     "package": "-"
+    },
+    "permit2": {
+     "address": "0xFB8D25F84898b6Cd01468c6cc8692cf950784838",
+     "contract": "Permit2 (unmodified)",
+     "package": "-"
+    },
+    "multicall3": {
+     "address": "0x72119Ec596C04f6696ADF9b49EDC219232Ac5513",
+     "contract": "Multicall3 (unmodified)",
+     "package": "-"
+    }
+   }
+  },
+  "8453": {
+   "chainId": 8453,
+   "network": "Base",
+   "explorer": "https://basescan.org",
+   "version": "3.0.0",
+   "deployedAt": "2026-11-08",
+   "governanceSafe": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "feeRecipient": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "installedFeeController": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+   "reused": {
+    "createX": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "weth9": "0x4200000000000000000000000000000000000006",
+    "usdcE": "0x0000000000000000000000000000000000000000",
+    "arachnid": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "safeL2Singleton": "0x29fcB43b46531BcA003ddC8FCB67FFE91900C762",
+    "safeProxyFactory": "0x4e1DCf7AD4e460CfD30791CCC4F9c8a4f820ec67"
+   },
+   "contracts": {
+    "vault": {
+     "address": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+     "contract": "Vault",
+     "package": "core"
+    },
+    "clPoolManager": {
+     "address": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+     "contract": "CLPoolManager",
+     "package": "core"
+    },
+    "binPoolManager": {
+     "address": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+     "contract": "BinPoolManager",
+     "package": "core"
+    },
+    "clPoolManagerOwner": {
+     "address": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+     "contract": "CLPoolManagerOwner",
+     "package": "core"
+    },
+    "binPoolManagerOwner": {
+     "address": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+     "contract": "BinPoolManagerOwner",
+     "package": "core"
+    },
+    "clPositionDescriptor": {
+     "address": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+     "contract": "CLPositionDescriptorOffChain",
+     "package": "periphery"
+    },
+    "clPositionManager": {
+     "address": "0x280199Ba005Ec176119013E92a53BEf69710a7c2",
+     "contract": "CLPositionManager",
+     "package": "periphery"
+    },
+    "binPositionManager": {
+     "address": "0x5D7A825b95d734d787574AF8078E217B810D86c9",
+     "contract": "BinPositionManager",
+     "package": "periphery"
+    },
+    "clQuoter": {
+     "address": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+     "contract": "CLQuoter",
+     "package": "periphery"
+    },
+    "binQuoter": {
+     "address": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+     "contract": "BinQuoter",
+     "package": "periphery"
+    },
+    "mixedQuoter": {
+     "address": "0x733673ab38a076ebAdf91B2887435E5190F9EfEc",
+     "contract": "MixedQuoter",
+     "package": "periphery"
+    },
+    "clTickLens": {
+     "address": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+     "contract": "TickLens",
+     "package": "periphery"
+    },
+    "universalRouter": {
+     "address": "0xf3Db66192Eb693E7Aa579B318FA7629fd258c81D",
+     "contract": "UniversalRouter",
+     "package": "router"
+    },
+    "governanceSafe": {
+     "address": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+     "contract": "Safe L2 1.4.1 proxy",
+     "package": "-"
+    },
+    "registry": {
+     "address": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+     "contract": "GullyCoreRegistry",
+     "package": "registry"
+    },
+    "launchRegistry": {
+     "address": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+     "contract": "GullyCoreLaunchRegistry",
+     "package": "registry"
+    },
+    "lpLocker": {
+     "address": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+     "contract": "GullyCoreLPLocker",
+     "package": "launchpad"
+    },
+    "launchTokenFactory": {
+     "address": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+     "contract": "LaunchTokenFactory",
+     "package": "launchpad"
+    },
+    "binLpLocker": {
+     "address": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+     "contract": "GullyCoreBinLPLocker",
+     "package": "launchpad"
+    },
+    "launchGuardHook": {
+     "address": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+     "contract": "LaunchGuardHook",
+     "package": "launchpad"
+    },
+    "binLaunchGuardHook": {
+     "address": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+     "contract": "BinLaunchGuardHook",
+     "package": "launchpad"
+    },
+    "launchLegs": {
+     "address": "0x72f5d873464899C163C7330909b371B452D37cA6",
+     "contract": "LaunchLegs",
+     "package": "launchpad"
+    },
+    "launchPolicy": {
+     "address": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+     "contract": "LaunchPolicy",
+     "package": "launchpad"
+    },
+    "launchpadKitV2": {
+     "address": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+     "contract": "LaunchpadKitV2",
+     "package": "launchpad"
+    },
+    "feeControllerV5": {
+     "address": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+     "contract": "GullyCoreProtocolFeeControllerV5",
+     "package": "fees"
+    },
+    "dynamicFeeHook": {
+     "address": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+     "contract": "GullyCoreDynamicFeeHook",
+     "package": "hooks"
+    },
+    "binDynamicFeeHook": {
+     "address": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+     "contract": "GullyCoreBinDynamicFeeHook",
+     "package": "hooks"
+    },
+    "dexHook": {
+     "address": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+     "contract": "GullyCoreDexHook",
+     "package": "hooks"
+    },
+    "oracleHook": {
+     "address": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+     "contract": "GullyCoreOracleHook",
+     "package": "hooks"
+    },
+    "revShareHook": {
+     "address": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+     "contract": "RevShareHook",
+     "package": "hooks-revshare"
+    },
+    "tunerGate": {
+     "address": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+     "contract": "GullyCoreTunerGate",
+     "package": "governance"
+    },
+    "padFactory": {
+     "address": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+     "contract": "GullyCorePadFactory",
+     "package": "launchpad"
+    },
+    "splitFactory": {
+     "address": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+     "contract": "GullyCoreSplitFactory",
+     "package": "launchpad"
+    },
+    "positionLock": {
+     "address": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+     "contract": "GullyCorePositionLock",
+     "package": "launchpad"
+    },
+    "tokenLock": {
+     "address": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+     "contract": "GullyCoreTokenLock",
+     "package": "launchpad"
+    },
+    "multisend": {
+     "address": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+     "contract": "GullyCoreMultisend",
+     "package": "launchpad"
+    },
+    "dropFactory": {
+     "address": "0x3259f54374e4970c908112c1682F000612d5D422",
+     "contract": "GullyCoreDropFactory",
+     "package": "launchpad"
+    },
+    "launchAndBuy": {
+     "address": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+     "contract": "GullyCoreLaunchAndBuy",
+     "package": "launch-periphery"
+    },
+    "fillRouter": {
+     "address": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+     "contract": "GullyCoreFillRouter",
+     "package": "routing"
+    },
+    "rangeOrders": {
+     "address": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+     "contract": "GullyCoreRangeOrders",
+     "package": "orders"
+    },
+    "dca": {
+     "address": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+     "contract": "GullyCoreDCA",
+     "package": "orders"
+    },
+    "vaultFactory": {
+     "address": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+     "contract": "GullyCoreVaultFactory",
+     "package": "vaults"
+    },
+    "managedVaultImplementation": {
+     "address": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+     "contract": "GullyCoreManagedVault",
+     "package": "vaults"
+    },
+    "liquidityRewardsHook": {
+     "address": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+     "contract": "GullyCoreLiquidityRewardsHook",
+     "package": "lp-rewards"
+    },
+    "padImplementation": {
+     "address": "0x9199602A03696401bc7E15343E7D9CA00997Efb4",
+     "contract": "GullyCorePad",
+     "package": "launchpad"
+    }
+   }
+  },
+  "99901": {
+   "chainId": 99901,
+   "network": "Kinetiq Elysium",
+   "explorer": "https://elysium.kinetiq.xyz/explorer",
+   "version": "3.0.0",
+   "deployedAt": "2026-11-09",
+   "governanceSafe": "0xeeA52db4B0233c4170cca7ef109aE70FE8f67F4c",
+   "feeRecipient": "0xeeA52db4B0233c4170cca7ef109aE70FE8f67F4c",
+   "installedFeeController": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+   "reused": {
+    "createX": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "weth9": "0xceeB06009b870430aC2872e3ba875aB6A9AB6699",
+    "usdcE": "0x0000000000000000000000000000000000000000",
+    "arachnid": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "safeL2Singleton": "0x76667330c237Fb40f28d74563cdAAae4b06C23Ec",
+    "safeProxyFactory": "0xd9d2Ba03a7754250FDD71333F444636471CACBC4"
+   },
+   "contracts": {
+    "governanceSafe": {
+     "address": "0xeeA52db4B0233c4170cca7ef109aE70FE8f67F4c",
+     "contract": "Safe L2 1.4.1 proxy",
+     "package": "-"
+    },
+    "vault": {
+     "address": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+     "contract": "Vault",
+     "package": "core"
+    },
+    "clPoolManager": {
+     "address": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+     "contract": "CLPoolManager",
+     "package": "core"
+    },
+    "binPoolManager": {
+     "address": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+     "contract": "BinPoolManager",
+     "package": "core"
+    },
+    "clPoolManagerOwner": {
+     "address": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+     "contract": "CLPoolManagerOwner",
+     "package": "core"
+    },
+    "binPoolManagerOwner": {
+     "address": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+     "contract": "BinPoolManagerOwner",
+     "package": "core"
+    },
+    "clPositionDescriptor": {
+     "address": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+     "contract": "CLPositionDescriptorOffChain",
+     "package": "periphery"
+    },
+    "clPositionManager": {
+     "address": "0xb943e41CB331722c21bD5905B7F3EEc8aBC8f040",
+     "contract": "CLPositionManager",
+     "package": "periphery"
+    },
+    "binPositionManager": {
+     "address": "0x824Fa9019B69BBCCB86066D9BA6590B13Dcb70B1",
+     "contract": "BinPositionManager",
+     "package": "periphery"
+    },
+    "clQuoter": {
+     "address": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+     "contract": "CLQuoter",
+     "package": "periphery"
+    },
+    "binQuoter": {
+     "address": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+     "contract": "BinQuoter",
+     "package": "periphery"
+    },
+    "mixedQuoter": {
+     "address": "0x167737D0d044808d7b786D6E1Ead25Bd6B75C2Ce",
+     "contract": "MixedQuoter",
+     "package": "periphery"
+    },
+    "clTickLens": {
+     "address": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+     "contract": "TickLens",
+     "package": "periphery"
+    },
+    "universalRouter": {
+     "address": "0x202965D0Bd6735050bE2A6EfDB9b9F04f4Df2B90",
+     "contract": "UniversalRouter",
+     "package": "router"
+    },
+    "registry": {
+     "address": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+     "contract": "GullyCoreRegistry",
+     "package": "registry"
+    },
+    "launchRegistry": {
+     "address": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+     "contract": "GullyCoreLaunchRegistry",
+     "package": "registry"
+    },
+    "lpLocker": {
+     "address": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+     "contract": "GullyCoreLPLocker",
+     "package": "launchpad"
+    },
+    "launchTokenFactory": {
+     "address": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+     "contract": "LaunchTokenFactory",
+     "package": "launchpad"
+    },
+    "binLpLocker": {
+     "address": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+     "contract": "GullyCoreBinLPLocker",
+     "package": "launchpad"
+    },
+    "launchGuardHook": {
+     "address": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+     "contract": "LaunchGuardHook",
+     "package": "launchpad"
+    },
+    "binLaunchGuardHook": {
+     "address": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+     "contract": "BinLaunchGuardHook",
+     "package": "launchpad"
+    },
+    "launchLegs": {
+     "address": "0x72f5d873464899C163C7330909b371B452D37cA6",
+     "contract": "LaunchLegs",
+     "package": "launchpad"
+    },
+    "launchPolicy": {
+     "address": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+     "contract": "LaunchPolicy",
+     "package": "launchpad"
+    },
+    "launchpadKitV2": {
+     "address": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+     "contract": "LaunchpadKitV2",
+     "package": "launchpad"
+    },
+    "feeControllerV5": {
+     "address": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+     "contract": "GullyCoreProtocolFeeControllerV5",
+     "package": "fees"
+    },
+    "dynamicFeeHook": {
+     "address": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+     "contract": "GullyCoreDynamicFeeHook",
+     "package": "hooks"
+    },
+    "binDynamicFeeHook": {
+     "address": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+     "contract": "GullyCoreBinDynamicFeeHook",
+     "package": "hooks"
+    },
+    "dexHook": {
+     "address": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+     "contract": "GullyCoreDexHook",
+     "package": "hooks"
+    },
+    "oracleHook": {
+     "address": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+     "contract": "GullyCoreOracleHook",
+     "package": "hooks"
+    },
+    "revShareHook": {
+     "address": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+     "contract": "RevShareHook",
+     "package": "hooks-revshare"
+    },
+    "tunerGate": {
+     "address": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+     "contract": "GullyCoreTunerGate",
+     "package": "governance"
+    },
+    "padFactory": {
+     "address": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+     "contract": "GullyCorePadFactory",
+     "package": "launchpad"
+    },
+    "splitFactory": {
+     "address": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+     "contract": "GullyCoreSplitFactory",
+     "package": "launchpad"
+    },
+    "positionLock": {
+     "address": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+     "contract": "GullyCorePositionLock",
+     "package": "launchpad"
+    },
+    "tokenLock": {
+     "address": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+     "contract": "GullyCoreTokenLock",
+     "package": "launchpad"
+    },
+    "multisend": {
+     "address": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+     "contract": "GullyCoreMultisend",
+     "package": "launchpad"
+    },
+    "dropFactory": {
+     "address": "0x3259f54374e4970c908112c1682F000612d5D422",
+     "contract": "GullyCoreDropFactory",
+     "package": "launchpad"
+    },
+    "launchAndBuy": {
+     "address": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+     "contract": "GullyCoreLaunchAndBuy",
+     "package": "launch-periphery"
+    },
+    "fillRouter": {
+     "address": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+     "contract": "GullyCoreFillRouter",
+     "package": "routing"
+    },
+    "rangeOrders": {
+     "address": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+     "contract": "GullyCoreRangeOrders",
+     "package": "orders"
+    },
+    "dca": {
+     "address": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+     "contract": "GullyCoreDCA",
+     "package": "orders"
+    },
+    "vaultFactory": {
+     "address": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+     "contract": "GullyCoreVaultFactory",
+     "package": "vaults"
+    },
+    "managedVaultImplementation": {
+     "address": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+     "contract": "GullyCoreManagedVault",
+     "package": "vaults"
+    },
+    "liquidityRewardsHook": {
+     "address": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+     "contract": "GullyCoreLiquidityRewardsHook",
+     "package": "lp-rewards"
+    },
+    "padImplementation": {
+     "address": "0x9199602A03696401bc7E15343E7D9CA00997Efb4",
+     "contract": "GullyCorePad",
+     "package": "launchpad"
+    }
+   }
+  },
+  "485590": {
+   "chainId": 485590,
+   "network": "Gully Chain Testnet",
+   "explorer": "https://testnet.gullyscan.xyz",
+   "version": "1.0.0-testnet",
+   "deployedAt": "2026-11-06",
+   "governanceSafe": "0xC5526E28B5cDe3C5962A224896804a499d5bb240",
+   "feeRecipient": "0xC5526E28B5cDe3C5962A224896804a499d5bb240",
+   "installedFeeController": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+   "reused": {
+    "createX": "0xba5Ed099633D3B313e4D5F7bdc1305d3c28ba5Ed",
+    "permit2": "0x000000000022D473030F116dDEE9F6B43aC78BA3",
+    "weth9": "0x26aCCCb2e98ca9e067E58668Aa3B101beF432754",
+    "usdcE": "0x65Ba03c6FA90Ed549f465D4c8f2e784D6eEB7E76",
+    "arachnid": "0x4e59b44847b379578588920cA78FbF26c0B4956C",
+    "safeL2Singleton": "0x76667330c237Fb40f28d74563cdAAae4b06C23Ec",
+    "safeProxyFactory": "0xd9d2Ba03a7754250FDD71333F444636471CACBC4"
+   },
+   "contracts": {
+    "governanceSafe": {
+     "address": "0xC5526E28B5cDe3C5962A224896804a499d5bb240",
+     "contract": "Safe L2 1.4.1 proxy",
+     "package": "-"
+    },
+    "vault": {
+     "address": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+     "contract": "Vault",
+     "package": "core"
+    },
+    "clPoolManager": {
+     "address": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+     "contract": "CLPoolManager",
+     "package": "core"
+    },
+    "binPoolManager": {
+     "address": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+     "contract": "BinPoolManager",
+     "package": "core"
+    },
+    "clPoolManagerOwner": {
+     "address": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+     "contract": "CLPoolManagerOwner",
+     "package": "core"
+    },
+    "binPoolManagerOwner": {
+     "address": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+     "contract": "BinPoolManagerOwner",
+     "package": "core"
+    },
+    "clPositionDescriptor": {
+     "address": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+     "contract": "CLPositionDescriptorOffChain",
+     "package": "periphery"
+    },
+    "clPositionManager": {
+     "address": "0x337c8E7B40132B677db2b99445EbC6B3835fd7A4",
+     "contract": "CLPositionManager",
+     "package": "periphery"
+    },
+    "binPositionManager": {
+     "address": "0xC1EEF3aaf142dffDe6551a557E9700DB12817719",
+     "contract": "BinPositionManager",
+     "package": "periphery"
+    },
+    "clQuoter": {
+     "address": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+     "contract": "CLQuoter",
+     "package": "periphery"
+    },
+    "binQuoter": {
+     "address": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+     "contract": "BinQuoter",
+     "package": "periphery"
+    },
+    "mixedQuoter": {
+     "address": "0x8b9F914e7a6CF966D6826dAC965499E43a91e55F",
+     "contract": "MixedQuoter",
+     "package": "periphery"
+    },
+    "clTickLens": {
+     "address": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+     "contract": "TickLens",
+     "package": "periphery"
+    },
+    "universalRouter": {
+     "address": "0xb6ab6f0D23c769329DB4b3CFB947fDe3a9e797A5",
+     "contract": "UniversalRouter",
+     "package": "router"
+    },
+    "feeControllerV2": {
+     "address": "0x241F54124d43A6c921c5f6e8D2915b6a1DD94592",
+     "contract": "GullyCoreProtocolFeeControllerV2",
+     "package": "fees"
+    },
+    "registry": {
+     "address": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+     "contract": "GullyCoreRegistry",
+     "package": "registry"
+    },
+    "launchRegistry": {
+     "address": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+     "contract": "GullyCoreLaunchRegistry",
+     "package": "registry"
+    },
+    "lpLocker": {
+     "address": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+     "contract": "GullyCoreLPLocker",
+     "package": "launchpad"
+    },
+    "launchTokenFactory": {
+     "address": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+     "contract": "LaunchTokenFactory",
+     "package": "launchpad"
+    },
+    "binLpLocker": {
+     "address": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+     "contract": "GullyCoreBinLPLocker",
+     "package": "launchpad"
+    },
+    "launchGuardHook": {
+     "address": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+     "contract": "LaunchGuardHook",
+     "package": "launchpad"
+    },
+    "binLaunchGuardHook": {
+     "address": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+     "contract": "BinLaunchGuardHook",
+     "package": "launchpad"
+    },
+    "launchLegs": {
+     "address": "0x72f5d873464899C163C7330909b371B452D37cA6",
+     "contract": "LaunchLegs",
+     "package": "launchpad"
+    },
+    "launchpadKitV2": {
+     "address": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+     "contract": "LaunchpadKitV2",
+     "package": "launchpad"
+    },
+    "feeControllerV4": {
+     "address": "0xffCB8992d5B221ED85c05b0Fe642bF329b3A4cf4",
+     "contract": "GullyCoreProtocolFeeControllerV4",
+     "package": "fees"
+    },
+    "dynamicFeeHook": {
+     "address": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+     "contract": "GullyCoreDynamicFeeHook",
+     "package": "hooks"
+    },
+    "binDynamicFeeHook": {
+     "address": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+     "contract": "GullyCoreBinDynamicFeeHook",
+     "package": "hooks"
+    },
+    "dexHook": {
+     "address": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+     "contract": "GullyCoreDexHook",
+     "package": "hooks"
+    },
+    "oracleHook": {
+     "address": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+     "contract": "GullyCoreOracleHook",
+     "package": "hooks"
+    },
+    "revShareHook": {
+     "address": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+     "contract": "RevShareHook",
+     "package": "hooks-revshare"
+    },
+    "tunerGate": {
+     "address": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+     "contract": "GullyCoreTunerGate",
+     "package": "governance"
+    },
+    "padFactory": {
+     "address": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+     "contract": "GullyCorePadFactory",
+     "package": "launchpad"
+    },
+    "splitFactory": {
+     "address": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+     "contract": "GullyCoreSplitFactory",
+     "package": "launchpad"
+    },
+    "positionLock": {
+     "address": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+     "contract": "GullyCorePositionLock",
+     "package": "launchpad"
+    },
+    "tokenLock": {
+     "address": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+     "contract": "GullyCoreTokenLock",
+     "package": "launchpad"
+    },
+    "multisend": {
+     "address": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+     "contract": "GullyCoreMultisend",
+     "package": "launchpad"
+    },
+    "dropFactory": {
+     "address": "0x3259f54374e4970c908112c1682F000612d5D422",
+     "contract": "GullyCoreDropFactory",
+     "package": "launchpad"
+    },
+    "launchAndBuy": {
+     "address": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+     "contract": "GullyCoreLaunchAndBuy",
+     "package": "launch-periphery"
+    },
+    "fillRouter": {
+     "address": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+     "contract": "GullyCoreFillRouter",
+     "package": "routing"
+    },
+    "rangeOrders": {
+     "address": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+     "contract": "GullyCoreRangeOrders",
+     "package": "orders"
+    },
+    "dca": {
+     "address": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+     "contract": "GullyCoreDCA",
+     "package": "orders"
+    },
+    "vaultFactory": {
+     "address": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+     "contract": "GullyCoreVaultFactory",
+     "package": "vaults"
+    },
+    "managedVaultImplementation": {
+     "address": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+     "contract": "GullyCoreManagedVault",
+     "package": "vaults"
+    },
+    "liquidityRewardsHook": {
+     "address": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+     "contract": "GullyCoreLiquidityRewardsHook",
+     "package": "lp-rewards"
+    },
+    "launchGuardHookV1": {
+     "address": "0xAc79571DB68bF84012Ea986d25Bd09c6de6d4935",
+     "contract": "LaunchGuardHook",
+     "package": "launchpad"
+    },
+    "binLaunchGuardHookV1": {
+     "address": "0x01c7F3E6d9715FB5240b666ef963C61138694Cab",
+     "contract": "BinLaunchGuardHook",
+     "package": "launchpad"
+    },
+    "launchLegsV1": {
+     "address": "0xE3e49aF19f2ed8Dfe8F0380e70796e7Bd69Cf777",
+     "contract": "LaunchLegs",
+     "package": "launchpad"
+    },
+    "launchpadKitV2V1": {
+     "address": "0xd46543Fcb42878868eBA0C62ea1F7801a357B12D",
+     "contract": "LaunchpadKitV2",
+     "package": "launchpad"
+    },
+    "feeControllerV4V1": {
+     "address": "0x31bC6C47df76225f3A3172A239B9BB485224b847",
+     "contract": "GullyCoreProtocolFeeControllerV4",
+     "package": "fees"
+    },
+    "padFactoryV1": {
+     "address": "0x2D7dcdfC94C014f64E5F23b7A3E79df759183080",
+     "contract": "GullyCorePadFactory",
+     "package": "launchpad"
+    },
+    "launchAndBuyV1": {
+     "address": "0x3A447F552146Aa05262fd98603C9B1394267ce5B",
+     "contract": "GullyCoreLaunchAndBuy",
+     "package": "launch-periphery"
+    },
+    "lpLockerV1": {
+     "address": "0x0Ca509787bf2C6a241761586d02885b9719aca5f",
+     "contract": "GullyCoreLPLocker",
+     "package": "launchpad"
+    },
+    "binLpLockerV1": {
+     "address": "0x444719a68d039639655EDC943F1826cC2835c5a5",
+     "contract": "GullyCoreBinLPLocker",
+     "package": "launchpad"
+    },
+    "launchTokenFactoryV1": {
+     "address": "0xC36E33Ef98Bf83d4D3A016dBa32822303f30cCB8",
+     "contract": "LaunchTokenFactory",
+     "package": "launchpad"
+    },
+    "launchGuardHookV2": {
+     "address": "0x0Cf9A6a75F7C83dDb8B22b59757d7118931aE2A9",
+     "contract": "LaunchGuardHook",
+     "package": "launchpad"
+    },
+    "binLaunchGuardHookV2": {
+     "address": "0x9a8dD4f4710708cAEE94E5704e5D45b93235b59B",
+     "contract": "BinLaunchGuardHook",
+     "package": "launchpad"
+    },
+    "launchLegsV2": {
+     "address": "0xFfF4ac7F8Dcf9a9d74691099fc2FEdd67F6E19f9",
+     "contract": "LaunchLegs",
+     "package": "launchpad"
+    },
+    "launchpadKitV2V2": {
+     "address": "0xE8Bbf42a7583C71085F26dd5c31Cb1e5448B0545",
+     "contract": "LaunchpadKitV2",
+     "package": "launchpad"
+    },
+    "padFactoryV2": {
+     "address": "0xfDC3c29332ED2E77663178A9E85F6844961928D2",
+     "contract": "GullyCorePadFactory",
+     "package": "launchpad"
+    },
+    "launchAndBuyV2": {
+     "address": "0xB75Cf5dbAFde7E896412Cd9b8a4cE22f881B593a",
+     "contract": "GullyCoreLaunchAndBuy",
+     "package": "launch-periphery"
+    },
+    "launchPolicy": {
+     "address": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+     "contract": "LaunchPolicy",
+     "package": "launchpad"
+    },
+    "padImplementation": {
+     "address": "0x9199602A03696401bc7E15343E7D9CA00997Efb4",
+     "contract": "GullyCorePad",
+     "package": "launchpad"
+    },
+    "padImplementationV1": {
+     "address": "0xC7dbdf8f76A7b3b9A32ac278c80aeE5368cd89cf",
+     "contract": "GullyCorePad",
+     "package": "launchpad"
+    },
+    "padImplementationV2": {
+     "address": "0x3642DB547c0B2D967242a4BA2c74362A4c87Eb76",
+     "contract": "GullyCorePad",
+     "package": "launchpad"
+    },
+    "feeControllerV5": {
+     "address": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+     "contract": "GullyCoreProtocolFeeControllerV5",
+     "package": "fees"
+    }
+   }
+  }
+ }
+}
