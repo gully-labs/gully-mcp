@@ -1,6 +1,6 @@
 # gully-mcp
 
-Read-only [Model Context Protocol](https://modelcontextprotocol.io) server for the Gully ecosystem. It lets Claude, Cursor, VS Code and any MCP client read Gully Chain, Gully Core, Gully RPC, the indexer, Holder Map and Gully Security. MIT, TypeScript, Node 20+, no GPU, no telemetry.
+Read-only [Model Context Protocol](https://modelcontextprotocol.io) server for the Gully ecosystem. It lets Claude, Cursor, VS Code and any MCP client read Gully Chain, Gully Core, Gully RPC, the indexer, Holder Map and Gully Security. It is the same read-only tool layer that Zayden, the Gully AI assistant, uses. MIT, TypeScript, Node 20+, no GPU, no telemetry.
 
 Built with `@modelcontextprotocol/sdk` 1.32.x (stdio and streamable HTTP transports) and `viem`, `zod` 4.
 
