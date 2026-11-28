@@ -1,6 +1,6 @@
 # Client configuration examples
 
-Replace `gully-mcp` with `npx -y gully-mcp` once the package is on npm. Until then run it from a checkout (`node /path/to/gully-mcp/dist/cli.js`) or the Docker image.
+Use `npx -y @gullylabs/mcp` (the installed command is `gully-mcp`). Or run it from a checkout (`node /path/to/gully-mcp/dist/cli.js`) or the Docker image.
 
 NOTE: only the Claude Desktop format is verified (see its heading). The Claude Code, Cursor and VS Code formats are written from the clients' documented conventions as of 2026-11 and were NOT re-checked against the live docs by the author (the docs sites were unreachable from the build environment). Check the links before publishing:
 - MCP specification: https://modelcontextprotocol.io/specification
@@ -18,7 +18,7 @@ The optional key goes in the `env` block: `GULLY_API_KEY` (a Gully RPC key). Nev
   "mcpServers": {
     "gully": {
       "command": "npx",
-      "args": ["-y", "gully-mcp"],
+      "args": ["-y", "@gullylabs/mcp"],
       "env": { "GULLY_API_KEY": "" }
     }
   }
@@ -28,9 +28,9 @@ The optional key goes in the `env` block: `GULLY_API_KEY` (a Gully RPC key). Nev
 ## Claude Code
 
 ```sh
-claude mcp add gully -- npx -y gully-mcp
+claude mcp add gully -- npx -y @gullylabs/mcp
 # with a key:
-claude mcp add gully --env GULLY_API_KEY=your-key -- npx -y gully-mcp
+claude mcp add gully --env GULLY_API_KEY=your-key -- npx -y @gullylabs/mcp
 # remote streamable HTTP server you run yourself:
 claude mcp add --transport http gully http://127.0.0.1:3333/mcp
 ```
@@ -38,13 +38,13 @@ claude mcp add --transport http gully http://127.0.0.1:3333/mcp
 Project-shared `.mcp.json`:
 
 ```json
-{ "mcpServers": { "gully": { "command": "npx", "args": ["-y", "gully-mcp"] } } }
+{ "mcpServers": { "gully": { "command": "npx", "args": ["-y", "@gullylabs/mcp"] } } }
 ```
 
 ## Cursor (`.cursor/mcp.json` or `~/.cursor/mcp.json`)
 
 ```json
-{ "mcpServers": { "gully": { "command": "npx", "args": ["-y", "gully-mcp"] } } }
+{ "mcpServers": { "gully": { "command": "npx", "args": ["-y", "@gullylabs/mcp"] } } }
 ```
 
 ## VS Code (`.vscode/mcp.json`)
@@ -52,7 +52,7 @@ Project-shared `.mcp.json`:
 ```json
 {
   "servers": {
-    "gully": { "type": "stdio", "command": "npx", "args": ["-y", "gully-mcp"] }
+    "gully": { "type": "stdio", "command": "npx", "args": ["-y", "@gullylabs/mcp"] }
   }
 }
 ```
