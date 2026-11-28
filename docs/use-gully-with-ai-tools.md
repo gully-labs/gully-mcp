@@ -12,10 +12,10 @@ description: Connect Claude, Cursor, VS Code and other MCP clients to Gully Chai
 Add it to your client (no account needed):
 
 ```json
-{ "mcpServers": { "gully": { "command": "npx", "args": ["-y", "gully-mcp"] } } }
+{ "mcpServers": { "gully": { "command": "npx", "args": ["-y", "@gullylabs/mcp"] } } }
 ```
 
-Claude Code: `claude mcp add gully -- npx -y gully-mcp`. Cursor, VS Code and Docker examples are in the repository's `examples/client-configs.md`.
+Claude Code: `claude mcp add gully -- npx -y @gullylabs/mcp`. Cursor, VS Code and Docker examples are in the repository's `examples/client-configs.md`.
 
 ## What you can ask
 

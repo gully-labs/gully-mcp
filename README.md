@@ -7,7 +7,7 @@ Built with `@modelcontextprotocol/sdk` 1.32.x (stdio and streamable HTTP transpo
 ## Quick start
 
 ```sh
-npx -y gully-mcp            # stdio (published after the owner's npm step)
+npx -y @gullylabs/mcp            # stdio (package @gullylabs/mcp; the command is gully-mcp)
 node dist/cli.js --http     # streamable HTTP on http://127.0.0.1:3333/mcp (stateless)
 ```
 
