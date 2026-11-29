@@ -165,6 +165,24 @@ describe("tools", () => {
     await close();
   });
 
+  it("get_gully_core_addresses lists the Solana devnet programs when no chain is asked for, never as a mainnet", async () => {
+    const { call, close } = await connect(fakeFetch([]));
+    const all = await call("get_gully_core_addresses", { family: "solana" });
+    expect(all.json.data.chains).toEqual([]);
+    const s = all.json.data.solana[0];
+    expect(s).toMatchObject({ family: "solana", cluster: "devnet", kind: "devnet", audited: false });
+    expect(Object.keys(s.programs).sort()).toEqual(["airdrop", "cpSwap", "launch", "lock", "split"]);
+    for (const a of Object.values(s.programs)) expect(a).toMatch(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/);
+    expect(s.upgradeAuthority).toBe("8PFcZhTgnfmnHBwaVkQyMQUQNPD8T7frrmhvNVNJ7dJK");
+    expect(all.json.notes.join(" ")).toMatch(/not audited/);
+    const lock = await call("get_gully_core_addresses", { contract: "lock" });
+    expect(Object.keys(lock.json.data.solana[0].programs)).toEqual(["lock"]);
+    for (const args of [{ chainId: 8453, contract: "vault" }, { family: "evm", contract: "vault" }]) {
+      expect((await call("get_gully_core_addresses", args)).json.data.solana).toBeUndefined();
+    }
+    await close();
+  });
+
   it("quote_swap says not_available when the router does not serve the chain", async () => {
     const f = fakeFetch([(u) => (u.includes("/quote") ? new Response("{}", { status: 404 }) : undefined)]);
     const { call, close } = await connect(f);

@@ -18,6 +18,8 @@ Docs page text: [docs/use-gully-with-ai-tools.md](docs/use-gully-with-ai-tools.m
 
 `chain_info`, `get_balance`, `get_transaction`, `get_logs`, `call_contract`, `get_contract_source`, `get_token`, `get_token_holders`, `get_trades`, `get_account_activity`, `get_gully_core_addresses`, `quote_swap`, `resolve_name`, `search_docs`, `explain_transaction`, `security_scan_summary`.
 
+`get_gully_core_addresses` also carries Gully Core's Solana programs (swap, launch, lock, airdrop, split): pass `family: "solana"`. Solana is devnet only and those programs are not audited.
+
 Resources: `gully://address-book`, `gully://chains`, `gully://docs/links`, `gully://guides/core-integration`. Prompts: `integrate_gully_core`, `audit_launch_settings`, `explain_contract`.
 
 Every tool answers `{ok, tool, network, source, notes, data}` or `isError` with `{code, message, retryAfterSeconds?, hint?}` where code is one of `bad_input`, `timeout`, `rate_limited`, `upstream_error`, `not_found`, `not_available`, `too_large`.

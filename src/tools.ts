@@ -357,18 +357,26 @@ export const TOOLS: Tool[] = [
   {
     name: "get_gully_core_addresses",
     title: "Gully Core address book",
-    description: "Gully Core contract addresses per chain (Gully Chain Testnet, Anubis, Robinhood, Base, BNB, Elysium), from the address book bundled with this server (generated from the public SDK records). Filter by chain and/or contract name fragment such as 'router', 'vault', 'registry'.",
-    inputSchema: { chainId: chainId.optional(), contract: z.string().max(60).optional().describe("Case-insensitive name fragment.") },
-    async run(_ctx, a: { chainId?: number; contract?: string }) {
+    description: "Gully Core contract addresses per chain (Gully Chain Testnet, Anubis, Robinhood, Base, BNB, Elysium), from the address book bundled with this server (generated from the public SDK records). Filter by chain and/or contract name fragment such as 'router', 'vault', 'registry'. Without a chainId the answer also lists Gully Core's Solana programs (devnet only, not audited): swap, launch, lock, airdrop, split; family 'solana' lists only those.",
+    inputSchema: { chainId: chainId.optional(), contract: z.string().max(60).optional().describe("Case-insensitive name fragment."), family: z.enum(["evm", "solana"]).optional().describe("Chain family. 'solana' lists only the Solana programs (devnet).") },
+    async run(_ctx, a: { chainId?: number; contract?: string; family?: "evm" | "solana" }) {
       const chains = addressBook.chains as Record<string, any>;
-      const ids = a.chainId ? [String(a.chainId)] : Object.keys(chains);
+      const ids = a.family === "solana" ? [] : a.chainId ? [String(a.chainId)] : Object.keys(chains);
       const frag = a.contract?.toLowerCase();
       const out = ids.filter((id) => chains[id]).map((id) => {
         const c = chains[id];
         const contracts = Object.fromEntries(Object.entries(c.contracts as Record<string, { address: string; contract: string }>).filter(([k]) => !frag || k.toLowerCase().includes(frag)).map(([k, v]) => [k, v.address]));
         return { chainId: c.chainId, network: c.network, version: c.version, deployedAt: c.deployedAt, governanceSafe: c.governanceSafe, explorer: c.explorer, contracts, reused: frag ? undefined : c.reused };
       });
-      if (!out.length) throw new GullyError("not_found", "No Gully Core record for that chain.");
+      // Solana is its own chain family (no EVM chain id): listed only when no chainId was asked for.
+      const sol = a.chainId || a.family === "evm" ? [] : Object.values(((addressBook as { solana?: Record<string, any> }).solana ?? {})).map((c) => ({
+        family: "solana", cluster: c.cluster, kind: c.cluster === "mainnet-beta" ? "mainnet" : "devnet", audited: c.audited === true, version: c.version, deployedAt: c.deployedAt, explorer: `${c.explorer}/address/{address}${c.explorerQuery}`,
+        upgradeAuthority: c.governance.upgradeAuthority, squads: { multisig: c.governance.multisig, threshold: c.governance.threshold, members: c.governance.members },
+        programs: Object.fromEntries(Object.entries(c.programs as Record<string, { address: string }>).filter(([k]) => !frag || k.toLowerCase().includes(frag)).map(([k, v]) => [k, v.address])),
+        accounts: frag ? undefined : c.accounts,
+      })).filter((c) => Object.keys(c.programs).length > 0);
+      if (!out.length && !sol.length) throw new GullyError("not_found", "No Gully Core record for that chain.");
+      if (sol.length) return { data: { chains: out, solana: sol }, source: "bundled snapshot of gully-labs/gully-core-sdk records; manifest https://gullycore.xyz/manifest.json is canonical", notes: ["Addresses are a snapshot at package build time. Re-check the live manifest before sending funds. Testnet has no real value.", "Solana: devnet only, devnet SOL has no value, and Gully's Solana programs are not audited. There is no Solana mainnet deployment."] };
       return { data: { chains: out }, source: "bundled snapshot of gully-labs/gully-core-sdk records; manifest https://gullycore.xyz/manifest.json is canonical", notes: ["Addresses are a snapshot at package build time. Re-check the live manifest before sending funds. Testnet has no real value."] };
     },
   },

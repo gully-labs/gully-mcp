@@ -1590,5 +1590,63 @@
     }
    }
   }
+ },
+ "solana": {
+  "devnet": {
+   "family": "solana",
+   "cluster": "devnet",
+   "version": "0.2.0-devnet",
+   "deployedAt": "2026-11-11",
+   "updatedAt": "2026-11-29",
+   "audited": false,
+   "explorer": "https://explorer.solana.com",
+   "explorerQuery": "?cluster=devnet",
+   "governance": {
+    "kind": "squads",
+    "multisig": "95GbCxFc7wEMpnvq7ME7Sk8FX86YsBSRWBeVRkFbDv46",
+    "threshold": 2,
+    "members": 3,
+    "upgradeAuthority": "8PFcZhTgnfmnHBwaVkQyMQUQNPD8T7frrmhvNVNJ7dJK",
+    "vaults": {
+     "admin": "8PFcZhTgnfmnHBwaVkQyMQUQNPD8T7frrmhvNVNJ7dJK",
+     "treasury": "6qFWns54ZqgDb8sLH6cPqW8tHqr6qeDJ4Z9zXjc8gEsg"
+    }
+   },
+   "accounts": {
+    "feeSettings": "G3kRG1HAMUcZoCqtzE56QagpocCjgrKm4a3VqC52eA1j",
+    "kitSettings": "5bi3FtvtNaptU27UWqM1sXyZKZt3QtKUCnY7GAzU4xWv",
+    "configs": {
+     "builder": "2VU7HYxokxJEYM9xhwL8njBnikJQG4hHrADZQb3ZKRFf",
+     "kre8": "4vfW7KeiMQ2WwBei9LH4kx67Nd19FLstoXUeww4jsqdy"
+    }
+   },
+   "programs": {
+    "cpSwap": {
+     "address": "JBguvgwdAn4RexixPqBu8y4hfMzRZi3hm5y5oisnyEzR",
+     "program": "Gully CP-Swap",
+     "role": "Constant-product pools, the builder and kre8 fee tiers, the fee settings account"
+    },
+    "launch": {
+     "address": "7qWhkFQxe58ojmUSUwDh24rFtjmJdscGnp5AUM37SGNa",
+     "program": "Gully Launch",
+     "role": "Token launches: six launch types, seed pool, airdrop at launch, hosted launchpads, creator tax harvest, launch fee"
+    },
+    "lock": {
+     "address": "CtyMoAv9sD1YycnAnqe35ifJfW4QxvNV96BXvczBEJjJ",
+     "program": "Gully Lock",
+     "role": "Token and LP locks: extend only, the beneficiary withdraws after the unlock time. Not audited"
+    },
+    "airdrop": {
+     "address": "7XCpJvdyuqa1MKNnMazeSC7Qqw7MgBYsaWKKd7YKMg6Y",
+     "program": "Gully Airdrop",
+     "role": "Merkle airdrops: claim with a proof, unclaimed tokens swept to a fixed address after expiry. Not audited"
+    },
+    "split": {
+     "address": "G8R846EdtZszS8b3uWgVSpycovnzCWkXGYiTxY8vy3gp",
+     "program": "Gully Split",
+     "role": "Fixed-share splits: recipients claim their share of SOL and tokens. Not audited"
+    }
+   }
+  }
  }
 }
