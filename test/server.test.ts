@@ -29,7 +29,7 @@ describe("server surface", () => {
     const { client, close } = await connect(fakeFetch([]));
     const tools = (await client.listTools()).tools;
     const names = tools.map((t) => t.name).sort();
-    for (const n of ["chain_info", "get_balance", "get_transaction", "get_logs", "call_contract", "get_contract_source", "get_token", "get_token_holders", "get_trades", "get_account_activity", "get_gully_core_addresses", "quote_swap", "resolve_name", "search_docs", "explain_transaction", "security_scan_summary"]) {
+    for (const n of ["chain_info", "get_balance", "get_transaction", "get_logs", "call_contract", "get_contract_source", "get_token", "get_token_holders", "get_trades", "get_account_activity", "get_gully_core_addresses", "get_price_feeds", "quote_swap", "resolve_name", "search_docs", "explain_transaction", "security_scan_summary"]) {
       expect(names).toContain(n);
     }
     expect(tools.every((t) => t.annotations?.readOnlyHint === true)).toBe(true);
@@ -54,6 +54,7 @@ describe("tools", () => {
     const r = await call("chain_info", { chainId: 485590 });
     expect(r.json.data.chains[0]).toMatchObject({ chainId: 485590, kind: "testnet", indexer: true, gullyCoreDeployed: true });
     expect(r.json.data.chains[0].rpc).toBe("https://rpc.gullyrpc.xyz/gullychain/evm/485590");
+    expect(r.json.data.chains[0].links).toMatchObject({ app: "https://app.gullychain.xyz", publicRpc: "https://testnet-rpc.gullychain.xyz", bridge: "https://testnet-bridge.gullychain.xyz", explorer: "https://testnet.gullyscan.xyz" });
     await close();
   });
 
@@ -245,6 +246,92 @@ describe("key handling", () => {
   });
 });
 
+describe("get_price_feeds (Gully Oracle)", () => {
+  const FEEDS = {
+    eth: "0xb55b79B62BA01A40950993bfc8a77bE1E6b31a29",
+    btc: "0x00dD2a44a1702Fb91C40fc0f924999353f1E97fD",
+    usdc: "0x46312F78F7B1886D82D2b30aB181BB9EDf140f10",
+    hype: "0x11CE7D132c501711788EFf1490F935f2617a0c14",
+  };
+  const round = (answer: bigint, updatedAt: number) =>
+    encodeAbiParameters([{ type: "uint80" }, { type: "int256" }, { type: "uint256" }, { type: "uint256" }, { type: "uint80" }], [7n, answer, BigInt(updatedAt), BigInt(updatedAt), 7n]);
+
+  it("lists the record without a network call when read is false", async () => {
+    const { call, close } = await connect(fakeFetch([]));
+    const r = await call("get_price_feeds", { read: false });
+    expect(r.isError).toBe(false);
+    expect(r.json.data).toMatchObject({ publicName: "Cairn", audited: false, decimals: 8, council: "0xE8efAE157A8523639C0FCb0147aD86636D36a2df", batcher: "0xcd294B4406f76B360f5CEf7765c3bcef095FEF01", signers: { count: 5, threshold: 3 } });
+    expect(r.json.data.feeds.map((f: any) => [f.pair, f.address, f.status])).toEqual([
+      ["ETH / USD", FEEDS.eth, "not_read"],
+      ["BTC / USD", FEEDS.btc, "not_read"],
+      ["USDC / USD", FEEDS.usdc, "not_read"],
+      ["HYPE / USD", FEEDS.hype, "not_read"],
+    ]);
+    expect(r.json.notes.join(" ")).toMatch(/not audited/);
+    expect(r.json.notes.join(" ")).toMatch(/Testnet: no real value/);
+    await close();
+  });
+
+  it("reads fresh answers in USD and reports a reverting feed as stale or paused, never as a price", async () => {
+    const now = Math.floor(Date.now() / 1000);
+    const seen: string[] = [];
+    const f = fakeFetch([
+      (url, init) => {
+        if (!url.includes("/evm/485590")) return undefined;
+        const body = JSON.parse(String(init?.body));
+        seen.push(`${body.method}:${body.params[0].data}`);
+        const to = String(body.params[0].to).toLowerCase();
+        if (to === FEEDS.eth.toLowerCase()) return { jsonrpc: "2.0", id: body.id, result: round(166094000000n, now - 120) };
+        if (to === FEEDS.usdc.toLowerCase()) return { jsonrpc: "2.0", id: body.id, result: round(99980000n, now - 30) };
+        if (to === FEEDS.btc.toLowerCase()) return { jsonrpc: "2.0", id: body.id, error: { code: 3, message: "execution reverted: Stale" } };
+        return new Response("bad gateway", { status: 502 });
+      },
+    ]);
+    const { call, close } = await connect(f);
+    const r = await call("get_price_feeds", {});
+    // latestRoundData() only: nothing else is called
+    expect(new Set(seen)).toEqual(new Set(["eth_call:0xfeaf968c"]));
+    const by = Object.fromEntries(r.json.data.feeds.map((x: any) => [x.pair, x]));
+    expect(by["ETH / USD"]).toMatchObject({ status: "fresh", price: "$1660.94", priceUsd: 1660.94, answerRaw: "166094000000", roundId: "7" });
+    expect(by["ETH / USD"].ageSeconds).toBeGreaterThanOrEqual(120);
+    expect(by["USDC / USD"]).toMatchObject({ status: "fresh", priceUsd: 0.9998 });
+    expect(by["BTC / USD"].status).toBe("stale_or_paused");
+    expect(by["BTC / USD"].priceUsd).toBeUndefined();
+    expect(by["HYPE / USD"].status).toBe("unread");
+    expect(by["HYPE / USD"].priceUsd).toBeUndefined();
+    expect(r.json.network).toMatchObject({ chainId: 485590 });
+    await close();
+  });
+
+  it("filters by pair and refuses other chains and unknown pairs", async () => {
+    const { call, close } = await connect(fakeFetch([]));
+    const one = await call("get_price_feeds", { pair: "eth/usd", read: false });
+    expect(one.json.data.feeds).toHaveLength(1);
+    expect(one.json.data.feeds[0].address).toBe(FEEDS.eth);
+    expect((await call("get_price_feeds", { pair: "HYPE", read: false })).json.data.feeds[0].address).toBe(FEEDS.hype);
+    const base = await call("get_price_feeds", { chainId: 8453, read: false });
+    expect(base.isError).toBe(true);
+    expect(base.json.error.code).toBe("not_available");
+    const doge = await call("get_price_feeds", { pair: "DOGE", read: false });
+    expect(doge.json.error.code).toBe("not_found");
+    await close();
+  });
+});
+
+describe("current facts", () => {
+  it("guides and tool text carry no retired names or hosts", async () => {
+    const { client, close } = await connect(fakeFetch([]));
+    const guide = (await client.readResource({ uri: "gully://guides/core-integration" })).contents[0] as { text: string };
+    const links = (await client.readResource({ uri: "gully://docs/links" })).contents[0] as { text: string };
+    const all = guide.text + links.text + JSON.stringify((await client.listTools()).tools);
+    expect(all).not.toMatch(/DeepCore|glUSD|GullyAI|gullychain\.xyz\/portal|\/\/rpc\.gullychain\.xyz|\/\/bridge\.gullychain\.xyz|scan\.elysp/);
+    expect(links.text).toContain("https://app.gullychain.xyz");
+    expect(links.text).toContain("https://testnet-rpc.gullychain.xyz");
+    expect(links.text).toMatch(/PeddleSwap, the official DEX of Gully Chain/);
+    await close();
+  });
+});
+
 describe('createRunner (in-process)', () => {
   it('returns the same envelope as the server, validates input and refuses unknown tools', async () => {
     const f = fakeFetch([(u) => (u.includes('/tokens/') ? tokenFx : undefined)]);
@@ -259,6 +346,6 @@ describe('createRunner (in-process)', () => {
     const unk = await r.call('send_transaction', {});
     expect(unk.isError).toBe(true);
     expect(r.tools.map((t) => t.name)).not.toContain('send_transaction');
-    expect(r.tools.length).toBe(16);
+    expect(r.tools.length).toBe(17);
   });
 });

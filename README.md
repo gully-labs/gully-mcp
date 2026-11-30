@@ -16,9 +16,11 @@ Docs page text: [docs/use-gully-with-ai-tools.md](docs/use-gully-with-ai-tools.m
 
 ## Tools (all read-only, strict zod schemas)
 
-`chain_info`, `get_balance`, `get_transaction`, `get_logs`, `call_contract`, `get_contract_source`, `get_token`, `get_token_holders`, `get_trades`, `get_account_activity`, `get_gully_core_addresses`, `quote_swap`, `resolve_name`, `search_docs`, `explain_transaction`, `security_scan_summary`.
+`chain_info`, `get_balance`, `get_transaction`, `get_logs`, `call_contract`, `get_contract_source`, `get_token`, `get_token_holders`, `get_trades`, `get_account_activity`, `get_gully_core_addresses`, `get_price_feeds`, `quote_swap`, `resolve_name`, `search_docs`, `explain_transaction`, `security_scan_summary`.
 
 `get_gully_core_addresses` also carries Gully Core's Solana programs (swap, launch, lock, airdrop, split): pass `family: "solana"`. Solana is devnet only and those programs are not audited.
+
+`get_price_feeds` lists the Gully Oracle feeds (public name: Cairn) on Gully Chain Testnet 485590 (ETH, BTC, USDC and HYPE against USD) and reads each latest answer through Gully RPC. The oracle is on testnet, is not audited, and all five signers are Gully Labs' own. A feed reverts when it is stale or paused; the tool reports that as `stale_or_paused` and gives no price.
 
 Resources: `gully://address-book`, `gully://chains`, `gully://docs/links`, `gully://guides/core-integration`. Prompts: `integrate_gully_core`, `audit_launch_settings`, `explain_contract`.
 
@@ -46,7 +48,7 @@ npm run integration                # LIVE public endpoints, run by hand only
 node scripts/gen-address-book.mjs <gully-core-sdk>/packages/sdk/records   # refresh the bundled address book
 ```
 
-The address book (`src/data/address-book.json`) and docs index are snapshots; the canonical sources are `https://gullycore.xyz/manifest.json` and the public SDK records.
+The address book (`src/data/address-book.json`), the price feed record (`src/data/price-feeds.json`, from gully-ops `l3/generated/gully-oracle.json`) and docs index are snapshots; the canonical sources are `https://gullycore.xyz/manifest.json` and the public SDK records.
 
 ## Known limits
 

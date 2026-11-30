@@ -1,0 +1,37 @@
+{
+ "generatedFrom": "gully-labs/gully-ops l3/generated/gully-oracle.json (deployed 2026-11-30)",
+ "chains": {
+  "485590": {
+   "chainId": 485590,
+   "network": "Gully Chain Testnet",
+   "product": "Gully Oracle",
+   "brand": "Cairn",
+   "audited": false,
+   "licence": "GPL-2.0-or-later",
+   "deployedAt": "2026-11-30",
+   "owner": "0xC5526E28B5cDe3C5962A224896804a499d5bb240",
+   "signers": {
+    "count": 5,
+    "threshold": 3,
+    "operator": "Gully Labs runs all five signers"
+   },
+   "decimals": 8,
+   "contracts": {
+    "council": {
+     "address": "0xE8efAE157A8523639C0FCb0147aD86636D36a2df",
+     "contract": "GullyOracleCouncil"
+    },
+    "batcher": {
+     "address": "0xcd294B4406f76B360f5CEf7765c3bcef095FEF01",
+     "contract": "GullyOracleBatcher"
+    }
+   },
+   "feeds": {
+    "ETH / USD": "0xb55b79B62BA01A40950993bfc8a77bE1E6b31a29",
+    "BTC / USD": "0x00dD2a44a1702Fb91C40fc0f924999353f1E97fD",
+    "USDC / USD": "0x46312F78F7B1886D82D2b30aB181BB9EDf140f10",
+    "HYPE / USD": "0x11CE7D132c501711788EFf1490F935f2617a0c14"
+   }
+  }
+ }
+}
