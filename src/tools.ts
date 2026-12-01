@@ -16,6 +16,7 @@ import { GullyError } from "./http.js";
 import { TESTNET_NOTE, clip, fromUnits, isAddress, isHash, thinChip, usd } from "./format.js";
 import addressBook from "./data/address-book.json" with { type: "json" };
 import docsIndex from "./data/docs-index.json" with { type: "json" };
+import priceFeeds from "./data/price-feeds.json" with { type: "json" };
 
 export interface Tool {
   name: string;
@@ -88,10 +89,25 @@ function readFunction(abi: Abi, fn: string, args: unknown[]): { item: AbiFunctio
   return { item, coerced: item.inputs.map((inp, i) => coerce(inp.type, args[i])) };
 }
 
+const AGGREGATOR_V3 = parseAbi(["function latestRoundData() view returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound)"]);
+const LATEST_ROUND_DATA = encodeFunctionData({ abi: AGGREGATOR_V3, functionName: "latestRoundData" });
+const pairKey = (s: string) => s.toUpperCase().replace(/[^A-Z0-9]/g, "");
+
 const ERC_EVENTS = parseAbi([
   "event Transfer(address indexed from, address indexed to, uint256 value)",
   "event Approval(address indexed owner, address indexed spender, uint256 value)",
 ]);
+
+/** Gully Chain Testnet surfaces (2026-11-30). The app is app.gullychain.xyz; kre8 testnet is testnet.kre8.fun. */
+export const GULLY_CHAIN_TESTNET_LINKS = {
+  app: "https://app.gullychain.xyz",
+  publicRpc: "https://testnet-rpc.gullychain.xyz",
+  bridge: "https://testnet-bridge.gullychain.xyz",
+  explorer: "https://testnet.gullyscan.xyz",
+  docs: "https://docs.gullychain.xyz",
+  officialDex: "https://peddleswap.xyz",
+  priceFeeds: "tool get_price_feeds (Gully Oracle, public name Cairn; testnet, not audited)",
+} as const;
 
 const HOLDER_SLUGS: Record<number, string> = { 4663: "robinhood", 56: "bsc", 8453: "base", 485590: "gully" };
 const SCORE_SLUGS: Record<number, string> = { 8453: "base", 56: "bnb", 485590: "gully" };
@@ -153,6 +169,7 @@ export const TOOLS: Tool[] = [
         rpc: `${ctx.cfg.rpcBase}/${ctx.cfg.rpcProject}/evm/${c.chainId}`,
         gullyCoreDeployed: Boolean((addressBook.chains as Record<string, unknown>)[String(c.chainId)]),
         indexer: c.chainId === ctx.cfg.indexerChainId,
+        ...(c.chainId === 485590 ? { links: GULLY_CHAIN_TESTNET_LINKS } : {}),
       }));
       if (!list.length) throw new GullyError("bad_input", `Chain ${a.chainId} is not served.`);
       return { data: { chains: list }, source: "static table (verify live with the integration script)", notes: ["Keyless limit is about 25 requests/s per IP; set GULLY_API_KEY for more."] };
@@ -378,6 +395,51 @@ export const TOOLS: Tool[] = [
       if (!out.length && !sol.length) throw new GullyError("not_found", "No Gully Core record for that chain.");
       if (sol.length) return { data: { chains: out, solana: sol }, source: "bundled snapshot of gully-labs/gully-core-sdk records; manifest https://gullycore.xyz/manifest.json is canonical", notes: ["Addresses are a snapshot at package build time. Re-check the live manifest before sending funds. Testnet has no real value.", "Solana: devnet only, devnet SOL has no value, and Gully's Solana programs are not audited. There is no Solana mainnet deployment."] };
       return { data: { chains: out }, source: "bundled snapshot of gully-labs/gully-core-sdk records; manifest https://gullycore.xyz/manifest.json is canonical", notes: ["Addresses are a snapshot at package build time. Re-check the live manifest before sending funds. Testnet has no real value."] };
+    },
+  },
+  {
+    name: "get_price_feeds",
+    title: "Price feeds (Gully Oracle)",
+    description:
+      "Price feeds of the Gully Oracle (public name: Cairn) on Gully Chain Testnet 485590: ETH / USD, BTC / USD, USDC / USD, HYPE / USD, with the council and batcher addresses. With `read` (default) each feed's latest answer is read through Gully RPC (AggregatorV3 latestRoundData, 8 decimals); a feed REVERTS when it is stale or paused, which is reported as status 'stale_or_paused', never as a price. Testnet only, not audited, and all five signers are run by Gully Labs. Not a price source for real money.",
+    inputSchema: {
+      pair: z.string().max(20).optional().describe("Filter, e.g. 'ETH' or 'ETH/USD'."),
+      read: z.boolean().default(true).describe("Read each feed's latest answer through the RPC. false = addresses only, no network call."),
+      chainId: chainId.default(485590),
+    },
+    async run(ctx, a: { pair?: string; read: boolean; chainId: number }) {
+      const rec = (priceFeeds.chains as Record<string, any>)[String(a.chainId)];
+      if (!rec) throw new GullyError("not_available", "Gully Oracle feeds are deployed on Gully Chain Testnet (485590) only.", { hint: "On other chains read that chain's own oracle network with call_contract." });
+      const want = a.pair ? pairKey(a.pair) : null;
+      const picked = Object.entries(rec.feeds as Record<string, string>).filter(([p]) => !want || pairKey(p) === want || pairKey(p.split("/")[0]!) === want);
+      if (!picked.length) throw new GullyError("not_found", "No Gully Oracle feed for that pair.", { hint: `Feeds: ${Object.keys(rec.feeds).join(", ")}.` });
+      const explorer = chainById(a.chainId)?.explorer;
+      const now = Math.floor(Date.now() / 1000);
+      const feeds = await Promise.all(
+        picked.map(async ([pair, address]) => {
+          const base = { pair, address, explorer: explorer ? `${explorer}/address/${address}` : null };
+          if (!a.read) return { ...base, status: "not_read" };
+          try {
+            const raw = await ctx.rpc<string>(a.chainId, "eth_call", [{ to: address, data: LATEST_ROUND_DATA }, "latest"]);
+            const [roundId, answer, , updatedAt] = decodeFunctionResult({ abi: AGGREGATOR_V3, functionName: "latestRoundData", data: raw as `0x${string}` });
+            const priceUsd = Number(fromUnits(answer, rec.decimals));
+            return { ...base, status: "fresh", price: usd(priceUsd), priceUsd, answerRaw: answer.toString(), decimals: rec.decimals, roundId: roundId.toString(), updatedAt: new Date(Number(updatedAt) * 1000).toISOString(), ageSeconds: Math.max(0, now - Number(updatedAt)) };
+          } catch (e) {
+            const reverted = e instanceof GullyError && (e.extra.hint === "The call reverted." || /revert/i.test(e.message));
+            return { ...base, status: reverted ? "stale_or_paused" : "unread", reason: reverted ? "The feed's read reverted: it is stale or paused. There is no price to use." : "The RPC did not answer for this feed. Try again." };
+          }
+        }),
+      );
+      return {
+        data: {
+          product: rec.product, publicName: rec.brand, audited: rec.audited === true, deployedAt: rec.deployedAt, owner: rec.owner, signers: rec.signers,
+          council: rec.contracts.council.address, batcher: rec.contracts.batcher.address, decimals: rec.decimals,
+          readInterface: "AggregatorV3Interface latestRoundData(), 8 decimals; reverts when stale or paused. readFlagged() is for display.",
+          feeds,
+        },
+        notes: [TESTNET_NOTE, "Gully Oracle (Cairn) is on testnet and is not audited. All five signers are Gully Labs' own. Do not use these feeds for real money.", "Addresses are a snapshot at package build time; the record lives in gully-ops and on docs.gullychain.xyz."],
+        chainId: a.chainId, source: a.read ? "bundled Gully Oracle record + Gully RPC" : "bundled Gully Oracle record",
+      };
     },
   },
   {

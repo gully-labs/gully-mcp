@@ -61,6 +61,6 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     timeoutMs: num(env.GULLY_MCP_TIMEOUT_MS, 10_000),
     maxBytes: num(env.GULLY_MCP_MAX_BYTES, 1_000_000),
     maxResultChars: num(env.GULLY_MCP_MAX_RESULT_CHARS, 20_000),
-    userAgent: "gully-mcp/0.1.0",
+    userAgent: "gully-mcp/0.1.1",
   };
 }
