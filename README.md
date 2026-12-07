@@ -6,13 +6,25 @@ Built with `@modelcontextprotocol/sdk` 1.32.x (stdio and streamable HTTP transpo
 
 ## Quick start
 
+Run it straight from GitHub (Node 20+; the first run builds it, about a minute):
+
 ```sh
-npx -y @gullylabs/mcp            # stdio (package @gullylabs/mcp; the command is gully-mcp)
-node dist/cli.js --http     # streamable HTTP on http://127.0.0.1:3333/mcp (stateless)
+npx -y github:gully-labs/gully-mcp          # stdio, the command is gully-mcp
+npx -y github:gully-labs/gully-mcp --http   # streamable HTTP on http://127.0.0.1:3333/mcp (stateless)
 ```
 
+Add it to Claude Code in one line:
+
+```sh
+claude mcp add gully -- npx -y github:gully-labs/gully-mcp
+```
+
+The npm package `@gullylabs/mcp` is not published yet; once it is, `npx -y @gullylabs/mcp` does the same.
+
 Client configs (Claude Desktop, Claude Code, Cursor, VS Code, Docker): [examples/client-configs.md](examples/client-configs.md).
-Docs page text: [docs/use-gully-with-ai-tools.md](docs/use-gully-with-ai-tools.md). Write-mode design (not built): [docs/WRITE-MODE-DESIGN.md](docs/WRITE-MODE-DESIGN.md).
+Full guide: [MCP server for EVM chains](https://docs.gullychain.xyz/mcp-server/?utm_source=github&utm_medium=readme&utm_campaign=gully-mcp) on docs.gullychain.xyz. Write-mode design (not built): [docs/WRITE-MODE-DESIGN.md](docs/WRITE-MODE-DESIGN.md).
+
+If this is useful, star the repo and follow [@Gully_Labs on X](https://x.com/Gully_Labs) for releases.
 
 ## Tools (all read-only, strict zod schemas)
 
