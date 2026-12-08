@@ -175,7 +175,8 @@ describe("tools", () => {
     expect(Object.keys(s.programs).sort()).toEqual(["airdrop", "cpSwap", "launch", "lock", "split"]);
     for (const a of Object.values(s.programs)) expect(a).toMatch(/^[1-9A-HJ-NP-Za-km-z]{32,44}$/);
     expect(s.upgradeAuthority).toBe("8PFcZhTgnfmnHBwaVkQyMQUQNPD8T7frrmhvNVNJ7dJK");
-    expect(all.json.notes.join(" ")).toMatch(/not audited/);
+    expect(all.json.notes.join(" ")).toMatch(/devnet SOL has no value/);
+    expect(all.json.notes.join(" ")).not.toMatch(/audit/i);
     const lock = await call("get_gully_core_addresses", { contract: "lock" });
     expect(Object.keys(lock.json.data.solana[0].programs)).toEqual(["lock"]);
     for (const args of [{ chainId: 8453, contract: "vault" }, { family: "evm", contract: "vault" }]) {
@@ -267,7 +268,8 @@ describe("get_price_feeds (Gully Oracle)", () => {
       ["USDC / USD", FEEDS.usdc, "not_read"],
       ["HYPE / USD", FEEDS.hype, "not_read"],
     ]);
-    expect(r.json.notes.join(" ")).toMatch(/not audited/);
+    expect(r.json.notes.join(" ")).toMatch(/All five signers are Gully Labs' own/);
+    expect(r.json.notes.join(" ")).not.toMatch(/audit/i);
     expect(r.json.notes.join(" ")).toMatch(/Testnet: no real value/);
     await close();
   });

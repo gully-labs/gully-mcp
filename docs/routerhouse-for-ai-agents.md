@@ -55,7 +55,7 @@ the exact amount of the swap, never unlimited.
 ```
 user:  swap $50 of HYPE to 0x... on Elysium, max 1% slippage
 agent: router_parse_order -> "Swap $50 of HYPE (native) for 0x...(by address) on Kinetiq Elysium,
-       max slippage 1%. That is <n> HYPE." (price: Cairn HYPE/USD feed, beta, not audited)
+       max slippage 1%. That is <n> HYPE." (price: Cairn HYPE/USD feed, beta)
        Shall I quote it?
 user:  yes
 agent: router_quote -> venues compared, chosen route, fee, minimum, flags
@@ -95,5 +95,4 @@ fixed parser. It is never asked when the fixed rules refused for safety. Off wit
 
 ## Not in scope
 
-Cross-chain orders, limit orders, leverage, transfers to another address, auto-trading. The fill router
-is not audited; RouterHouse wording says so.
+Cross-chain orders, limit orders, leverage, transfers to another address, auto-trading.

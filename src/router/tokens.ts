@@ -28,7 +28,7 @@ export interface RouterChain {
   nativeUsdFeed?: string;
 }
 
-/** Cairn (Gully Oracle) feeds on Kinetiq Elysium 99901 mainnet, 8 decimals, heartbeat 1 h (beta, not audited). */
+/** Cairn (Gully Oracle) feeds on Kinetiq Elysium 99901 mainnet, 8 decimals, heartbeat 1 h (beta). */
 export const CAIRN_ELYSIUM_FEEDS: Record<string, string> = {
   "ETH / USD": "0x125BD87b7A65c8d3830F55cD63b2c83c9518ab43",
   "HYPE / USD": "0xE521eCfb4F0385f1eb674b26Cb504dCCA128B198",

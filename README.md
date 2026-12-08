@@ -30,9 +30,9 @@ If this is useful, star the repo and follow [@Gully_Labs on X](https://x.com/Gul
 
 `chain_info`, `get_balance`, `get_transaction`, `get_logs`, `call_contract`, `get_contract_source`, `get_token`, `get_token_holders`, `get_trades`, `get_account_activity`, `get_gully_core_addresses`, `get_price_feeds`, `quote_swap`, `resolve_name`, `search_docs`, `explain_transaction`, `security_scan_summary`.
 
-`get_gully_core_addresses` also carries Gully Core's Solana programs (swap, launch, lock, airdrop, split): pass `family: "solana"`. Solana is devnet only and those programs are not audited.
+`get_gully_core_addresses` also carries Gully Core's Solana programs (swap, launch, lock, airdrop, split): pass `family: "solana"`. Solana is devnet only.
 
-`get_price_feeds` lists the Gully Oracle feeds (public name: Cairn) on Gully Chain Testnet 485590 (ETH, BTC, USDC and HYPE against USD) and reads each latest answer through Gully RPC. The oracle is on testnet, is not audited, and all five signers are Gully Labs' own. A feed reverts when it is stale or paused; the tool reports that as `stale_or_paused` and gives no price.
+`get_price_feeds` lists the Gully Oracle feeds (public name: Cairn) on Gully Chain Testnet 485590 (ETH, BTC, USDC and HYPE against USD) and reads each latest answer through Gully RPC. The oracle is on testnet and all five signers are Gully Labs' own. A feed reverts when it is stale or paused; the tool reports that as `stale_or_paused` and gives no price.
 
 ### RouterHouse tools (the Gully Core router)
 

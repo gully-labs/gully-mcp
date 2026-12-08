@@ -1634,17 +1634,17 @@
     "lock": {
      "address": "CtyMoAv9sD1YycnAnqe35ifJfW4QxvNV96BXvczBEJjJ",
      "program": "Gully Lock",
-     "role": "Token and LP locks: extend only, the beneficiary withdraws after the unlock time. Not audited"
+     "role": "Token and LP locks: extend only, the beneficiary withdraws after the unlock time."
     },
     "airdrop": {
      "address": "7XCpJvdyuqa1MKNnMazeSC7Qqw7MgBYsaWKKd7YKMg6Y",
      "program": "Gully Airdrop",
-     "role": "Merkle airdrops: claim with a proof, unclaimed tokens swept to a fixed address after expiry. Not audited"
+     "role": "Merkle airdrops: claim with a proof, unclaimed tokens swept to a fixed address after expiry."
     },
     "split": {
      "address": "G8R846EdtZszS8b3uWgVSpycovnzCWkXGYiTxY8vy3gp",
      "program": "Gully Split",
-     "role": "Fixed-share splits: recipients claim their share of SOL and tokens. Not audited"
+     "role": "Fixed-share splits: recipients claim their share of SOL and tokens."
     }
    }
   }
