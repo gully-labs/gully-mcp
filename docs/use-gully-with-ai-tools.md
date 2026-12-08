@@ -40,7 +40,7 @@ Claude Code: `claude mcp add gully -- npx -y @gullylabs/mcp`. Cursor, VS Code an
 | `get_token`, `get_token_holders` | USD price, market cap, liquidity (Thin chip under $500), holders |
 | `get_trades`, `get_account_activity` | Indexer trades, name and balance |
 | `get_gully_core_addresses` | Gully Core address book |
-| `get_price_feeds` | Gully Oracle price feeds on Gully Chain Testnet (ETH, BTC, USDC, HYPE in USD). Testnet, not audited; a stale or paused feed gives no price |
+| `get_price_feeds` | Gully Oracle price feeds on Gully Chain Testnet (ETH, BTC, USDC, HYPE in USD). Testnet; a stale or paused feed gives no price |
 | `quote_swap` | Read-only router quote where the router serves the chain |
 | `resolve_name` | Primary .gully name of an address |
 | `search_docs` | Search the Gully docs index |

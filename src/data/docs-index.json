@@ -157,7 +157,7 @@
  },
  {
   "title": "Trust and audits",
-  "description": "What to trust about Gully Core: the audited core it is built on, what has no external audit, verified source, governance and licence.",
+  "description": "What to trust about Gully Core: the audited core it is built on, verified source, governance and licence.",
   "url": "https://docs.gullycore.xyz/trust/",
   "slug": "trust"
  },

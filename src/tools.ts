@@ -106,7 +106,7 @@ export const GULLY_CHAIN_TESTNET_LINKS = {
   explorer: "https://testnet.gullyscan.xyz",
   docs: "https://docs.gullychain.xyz",
   officialDex: "https://peddleswap.xyz",
-  priceFeeds: "tool get_price_feeds (Gully Oracle, public name Cairn; testnet, not audited)",
+  priceFeeds: "tool get_price_feeds (Gully Oracle, public name Cairn; testnet)",
 } as const;
 
 const HOLDER_SLUGS: Record<number, string> = { 4663: "robinhood", 56: "bsc", 8453: "base", 485590: "gully" };
@@ -374,7 +374,7 @@ export const TOOLS: Tool[] = [
   {
     name: "get_gully_core_addresses",
     title: "Gully Core address book",
-    description: "Gully Core contract addresses per chain (Gully Chain Testnet, Anubis, Robinhood, Base, BNB, Elysium), from the address book bundled with this server (generated from the public SDK records). Filter by chain and/or contract name fragment such as 'router', 'vault', 'registry'. Without a chainId the answer also lists Gully Core's Solana programs (devnet only, not audited): swap, launch, lock, airdrop, split; family 'solana' lists only those.",
+    description: "Gully Core contract addresses per chain (Gully Chain Testnet, Anubis, Robinhood, Base, BNB, Elysium), from the address book bundled with this server (generated from the public SDK records). Filter by chain and/or contract name fragment such as 'router', 'vault', 'registry'. Without a chainId the answer also lists Gully Core's Solana programs (devnet only): swap, launch, lock, airdrop, split; family 'solana' lists only those.",
     inputSchema: { chainId: chainId.optional(), contract: z.string().max(60).optional().describe("Case-insensitive name fragment."), family: z.enum(["evm", "solana"]).optional().describe("Chain family. 'solana' lists only the Solana programs (devnet).") },
     async run(_ctx, a: { chainId?: number; contract?: string; family?: "evm" | "solana" }) {
       const chains = addressBook.chains as Record<string, any>;
@@ -393,7 +393,7 @@ export const TOOLS: Tool[] = [
         accounts: frag ? undefined : c.accounts,
       })).filter((c) => Object.keys(c.programs).length > 0);
       if (!out.length && !sol.length) throw new GullyError("not_found", "No Gully Core record for that chain.");
-      if (sol.length) return { data: { chains: out, solana: sol }, source: "bundled snapshot of gully-labs/gully-core-sdk records; manifest https://gullycore.xyz/manifest.json is canonical", notes: ["Addresses are a snapshot at package build time. Re-check the live manifest before sending funds. Testnet has no real value.", "Solana: devnet only, devnet SOL has no value, and Gully's Solana programs are not audited. There is no Solana mainnet deployment."] };
+      if (sol.length) return { data: { chains: out, solana: sol }, source: "bundled snapshot of gully-labs/gully-core-sdk records; manifest https://gullycore.xyz/manifest.json is canonical", notes: ["Addresses are a snapshot at package build time. Re-check the live manifest before sending funds. Testnet has no real value.", "Solana: devnet only, devnet SOL has no value. There is no Solana mainnet deployment."] };
       return { data: { chains: out }, source: "bundled snapshot of gully-labs/gully-core-sdk records; manifest https://gullycore.xyz/manifest.json is canonical", notes: ["Addresses are a snapshot at package build time. Re-check the live manifest before sending funds. Testnet has no real value."] };
     },
   },
@@ -401,7 +401,7 @@ export const TOOLS: Tool[] = [
     name: "get_price_feeds",
     title: "Price feeds (Gully Oracle)",
     description:
-      "Price feeds of the Gully Oracle (public name: Cairn) on Gully Chain Testnet 485590: ETH / USD, BTC / USD, USDC / USD, HYPE / USD, with the council and batcher addresses. With `read` (default) each feed's latest answer is read through Gully RPC (AggregatorV3 latestRoundData, 8 decimals); a feed REVERTS when it is stale or paused, which is reported as status 'stale_or_paused', never as a price. Testnet only, not audited, and all five signers are run by Gully Labs. Not a price source for real money.",
+      "Price feeds of the Gully Oracle (public name: Cairn) on Gully Chain Testnet 485590: ETH / USD, BTC / USD, USDC / USD, HYPE / USD, with the council and batcher addresses. With `read` (default) each feed's latest answer is read through Gully RPC (AggregatorV3 latestRoundData, 8 decimals); a feed REVERTS when it is stale or paused, which is reported as status 'stale_or_paused', never as a price. Testnet only, and all five signers are run by Gully Labs. Not a price source for real money.",
     inputSchema: {
       pair: z.string().max(20).optional().describe("Filter, e.g. 'ETH' or 'ETH/USD'."),
       read: z.boolean().default(true).describe("Read each feed's latest answer through the RPC. false = addresses only, no network call."),
@@ -437,7 +437,7 @@ export const TOOLS: Tool[] = [
           readInterface: "AggregatorV3Interface latestRoundData(), 8 decimals; reverts when stale or paused. readFlagged() is for display.",
           feeds,
         },
-        notes: [TESTNET_NOTE, "Gully Oracle (Cairn) is on testnet and is not audited. All five signers are Gully Labs' own. Do not use these feeds for real money.", "Addresses are a snapshot at package build time; the record lives in gully-ops and on docs.gullychain.xyz."],
+        notes: [TESTNET_NOTE, "Gully Oracle (Cairn) is on testnet. All five signers are Gully Labs' own. Do not use these feeds for real money.", "Addresses are a snapshot at package build time; the record lives in gully-ops and on docs.gullychain.xyz."],
         chainId: a.chainId, source: a.read ? "bundled Gully Oracle record + Gully RPC" : "bundled Gully Oracle record",
       };
     },

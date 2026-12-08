@@ -9,8 +9,8 @@ Gully Core is Gully Labs' launchpad, DEX core and builder kit (PancakeSwap Infin
 - SDK: \`npm i @gullylabs/core-sdk\` (MIT, repo gully-labs/gully-core-sdk). It ships the address book, ABIs, event decoders and trading helpers.
 - Docs: https://docs.gullycore.xyz
 - RPC: keyless \`https://rpc.gullyrpc.xyz/gullychain/evm/<chainId>\` (about 25 requests/s per IP); a Gully RPC key raises limits.
-- Solana: Gully Core programs are on devnet only and are not audited (\`get_gully_core_addresses\` with family "solana").
-- Prices on Gully Chain Testnet: tool \`get_price_feeds\` (Gully Oracle, public name Cairn; testnet, not audited; a read reverts when the feed is stale or paused).
+- Solana: Gully Core programs are on devnet only (\`get_gully_core_addresses\` with family "solana").
+- Prices on Gully Chain Testnet: tool \`get_price_feeds\` (Gully Oracle, public name Cairn; testnet; a read reverts when the feed is stale or paused).
 
 ## Fees for outside builders
 A flat 0.30% of every trade on every pool you create, nothing else (cap 0.40%). No kit split, no share of creator tax. Gully's own surfaces (kre8) follow their own rules. Read the live schedule from the manifest \`fees\` block, never hard-code it.
@@ -35,7 +35,7 @@ export const SDK_LINKS = `# Gully SDK and docs links
 - Gully Chain Testnet public RPC: https://testnet-rpc.gullychain.xyz (keyless Gully RPC: https://rpc.gullyrpc.xyz/gullychain/evm/485590)
 - Bridge (testnet): https://testnet-bridge.gullychain.xyz
 - PeddleSwap, the official DEX of Gully Chain (testnet pools are only just starting): https://peddleswap.xyz
-- Price feeds on Gully Chain Testnet (Gully Oracle, public name Cairn; not audited): https://docs.gullychain.xyz/oracle/
+- Price feeds on Gully Chain Testnet (Gully Oracle, public name Cairn): https://docs.gullychain.xyz/oracle/
 - Gully ID (sign-in and wallet): https://gullyid.xyz
 - kre8 (testnet): https://testnet.kre8.fun
 - Elysium explorer: https://elysium.kinetiq.xyz/explorer

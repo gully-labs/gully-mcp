@@ -455,7 +455,7 @@ export const ROUTER_TOOLS: Tool[] = [
         if (px.ok) {
           const units = Math.floor((Number(o.amount.value) / px.price) * 1e6) / 1e6; // 6 decimals, rounded down
           amountIn = toBaseUnits(units.toFixed(6), tin.decimals).toString();
-          amountNote = `$${o.amount.value} at ${tin.symbol} = $${px.price.toFixed(4)} (${px.feed}, updated ${new Date(px.updatedAt * 1000).toISOString()}) is ${units.toFixed(6)} ${tin.symbol}. Price feed is beta and not audited.`;
+          amountNote = `$${o.amount.value} at ${tin.symbol} = $${px.price.toFixed(4)} (${px.feed}, updated ${new Date(px.updatedAt * 1000).toISOString()}) is ${units.toFixed(6)} ${tin.symbol}. Price feed is beta.`;
         } else {
           const why = px.why === "unreadable" ? "the price feed could not be read just now (try again)" : px.why === "stale" ? `the ${tin.symbol} price feed is stale or paused` : `there is no price feed for ${tin.symbol}`;
           amountNote = `The dollar amount was not turned into a token amount: ${why}. Give the amount in ${tin.symbol}.`;
