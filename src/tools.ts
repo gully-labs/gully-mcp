@@ -454,7 +454,7 @@ export const TOOLS: Tool[] = [
         return { data: clip(q, 20, 300), notes: ["A quote is information, not advice and not a promise of execution.", ...testnetNotes(a.chainId)], chainId: a.chainId, source: "Gully Core router API" };
       } catch (e) {
         if (e instanceof GullyError && (e.code === "not_found" || e.code === "upstream_error" && e.extra.status && e.extra.status >= 400 && e.extra.status < 500)) {
-          throw new GullyError("not_available", "The Gully Core router API does not serve quotes for this chain or pair.", { hint: "As of 2026-11-22 the router tier serves Gully Chain Testnet and Anubis only. Gully Core pools can still be swapped in the app." });
+          throw new GullyError("not_available", "The Gully Core router API does not serve quotes for this chain or pair.", { hint: "Call router_chains for the chains RouterHouse serves, and router_quote for a venue comparison." });
         }
         throw e;
       }

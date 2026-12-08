@@ -20,7 +20,10 @@ if (flag("--help") || flag("-h")) {
 
 Environment (all optional): GULLY_API_KEY (higher RPC limits, never logged), GULLY_RPC_URL, GULLY_INDEXER_URL,
 GULLY_SOURCIFY_URL, GULLY_HOLDERMAP_URL, GULLY_CORE_API_URL, GULLY_MCP_TIMEOUT_MS, GULLY_MCP_MAX_RESULT_CHARS,
-GULLY_MCP_HTTP_TOKEN (require "Authorization: Bearer <token>" on /mcp), GULLY_MCP_ALLOWED_ORIGINS (comma list).`);
+GULLY_MCP_HTTP_TOKEN (require "Authorization: Bearer <token>" on /mcp), GULLY_MCP_ALLOWED_ORIGINS (comma list).
+Prototypes, OFF by default: GULLY_MCP_X402=on (+ GULLY_MCP_X402_PAY_URL, GULLY_MCP_X402_RESOURCE, GULLY_MCP_X402_API_KEY:
+pay-per-call router quotes, receipt in the X-Payment-Receipt header); GULLY_MCP_ORDER_MODEL=on (+ _URL, _KEY, _NAME:
+model help for plain-language orders, always checked against the user's words).`);
   process.exit(0);
 }
 
@@ -68,7 +71,10 @@ async function main() {
       return send(400, { jsonrpc: "2.0", error: { code: -32700, message: "Parse error" }, id: null });
     }
     // stateless: a fresh server and transport per request, nothing is kept between calls
-    const server = createServer();
+    // x402 prototype (GULLY_MCP_X402=on): a Gully Pay receipt for one paid router quote
+    const receiptHeader = req.headers["x-payment-receipt"];
+    const paymentReceipt = typeof receiptHeader === "string" && receiptHeader.length <= 200 ? receiptHeader : undefined;
+    const server = createServer(paymentReceipt ? { paymentReceipt } : {});
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on("close", () => {
       void transport.close();

@@ -10,17 +10,23 @@ export interface Ctx {
   chain(chainId: number): ChainInfo;
   abiFor(chainId: number, address: string): Promise<{ abi: Abi; name: string | null; match: string | null } | null>;
   requireIndexer(chainId: number): void;
+  /** x402 receipt sent with this request (HTTP mode: X-Payment-Receipt header). */
+  paymentReceipt?: string;
+  /** Unix seconds; injectable for tests. */
+  now(): number;
 }
 
 const ABI_TTL_MS = 10 * 60_000;
 
-export function makeCtx(cfg: Config, http: Http): Ctx {
+export function makeCtx(cfg: Config, http: Http, extra: { paymentReceipt?: string; now?: () => number } = {}): Ctx {
   const abiCache = new Map<string, { at: number; v: { abi: Abi; name: string | null; match: string | null } | null }>();
   let rpcId = 1;
 
   const ctx: Ctx = {
     cfg,
     http,
+    ...(extra.paymentReceipt ? { paymentReceipt: extra.paymentReceipt } : {}),
+    now: extra.now ?? (() => Math.floor(Date.now() / 1000)),
     chain(chainId) {
       const c = chainById(chainId);
       if (!c) {

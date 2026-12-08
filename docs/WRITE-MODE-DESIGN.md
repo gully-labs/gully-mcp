@@ -14,3 +14,12 @@ The server never holds keys and never signs or sends. A write tool only PREPARES
 - Prompt injection: a prepared transaction is built only from the user's explicit arguments, never from tool output text; any address that came from a tool result is flagged "from tool output: verify".
 - MCP elicitation (user confirmation in the client) is used where the client supports it; otherwise the tool refuses.
 - Audit: owner and counsel review before any write tool ships. Not financial advice wording.
+
+## Update 2026-12-08: `router_build_order`
+
+The one prepare tool that exists. It is always on because it returns exactly what the public router API
+(`POST /v1/chains/:id/swap`) returns, with stricter checks: every step must call the chain's own router
+contracts (fill router, universal router, Permit2) or the input token's `approve()` for the exact swap
+amount, the swap must be simulated from the stated sender on the stated chain, and the result is marked
+`sent: false`, `signs: "your wallet"`. It accepts no key, no signature and no seed. Anything else in this
+design (transfers, arbitrary approvals) is still not built.
