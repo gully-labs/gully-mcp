@@ -284,7 +284,16 @@ describe("router tools over MCP", () => {
       const { call, close } = await connect(fakeFetch([answer(NOW - 3 * 3600)]), env, opts);
       const r = await call("router_parse_order", { text: "swap $50 of HYPE to 0x2222222222222222222222222222222222222222 on Elysium" });
       expect(r.json.data.quoteArgs).toBeNull();
-      expect(r.json.data.amountNote).toMatch(/No fresh price feed/);
+      expect(r.json.data.amountNote).toMatch(/stale or paused/);
+      await close();
+    }
+    {
+      // network trouble twice: says so, never guesses a price
+      const down = rpcRoute({ eth_call: () => { throw new Error("rate limited"); } });
+      const { call, close } = await connect(fakeFetch([(u, i) => { try { return down(u, i); } catch { return new Response("busy", { status: 502 }); } }]), env, opts);
+      const r = await call("router_parse_order", { text: "swap $50 of HYPE to 0x2222222222222222222222222222222222222222 on Elysium" });
+      expect(r.json.data.quoteArgs).toBeNull();
+      expect(r.json.data.amountNote).toMatch(/could not be read just now/);
       await close();
     }
   });

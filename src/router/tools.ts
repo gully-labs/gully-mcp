@@ -257,19 +257,27 @@ export function checkSteps(chainId: number, src: Sources, tokenIn: string, steps
 
 // ---------- USD amounts for parsed orders ----------
 
-async function nativeUsd(ctx: Ctx, chainId: number): Promise<{ price: number; feed: string; updatedAt: number } | null> {
+type NativeUsd = { ok: true; price: number; feed: string; updatedAt: number } | { ok: false; why: "no_feed" | "stale" | "unreadable" };
+
+async function nativeUsd(ctx: Ctx, chainId: number): Promise<NativeUsd> {
   const pair = routerChain(chainId)?.nativeUsdFeed;
   const feed = pair ? CAIRN_ELYSIUM_FEEDS[pair] : undefined;
-  if (!feed) return null;
-  try {
-    const raw = await ctx.rpc<string>(99901, "eth_call", [{ to: feed, data: encodeFunctionData({ abi: FEED, functionName: "latestRoundData" }) }, "latest"]);
-    const [, answer, , updatedAt] = decodeFunctionResult({ abi: FEED, functionName: "latestRoundData", data: raw as `0x${string}` }) as readonly [bigint, bigint, bigint, bigint, bigint];
-    const age = ctx.now() - Number(updatedAt);
-    if (answer <= 0n || age > 2 * 3600 || age < -300) return null; // stale or odd: refuse to convert
-    return { price: Number(answer) / 1e8, feed: `Cairn ${pair} on Kinetiq Elysium (${feed})`, updatedAt: Number(updatedAt) };
-  } catch {
-    return null;
+  if (!feed) return { ok: false, why: "no_feed" };
+  // Kinetiq Elysium's RPC rate-limits bursts: one read, one retry after a short pause.
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const raw = await ctx.rpc<string>(99901, "eth_call", [{ to: feed, data: encodeFunctionData({ abi: FEED, functionName: "latestRoundData" }) }, "latest"]);
+      const [, answer, , updatedAt] = decodeFunctionResult({ abi: FEED, functionName: "latestRoundData", data: raw as `0x${string}` }) as readonly [bigint, bigint, bigint, bigint, bigint];
+      const age = ctx.now() - Number(updatedAt);
+      if (answer <= 0n || age > 2 * 3600 || age < -300) return { ok: false, why: "stale" }; // stale or odd: refuse to convert
+      return { ok: true, price: Number(answer) / 1e8, feed: `Cairn ${pair} on Kinetiq Elysium (${feed})`, updatedAt: Number(updatedAt) };
+    } catch (e) {
+      // a reverted read is a stale or paused feed (GullyOracleFeed reverts then); anything else is the network
+      if (e instanceof GullyError && /revert/i.test(e.message + (e.extra.hint ?? ""))) return { ok: false, why: "stale" };
+      if (attempt === 0) await new Promise((r) => setTimeout(r, 1200));
+    }
   }
+  return { ok: false, why: "unreadable" };
 }
 
 // ---------- tools ----------
@@ -444,12 +452,13 @@ export const ROUTER_TOOLS: Tool[] = [
         amountNote = `$${o.amount.value} of ${tin.symbol} is ${o.amount.value} ${tin.symbol} (a dollar stablecoin).`;
       } else if (o.tokenIn.kind === "known" && o.tokenIn.native) {
         const px = await nativeUsd(ctx, o.chainId);
-        if (px) {
+        if (px.ok) {
           const units = Math.floor((Number(o.amount.value) / px.price) * 1e6) / 1e6; // 6 decimals, rounded down
           amountIn = toBaseUnits(units.toFixed(6), tin.decimals).toString();
           amountNote = `$${o.amount.value} at ${tin.symbol} = $${px.price.toFixed(4)} (${px.feed}, updated ${new Date(px.updatedAt * 1000).toISOString()}) is ${units.toFixed(6)} ${tin.symbol}. Price feed is beta and not audited.`;
         } else {
-          amountNote = `No fresh price feed for ${tin.symbol} here, so the dollar amount was not turned into a token amount. Give the amount in ${tin.symbol}.`;
+          const why = px.why === "unreadable" ? "the price feed could not be read just now (try again)" : px.why === "stale" ? `the ${tin.symbol} price feed is stale or paused` : `there is no price feed for ${tin.symbol}`;
+          amountNote = `The dollar amount was not turned into a token amount: ${why}. Give the amount in ${tin.symbol}.`;
         }
       } else {
         amountNote = "A dollar amount is only turned into a token amount for stablecoins and native coins with a fresh Cairn feed. Give the amount in the token.";
