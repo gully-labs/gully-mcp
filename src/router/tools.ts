@@ -50,6 +50,10 @@ function routerError(chainId: number, status: number, json: unknown): GullyError
   const msg = String(e.message ?? "").slice(0, 300);
   if (status === 404 && code === "NOT_FOUND") return new GullyError("not_available", `RouterHouse does not serve chain ${chainId}.`, { hint: "Call router_chains for the served chains." });
   if (code === "NO_ROUTE") return new GullyError("not_found", "No route: no venue the router knows has a pool for this pair on this chain.", { status, details: { routerCode: code } });
+  // The router's own limits (apps/api/src/router/limits.ts): an honest refusal, said in its words.
+  if (["TRADE_SIZE_UNKNOWN", "TRADE_TOO_LARGE", "PRICE_IMPACT_TOO_HIGH", "ROUTER_PAUSED"].includes(code)) {
+    return new GullyError("not_available", `The router will not route this trade: ${msg}`, { status, details: { routerCode: code } });
+  }
   if (status === 400) return new GullyError("bad_input", `The router refused the request: ${msg}`, { status, details: { routerCode: code } });
   return new GullyError("upstream_error", `The router answered ${code || `HTTP ${status}`}${msg ? `: ${msg}` : ""}`, { status, details: { routerCode: code, ...(e.details ? { routerDetails: clip(e.details, 10, 300) } : {}) } });
 }

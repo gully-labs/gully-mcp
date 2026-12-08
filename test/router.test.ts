@@ -193,6 +193,19 @@ describe("router tools over MCP", () => {
     await close();
   });
 
+  it("passes the router's own limit refusals on as honest not_available answers", async () => {
+    const answer = (status: number, code: string, message: string): Route => (u) =>
+      u.includes("/8453/quote") ? new Response(JSON.stringify({ error: { code, message } }), { status, headers: { "content-type": "application/json" } }) : undefined;
+    for (const [status, code] of [[422, "TRADE_SIZE_UNKNOWN"], [422, "TRADE_TOO_LARGE"], [503, "ROUTER_PAUSED"]] as const) {
+      _resetRouterCachesForTests();
+      const { call, close } = await connect(fakeFetch([answer(status, code, "said by the router"), ...routerRoutes()]), env, opts);
+      const r = await call("router_quote", { chainId: 8453, tokenIn: NATIVE, tokenOut: BASE_USDC, amountIn: "1" });
+      expect(r.json.error).toMatchObject({ code: "not_available", details: { routerCode: code } });
+      expect(r.json.error.message).toContain("said by the router");
+      await close();
+    }
+  });
+
   it("router_quote refuses ambiguous amounts and unserved chains", async () => {
     const { call, close } = await connect(fakeFetch(routerRoutes()), env, opts);
     expect((await call("router_quote", { chainId: 8453, tokenIn: NATIVE, tokenOut: BASE_USDC })).json.error.code).toBe("bad_input");

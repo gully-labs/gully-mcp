@@ -63,7 +63,7 @@ export function makeHttp(cfg: Config, fetchImpl: FetchLike = fetch as FetchLike)
         hint: "Wait and retry. Set GULLY_API_KEY for higher limits.",
       });
     }
-    if (keepErrors && res.status >= 400 && res.status < 500) {
+    if (keepErrors && res.status >= 400 && res.status < 600) {
       const t = await res.text();
       let json: unknown = null;
       try {

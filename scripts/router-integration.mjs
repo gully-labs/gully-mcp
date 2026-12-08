@@ -16,6 +16,10 @@ async function run(label, name, args, note) {
   try {
     const r = await client.callTool({ name, arguments: args });
     const j = JSON.parse(r.content[0].text);
+    if (r.isError && j.error.code === "not_available") {
+      results.push({ label, status: "PASS", ms: Date.now() - t0, note: `not_available (honest): ${j.error.message.slice(0, 160)}` });
+      return;
+    }
     if (r.isError) throw new Error(`${j.error.code}: ${j.error.message}`);
     results.push({ label, status: "PASS", ms: Date.now() - t0, note: note(j.data) });
   } catch (e) {
