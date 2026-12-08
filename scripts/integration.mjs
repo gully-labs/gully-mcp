@@ -1,7 +1,7 @@
 // Live integration check. Run BY HAND, never in CI: it calls the public Gully endpoints.
 //   npm run build && npm run integration
-// Run it once from a Gully box too (the laptop's network filters some Gully hosts):
-//   ssh deploy@57.129.137.57  then, in a checkout: node scripts/integration.mjs
+// Some networks filter Gully hosts. If the checks cannot connect, run it from another network or a server:
+//   in a checkout there: npm ci && npm run build && node scripts/integration.mjs
 // Exit code 1 if any check FAILS. "not_available" answers count as PASS when the tool says so honestly.
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
