@@ -30,8 +30,8 @@ export const rpcRoute =
     return { jsonrpc: "2.0", id: body.id, result: h(body.params) };
   };
 
-export async function connect(fetchImpl: FetchLike, env: NodeJS.ProcessEnv = {}) {
-  const server = createServer({ config: loadConfig(env), fetch: fetchImpl });
+export async function connect(fetchImpl: FetchLike, env: NodeJS.ProcessEnv = {}, opts: { now?: () => number; paymentReceipt?: string } = {}) {
+  const server = createServer({ config: loadConfig(env), fetch: fetchImpl, ...opts });
   const client = new Client({ name: "test", version: "0" });
   const [a, b] = InMemoryTransport.createLinkedPair();
   await Promise.all([server.connect(a), client.connect(b)]);

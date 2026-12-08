@@ -346,6 +346,6 @@ describe('createRunner (in-process)', () => {
     const unk = await r.call('send_transaction', {});
     expect(unk.isError).toBe(true);
     expect(r.tools.map((t) => t.name)).not.toContain('send_transaction');
-    expect(r.tools.length).toBe(17);
+    expect(r.tools.length).toBe(23);
   });
 });

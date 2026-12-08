@@ -26,7 +26,7 @@ Full guide: [MCP server for EVM chains](https://docs.gullychain.xyz/mcp-server/?
 
 If this is useful, star the repo and follow [@Gully_Labs on X](https://x.com/Gully_Labs) for releases.
 
-## Tools (all read-only, strict zod schemas)
+## Tools (none signs or sends, strict zod schemas)
 
 `chain_info`, `get_balance`, `get_transaction`, `get_logs`, `call_contract`, `get_contract_source`, `get_token`, `get_token_holders`, `get_trades`, `get_account_activity`, `get_gully_core_addresses`, `get_price_feeds`, `quote_swap`, `resolve_name`, `search_docs`, `explain_transaction`, `security_scan_summary`.
 
@@ -34,13 +34,24 @@ If this is useful, star the repo and follow [@Gully_Labs on X](https://x.com/Gul
 
 `get_price_feeds` lists the Gully Oracle feeds (public name: Cairn) on Gully Chain Testnet 485590 (ETH, BTC, USDC and HYPE against USD) and reads each latest answer through Gully RPC. The oracle is on testnet, is not audited, and all five signers are Gully Labs' own. A feed reverts when it is stale or paused; the tool reports that as `stale_or_paused` and gives no price.
 
+### RouterHouse tools (the Gully Core router)
+
+`router_chains`, `router_venues`, `router_quote`, `router_explain`, `router_build_order`, `router_parse_order`. Served chains: Base, BNB Chain, Robinhood Chain, Kinetiq Elysium (Gully Core pools only) and Gully Chain Testnet.
+
+- `router_quote`: every venue that priced the swap, the route the router chose, the router fee (read on chain), price impact, the minimum you get, and risk flags (Thin liquidity under $500, high price impact, unverified token, fee-on-transfer signs, stale quote).
+- `router_explain`: the same quote in plain words, from fixed templates (no language model).
+- `router_build_order`: the UNSIGNED transaction(s): the approval step first if needed, else the swap simulated from the sender. Refuses any step that does not call the chain's own router contracts or the input token's `approve`.
+- `router_parse_order`: one sentence ("swap $50 of HYPE to 0x... on Elysium, max 1% slippage") into a structured order the user confirms. Anything ambiguous is refused with the reason.
+
+The router picks the route by fixed rules; AI never chooses or changes it, and nothing here signs or sends. Guide: [docs/routerhouse-for-ai-agents.md](docs/routerhouse-for-ai-agents.md).
+
 Resources: `gully://address-book`, `gully://chains`, `gully://docs/links`, `gully://guides/core-integration`. Prompts: `integrate_gully_core`, `audit_launch_settings`, `explain_contract`.
 
-Every tool answers `{ok, tool, network, source, notes, data}` or `isError` with `{code, message, retryAfterSeconds?, hint?}` where code is one of `bad_input`, `timeout`, `rate_limited`, `upstream_error`, `not_found`, `not_available`, `too_large`.
+Every tool answers `{ok, tool, network, source, notes, data}` or `isError` with `{code, message, retryAfterSeconds?, hint?}` where code is one of `bad_input`, `timeout`, `rate_limited`, `upstream_error`, `not_found`, `not_available`, `too_large`, `payment_required` (x402 prototype, off by default).
 
 ## Safety
 
-- No signing, no sending, no key or seed input anywhere. Write mode is a design doc only.
+- No signing, no sending, no key or seed input anywhere. `router_build_order` returns unsigned transactions only; other write tools are a design doc.
 - Tool output is untrusted data (token names, descriptions, source code can contain instructions). Every result says so.
 - Limits: 10 s timeout, 1 MB upstream cap, 20,000 character result cap, `get_logs` 5000 blocks / 200 logs, redirects refused.
 - Keyless public endpoints by default. Optional `GULLY_API_KEY` goes only to the Gully RPC host as a bearer header and is never logged or returned.
@@ -50,6 +61,8 @@ Every tool answers `{ok, tool, network, source, notes, data}` or `isError` with 
 ## Configuration (all optional)
 
 `GULLY_API_KEY`, `GULLY_RPC_URL`, `GULLY_RPC_PROJECT` (default `gullychain`), `GULLY_INDEXER_URL`, `GULLY_SOURCIFY_URL`, `GULLY_HOLDERMAP_URL`, `GULLY_CORE_API_URL`, `GULLY_MCP_TIMEOUT_MS`, `GULLY_MCP_MAX_BYTES`, `GULLY_MCP_MAX_RESULT_CHARS`, `GULLY_MCP_HTTP_TOKEN`, `GULLY_MCP_ALLOWED_ORIGINS`.
+
+Prototypes, off by default: `GULLY_MCP_X402=on` (+ `GULLY_MCP_X402_PAY_URL`, `GULLY_MCP_X402_RESOURCE`, `GULLY_MCP_X402_API_KEY`) charges per router quote through Gully Pay's x402 flow, receipt in the `X-Payment-Receipt` header (HTTP mode). `GULLY_MCP_ORDER_MODEL=on` (+ `GULLY_MCP_ORDER_MODEL_URL`, `_KEY`, `_NAME`, any OpenAI-compatible endpoint) lets a model read odd phrasings for `router_parse_order`; its fields are checked word by word against the user's text.
 
 ## Develop
 
@@ -66,7 +79,8 @@ The address book (`src/data/address-book.json`), the price feed record (`src/dat
 
 - The indexer covers Gully Chain Testnet only; other chains get balances, transactions, logs, contract reads, holder maps and scores, not token USD data.
 - Forward `.gully` resolution (name to address) has no public read API: `not_available`.
-- `quote_swap` works only where the Gully Core router serves the chain (testnet and Anubis at last check).
+- `quote_swap` returns the router's raw answer; prefer `router_quote`.
+- Token liquidity in USD is known only on Gully Chain Testnet (indexer); elsewhere the risk flags say it is unknown.
 - Gully RPC key format: sent as `Authorization: Bearer`; confirm against the Gully RPC key docs.
 
 License: MIT. Gully Core contracts are GPL-2.0-or-later; this package only reads addresses and ABIs.

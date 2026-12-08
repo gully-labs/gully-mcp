@@ -38,6 +38,18 @@ export interface Config {
   maxBytes: number; // response body cap per upstream call
   maxResultChars: number; // tool result cap
   userAgent: string;
+  /** x402 pay-per-call prototype for router quotes. OFF unless GULLY_MCP_X402=on. */
+  x402: {
+    on: boolean;
+    /** Gully Pay x402 API base, e.g. https://gullypay.xyz/api/x402 (requirements, verify). */
+    payBase: string;
+    /** The resource URL registered as an x402 endpoint in Gully Pay for router quotes. */
+    resource: string;
+    /** Gully Pay API key with x402 verify rights. Sent only to payBase; never logged or returned. */
+    apiKey: string | undefined;
+  };
+  /** Optional model-backed order parser. OFF unless GULLY_MCP_ORDER_MODEL=on and a URL + key are set. */
+  orderModel: { on: boolean; url: string | undefined; key: string | undefined; model: string };
 }
 
 const num = (v: string | undefined, d: number) => {
@@ -61,6 +73,18 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     timeoutMs: num(env.GULLY_MCP_TIMEOUT_MS, 10_000),
     maxBytes: num(env.GULLY_MCP_MAX_BYTES, 1_000_000),
     maxResultChars: num(env.GULLY_MCP_MAX_RESULT_CHARS, 20_000),
-    userAgent: "gully-mcp/0.1.1",
+    userAgent: "gully-mcp/0.2.0",
+    x402: {
+      on: env.GULLY_MCP_X402 === "on",
+      payBase: trim(env.GULLY_MCP_X402_PAY_URL ?? "https://gullypay.xyz/api/x402"),
+      resource: env.GULLY_MCP_X402_RESOURCE ?? "https://mcp.routerhouse.xyz/tools/router_quote",
+      apiKey: env.GULLY_MCP_X402_API_KEY?.trim() || undefined,
+    },
+    orderModel: {
+      on: env.GULLY_MCP_ORDER_MODEL === "on" && Boolean(env.GULLY_MCP_ORDER_MODEL_URL) && Boolean(env.GULLY_MCP_ORDER_MODEL_KEY),
+      url: env.GULLY_MCP_ORDER_MODEL_URL ? trim(env.GULLY_MCP_ORDER_MODEL_URL) : undefined,
+      key: env.GULLY_MCP_ORDER_MODEL_KEY?.trim() || undefined,
+      model: env.GULLY_MCP_ORDER_MODEL_NAME ?? "gully-ai",
+    },
   };
 }
