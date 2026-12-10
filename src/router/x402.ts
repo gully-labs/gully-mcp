@@ -1,59 +1,83 @@
 /**
- * x402 pay-per-call PROTOTYPE for RouterHouse quotes. OFF by default (GULLY_MCP_X402=on turns it on).
+ * Paid quotes for agents without a key: the SERVER path. OFF by default (GULLY_MCP_X402=on turns it on).
  *
- * It uses Gully Pay's own x402 flow (gull-pay apps/api/src/modules/x402):
- *   1. No receipt: the tool answers `payment_required` with the requirements Gully Pay advertises for
- *      the registered resource (GET <payBase>/requirements/<resource> answers HTTP 402 + `accepts`).
- *   2. The agent pays on chain and posts the tx to Gully Pay (POST <payBase>/pay), which returns a
- *      receipt token. This server never sees or moves funds.
- *   3. The agent repeats the call with the header `X-Payment-Receipt: <token>`; this server checks it
- *      with Gully Pay (POST <payBase>/verify, merchant API key) and accepts each receipt ONCE.
+ * api.routerhouse.xyz sells quotes past its free limit through x402 (HTTP 402 with payment requirements, payments
+ * through Gully Pay to RouterHouse's own merchant; used receipts are kept there, on disk). This module only carries
+ * things between the agent and that API:
+ *   1. the free router limit is used up -> the tool asks the RouterHouse API instead;
+ *   2. the API answers 402 -> the tool answers `payment_required` with the API's own `accepts[]` and steps;
+ *   3. the agent pays on chain and repeats the call with `payment: { txHash, payer, network }` (or the HTTP headers
+ *      X-PAYMENT / X-Payment-Receipt); the API checks it and answers the quote plus a receipt for the calls left.
  *
- * Prototype limits: the used-receipt set is in memory (one process; a restart forgets it, and several
- * replicas would each accept the same receipt once). Production needs a shared store. Price is the
- * merchant's endpoint price in Gully Pay; the PROPOSED price is in docs/routerhouse-for-ai-agents.md.
+ * Nothing is checked, kept or charged here: no Gully Pay key, no receipt list, no wallet. The earlier prototype
+ * (an in-memory used-receipt list in this process) is gone.
  */
 
 import type { Ctx } from "../context.js";
 import { GullyError } from "../http.js";
 
-const used = new Map<string, number>(); // receipt -> unix seconds it may be forgotten
-
-export function _resetX402ForTests() {
-  used.clear();
+export interface Payment {
+  /** A receipt from an earlier paid answer (X-Payment-Receipt). */
+  receipt?: string;
+  /** The payment transaction, the address that sent it, and the network from accepts[]. */
+  txHash?: string;
+  payer?: string;
+  network?: string;
 }
 
-async function requirements(ctx: Ctx): Promise<unknown> {
-  try {
-    const r = await ctx.http.getJsonStatus(`${ctx.cfg.x402.payBase}/requirements/${encodeURIComponent(ctx.cfg.x402.resource)}`);
-    if (r.status === 402) return r.json;
-    return null;
-  } catch {
-    return null;
+const RECEIPT = /^[A-Za-z0-9._-]{8,200}$/;
+
+/** The payment this call carries: the tool argument first, else what the HTTP request sent. */
+export function paymentOf(ctx: Ctx, arg?: Payment): { headers: Record<string, string> } | null {
+  const p = arg ?? {};
+  if (p.receipt) {
+    if (!RECEIPT.test(p.receipt)) throw new GullyError("bad_input", "payment.receipt is not in the expected format.");
+    return { headers: { "x-payment-receipt": p.receipt } };
   }
+  if (p.txHash || p.payer || p.network) {
+    if (!p.txHash || !p.payer || !p.network) throw new GullyError("bad_input", "payment needs txHash, payer and network together (or a receipt).");
+    const body = { x402Version: 1, scheme: "exact", network: p.network, payload: { txHash: p.txHash, payer: p.payer } };
+    return { headers: { "x-payment": Buffer.from(JSON.stringify(body)).toString("base64") } };
+  }
+  if (ctx.paymentReceipt && RECEIPT.test(ctx.paymentReceipt)) return { headers: { "x-payment-receipt": ctx.paymentReceipt } };
+  if (ctx.xPayment && ctx.xPayment.length <= 4000) return { headers: { "x-payment": ctx.xPayment } };
+  return null;
 }
 
-/** Throws `payment_required` unless the request carries a fresh, valid, unused Gully Pay receipt for this resource. */
-export async function requirePayment(ctx: Ctx): Promise<{ payer: string | null; receipt: string } | null> {
-  if (!ctx.cfg.x402.on) return null;
-  const now = ctx.now();
-  for (const [k, until] of used) if (until <= now) used.delete(k);
-  const receipt = ctx.paymentReceipt;
-  if (!receipt) {
-    throw new GullyError("payment_required", "This server charges per quote (x402). Pay through Gully Pay, then send the receipt.", {
-      hint: `Pay with POST ${ctx.cfg.x402.payBase}/pay, then repeat the call with the header X-Payment-Receipt: <receiptToken>.`,
-      details: { x402Version: 1, resource: ctx.cfg.x402.resource, requirements: await requirements(ctx) },
+export interface PaidQuote {
+  /** The RouterHouse Order API's quote answer, as it gave it. */
+  quote: unknown;
+  /** Set when this call was paid for. */
+  payment: { receipt: string | null; callsRemaining: number | null; expires: string | null } | null;
+}
+
+/**
+ * Ask the RouterHouse Order API for the quote, with the payment if there is one. 402 -> `payment_required` carrying
+ * the API's requirements; 429 -> `rate_limited` (paid calls are switched off on the server, or its own limit).
+ */
+export async function paidQuote(ctx: Ctx, q: { chainId: number; tokenIn: string; tokenOut: string; amountIn: string; slippageBps?: number }, pay: { headers: Record<string, string> } | null): Promise<PaidQuote> {
+  const qs = new URLSearchParams({ chainId: String(q.chainId), inputToken: q.tokenIn, outputToken: q.tokenOut, amount: q.amountIn, ...(q.slippageBps !== undefined ? { slippageBps: String(q.slippageBps) } : {}) });
+  const r = await ctx.http.getJsonStatus(`${ctx.cfg.x402.api}/v1/quote?${qs}`, { headers: pay?.headers ?? {} });
+  if (r.status === 402) {
+    const j = (r.json ?? {}) as { error?: { code?: string; message?: string }; accepts?: unknown; pay?: unknown; resource?: unknown };
+    throw new GullyError("payment_required", String(j.error?.message ?? "This quote must be paid for (x402).").slice(0, 300), {
+      status: 402,
+      hint: "Pay one of accepts[] on chain, then call again with payment: { txHash, payer, network }. Later calls: payment: { receipt }. A free API key avoids paying per call.",
+      details: { x402Version: 1, code: j.error?.code ?? "PAYMENT_REQUIRED", resource: j.resource ?? null, accepts: j.accepts ?? [], pay: j.pay ?? null },
     });
   }
-  if (!/^[A-Za-z0-9._-]{8,200}$/.test(receipt)) throw new GullyError("payment_required", "The payment receipt is not in the expected format.");
-  if (used.has(receipt)) throw new GullyError("payment_required", "This receipt was already used. Each receipt pays for one quote.");
-  if (!ctx.cfg.x402.apiKey) throw new GullyError("not_available", "Payments are switched on but this server has no Gully Pay key to check receipts.");
-  const r = await ctx.http.postJsonStatus(`${ctx.cfg.x402.payBase}/verify`, { receiptToken: receipt }, { headers: { authorization: `Bearer ${ctx.cfg.x402.apiKey}` } });
-  const v = (r.json ?? {}) as { valid?: boolean; resource?: string; expiresAt?: string; payer?: string };
-  if (r.status >= 400 || v.valid !== true) throw new GullyError("payment_required", "Gully Pay did not accept this receipt.");
-  if (v.resource !== ctx.cfg.x402.resource) throw new GullyError("payment_required", "This receipt pays for a different resource.");
-  const exp = v.expiresAt ? Math.floor(Date.parse(v.expiresAt) / 1000) : NaN;
-  if (!Number.isFinite(exp) || exp <= now) throw new GullyError("payment_required", "This receipt has expired.");
-  used.set(receipt, exp);
-  return { payer: typeof v.payer === "string" ? v.payer : null, receipt };
+  if (r.status >= 400) {
+    const e = ((r.json ?? {}) as { error?: { code?: string; message?: string } }).error ?? {};
+    const msg = String(e.message ?? "").slice(0, 300);
+    if (r.status === 404) throw new GullyError("not_found", msg || "No route for this pair.", { status: 404 });
+    if (r.status === 400 || r.status === 422) throw new GullyError("bad_input", `The RouterHouse API refused the request: ${msg}`, { status: r.status });
+    throw new GullyError("upstream_error", `The RouterHouse API answered ${e.code ?? `HTTP ${r.status}`}${msg ? `: ${msg}` : ""}`, { status: r.status });
+  }
+  const h = r.headers;
+  const paid = h["x-ratelimit-tier"] === "x402";
+  const left = Number(h["x-payment-calls-remaining"]);
+  return {
+    quote: r.json,
+    payment: paid ? { receipt: h["x-payment-receipt"] ?? null, callsRemaining: Number.isFinite(left) ? left : null, expires: h["x-payment-expires"] ?? null } : null,
+  };
 }

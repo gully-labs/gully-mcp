@@ -19,7 +19,7 @@ import { feeOnTransferSigns, riskFlags, type QuoteFacts, type TokenFacts } from 
 import { modelParseOrder } from "./model-parse.js";
 import { toBaseUnits } from "./parse.js";
 import { CAIRN_ELYSIUM_FEEDS, NATIVE, ROUTER_CHAINS, knownToken, routerChain } from "./tokens.js";
-import { requirePayment } from "./x402.js";
+import { paidQuote, paymentOf, type Payment } from "./x402.js";
 
 export const PERMIT2_CANONICAL = "0x000000000022D473030F116dDEE9F6B43aC78BA3";
 const PERMIT2_BY_CHAIN: Record<number, string> = { 6714: "0xFB8D25F84898b6Cd01468c6cc8692cf950784838" };
@@ -28,6 +28,10 @@ const addr = z.string().regex(/^0x[0-9a-fA-F]{40}$/, "must be a 0x address (20 b
 const chainIdS = z.number().int().positive().describe("Chain id: 8453 Base, 56 BNB Chain, 4663 Robinhood Chain, 99901 Kinetiq Elysium, 485590 Gully Chain Testnet.");
 const rawAmount = z.string().regex(/^\d{1,78}$/).describe("Amount of tokenIn in its smallest unit (integer string).");
 const humanAmount = z.string().regex(/^(\d+(\.\d+)?|\.\d+)$/).describe('Amount of tokenIn as a decimal, e.g. "0.5" (decimals are read from the token).');
+const paymentS = z
+  .object({ receipt: z.string().max(200).optional(), txHash: z.string().max(100).optional(), payer: z.string().max(64).optional(), network: z.string().max(40).optional() })
+  .optional()
+  .describe("Only when a quote answered payment_required (x402): { txHash, payer, network } of the payment you sent, or { receipt } from an earlier paid answer.");
 const slippage = z.number().int().min(0).max(5000).optional().describe("Max slippage in basis points (50 = 0.5%). Default: the router's.");
 
 const NOTES = [
@@ -334,11 +338,23 @@ export const ROUTER_TOOLS: Tool[] = [
     title: "RouterHouse: quote with venue comparison",
     description:
       "Quote an exact-input swap. Shows every venue that priced it, the route the router chose (by its fixed rules), the router fee, price impact, the minimum you get, and risk flags (thin liquidity, high impact, unverified token, fee-on-transfer signs, stale quote). Never builds or sends anything.",
-    inputSchema: { chainId: chainIdS, tokenIn: addr, tokenOut: addr, amountIn: rawAmount.optional(), amount: humanAmount.optional(), slippageBps: slippage },
-    async run(ctx, a) {
-      const paid = await requirePayment(ctx);
-      const x = await quoteWithFacts(ctx, a);
-      return { data: { ...quoteData(x), ...(paid ? { payment: { receipt: "accepted", payer: paid.payer } } : {}) }, chainId: a.chainId, source: "RouterHouse router API (read on chain at the quoted block)", notes: NOTES };
+    inputSchema: { chainId: chainIdS, tokenIn: addr, tokenOut: addr, amountIn: rawAmount.optional(), amount: humanAmount.optional(), slippageBps: slippage, payment: paymentS },
+    async run(ctx, a: { chainId: number; tokenIn: string; tokenOut: string; amountIn?: string; amount?: string; slippageBps?: number; payment?: Payment }) {
+      // Paid quotes (off unless GULLY_MCP_X402=on): with a payment, or once the free limit is used up, the RouterHouse
+      // Order API answers instead. It sells the call (x402) and keeps the receipts; nothing is charged here.
+      const pay = ctx.cfg.x402.on ? paymentOf(ctx, a.payment) : null;
+      if (!pay) {
+        try {
+          const x = await quoteWithFacts(ctx, a);
+          return { data: quoteData(x), chainId: a.chainId, source: "RouterHouse router API (read on chain at the quoted block)", notes: NOTES };
+        } catch (e) {
+          if (!ctx.cfg.x402.on || !(e instanceof GullyError) || e.code !== "rate_limited") throw e;
+        }
+      }
+      const tin = await tokenMeta(ctx, a.chainId, a.tokenIn);
+      const amountIn = await resolveAmount(ctx, a.chainId, tin, a);
+      const p = await paidQuote(ctx, { chainId: a.chainId, tokenIn: a.tokenIn, tokenOut: a.tokenOut, amountIn, ...(a.slippageBps !== undefined ? { slippageBps: a.slippageBps } : {}) }, pay);
+      return { data: { paid: Boolean(p.payment), payment: p.payment, quote: p.quote }, chainId: a.chainId, source: "RouterHouse Order API (api.routerhouse.xyz)", notes: [...NOTES, ...(p.payment ? ["This call was paid for (x402). Keep payment.receipt for the calls left on it."] : [])] };
     },
   },
   {
@@ -347,7 +363,6 @@ export const ROUTER_TOOLS: Tool[] = [
     description: "Quote, then explain in plain words why the router chose that route, what the fee and price impact are, and the minimum you get. The words come from fixed templates over the quote's own numbers (no language model).",
     inputSchema: { chainId: chainIdS, tokenIn: addr, tokenOut: addr, amountIn: rawAmount.optional(), amount: humanAmount.optional(), slippageBps: slippage },
     async run(ctx, a) {
-      await requirePayment(ctx);
       const x = await quoteWithFacts(ctx, a);
       const e = explainQuote(x.q, x.meta, ctx.now());
       return { data: { explanation: e.text, lines: e.lines, riskFlags: x.flags, quote: { requestId: x.q.requestId, blockNumber: x.q.blockNumber, expiresAt: x.q.expiresAt } }, chainId: a.chainId, source: "RouterHouse router API + fixed templates", notes: NOTES };

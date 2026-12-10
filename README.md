@@ -47,7 +47,7 @@ The router picks the route by fixed rules; AI never chooses or changes it, and n
 
 Resources: `gully://address-book`, `gully://chains`, `gully://docs/links`, `gully://guides/core-integration`. Prompts: `integrate_gully_core`, `audit_launch_settings`, `explain_contract`.
 
-Every tool answers `{ok, tool, network, source, notes, data}` or `isError` with `{code, message, retryAfterSeconds?, hint?}` where code is one of `bad_input`, `timeout`, `rate_limited`, `upstream_error`, `not_found`, `not_available`, `too_large`, `payment_required` (x402 prototype, off by default).
+Every tool answers `{ok, tool, network, source, notes, data}` or `isError` with `{code, message, retryAfterSeconds?, hint?}` where code is one of `bad_input`, `timeout`, `rate_limited`, `upstream_error`, `not_found`, `not_available`, `too_large`, `payment_required` (paid quotes without a key, off by default).
 
 ## Safety
 
@@ -62,7 +62,7 @@ Every tool answers `{ok, tool, network, source, notes, data}` or `isError` with 
 
 `GULLY_API_KEY`, `GULLY_RPC_URL`, `GULLY_RPC_PROJECT` (default `gullychain`), `GULLY_INDEXER_URL`, `GULLY_SOURCIFY_URL`, `GULLY_HOLDERMAP_URL`, `GULLY_CORE_API_URL`, `GULLY_MCP_TIMEOUT_MS`, `GULLY_MCP_MAX_BYTES`, `GULLY_MCP_MAX_RESULT_CHARS`, `GULLY_MCP_HTTP_TOKEN`, `GULLY_MCP_ALLOWED_ORIGINS`.
 
-Prototypes, off by default: `GULLY_MCP_X402=on` (+ `GULLY_MCP_X402_PAY_URL`, `GULLY_MCP_X402_RESOURCE`, `GULLY_MCP_X402_API_KEY`) charges per router quote through Gully Pay's x402 flow, receipt in the `X-Payment-Receipt` header (HTTP mode). `GULLY_MCP_ORDER_MODEL=on` (+ `GULLY_MCP_ORDER_MODEL_URL`, `_KEY`, `_NAME`, any OpenAI-compatible endpoint) lets a model read odd phrasings for `router_parse_order`; its fields are checked word by word against the user's text.
+Off by default: `GULLY_MCP_X402=on` (+ `GULLY_MCP_ROUTERHOUSE_API`, default `https://api.routerhouse.xyz`) lets `router_quote` use the RouterHouse Order API's pay-per-call path (x402) once the free limit is used up: the API's payment requirements come back as `payment_required`, and `payment: { txHash, payer, network }` or `payment: { receipt }` (HTTP mode: the `X-PAYMENT` / `X-Payment-Receipt` headers) is passed on to it. This server holds no payment key and keeps no receipts. `GULLY_MCP_ORDER_MODEL=on` (+ `GULLY_MCP_ORDER_MODEL_URL`, `_KEY`, `_NAME`, any OpenAI-compatible endpoint) lets a model read odd phrasings for `router_parse_order`; its fields are checked word by word against the user's text.
 
 ## Develop
 

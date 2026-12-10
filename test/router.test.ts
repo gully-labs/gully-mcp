@@ -5,7 +5,6 @@ import { parseOrder, toBaseUnits } from "../src/router/parse.js";
 import { feeOnTransferSigns, riskFlags, type QuoteFacts } from "../src/router/risk.js";
 import { compareVenues, explainQuote, type ExplainMeta, type QuoteView } from "../src/router/explain.js";
 import { _resetRouterCachesForTests } from "../src/router/tools.js";
-import { _resetX402ForTests } from "../src/router/x402.js";
 import quoteFx from "./fixtures/router-quote-8453.json" with { type: "json" };
 import sourcesFx from "./fixtures/router-sources-8453.json" with { type: "json" };
 import approvalFx from "./fixtures/router-approval-8453.json" with { type: "json" };
@@ -18,7 +17,6 @@ const NOW = QUOTE.quotedAt + 5; // a fixed clock, inside the quote's 30 s life
 
 afterEach(() => {
   _resetRouterCachesForTests();
-  _resetX402ForTests();
 });
 
 const routerRoutes = (extra: Route[] = []): Route[] => [
@@ -355,59 +353,81 @@ describe("model-backed parser (flag)", () => {
   });
 });
 
-describe("x402 pay-per-call prototype (flag)", () => {
-  const xEnv = { GULLY_MCP_X402: "on", GULLY_MCP_X402_PAY_URL: "https://pay.test/api/x402", GULLY_MCP_X402_RESOURCE: "https://mcp.test/tools/router_quote", GULLY_MCP_X402_API_KEY: "rk_test" };
-  const pay = (verify: (body: any, init?: RequestInit) => unknown): Route => (u, i) => {
-    if (u.startsWith("https://pay.test/api/x402/requirements/")) return new Response(JSON.stringify({ x402Version: 1, accepts: [{ scheme: "exact", network: "base", asset: "USDC", amount: "1000" }] }), { status: 402, headers: { "content-type": "application/json" } });
-    if (u === "https://pay.test/api/x402/verify") return verify(JSON.parse(String(i?.body)), i);
-    return undefined;
-  };
-  const valid = (resource = "https://mcp.test/tools/router_quote") => ({ valid: true, resource, expiresAt: new Date((NOW + 3600) * 1000).toISOString(), payer: WHO, amount: "1000" });
+describe("paid quotes without a key (x402), the server path (flag)", () => {
+  const xEnv = { GULLY_MCP_X402: "on", GULLY_MCP_ROUTERHOUSE_API: "https://rh.test" };
   const args = { chainId: 8453, tokenIn: NATIVE, tokenOut: BASE_USDC, amountIn: "10000000000000000" };
+  const ACCEPTS = [{ scheme: "exact", network: "base", asset: "USDC", amount: "1000", payTo: "0x9999999999999999999999999999999999999999" }];
+  const limited: Route = (u) => (u.includes("/v1/chains/8453/quote") ? new Response("{}", { status: 429, headers: { "retry-after": "2" } }) : undefined);
+  /** The RouterHouse Order API: 402 without a payment header, the quote with one. */
+  const api = (seen: Record<string, string>[] = []): Route => (u, i) => {
+    if (!u.startsWith("https://rh.test/v1/quote?")) return undefined;
+    const h = (i?.headers ?? {}) as Record<string, string>;
+    seen.push(h);
+    if (!h["x-payment"] && !h["x-payment-receipt"]) {
+      return new Response(JSON.stringify({ x402Version: 1, error: { code: "PAYMENT_REQUIRED", message: "The free limit without a key is used up. Pay per call ($0.001 a quote), or use an API key." }, resource: "https://api.routerhouse.xyz/v1/quote", accepts: ACCEPTS, pay: { steps: ["pay"] } }), { status: 402, headers: { "content-type": "application/json" } });
+    }
+    return new Response(JSON.stringify({ chainId: 8453, amountOut: "2000" }), { status: 200, headers: { "content-type": "application/json", "x-ratelimit-tier": "x402", "x-payment-calls-remaining": "4", "x-payment-expires": "2026-12-10T12:00:00.000Z", ...(h["x-payment"] ? { "x-payment-receipt": "rcpt_new_0123456789" } : {}) } });
+  };
 
-  it("is off by default", async () => {
-    const { call, close } = await connect(fakeFetch(routerRoutes()), env, opts);
-    expect((await call("router_quote", args)).isError).toBe(false);
+  it("is off by default: a rate limit stays a rate limit, the RouterHouse API is never asked, a payment is ignored", async () => {
+    const log: { url: string }[] = [];
+    const { call, close } = await connect(fakeFetch([limited, ...routerRoutes()], log), env, opts);
+    const r = await call("router_quote", { ...args, payment: { receipt: "rcpt_abcdef123456" } });
+    expect(r.json.error.code).toBe("rate_limited");
+    expect(log.some((l) => l.url.startsWith("https://rh.test") || l.url.includes("api.routerhouse.xyz"))).toBe(false);
     await close();
   });
 
-  it("asks for payment with Gully Pay's requirements, accepts a receipt once, and sends the key only to Gully Pay", async () => {
-    let auth = "";
-    {
-      const { call, close } = await connect(fakeFetch(routerRoutes([pay(() => valid())])), xEnv, opts);
-      const r = await call("router_quote", args);
-      expect(r.json.error.code).toBe("payment_required");
-      expect(r.json.error.details.requirements.accepts[0]).toMatchObject({ amount: "1000" });
-      await close();
-    }
-    const log: { url: string; init?: RequestInit }[] = [];
-    const routes = routerRoutes([pay((_b, i) => { auth = String((i?.headers as Record<string, string>).authorization); return valid(); })]);
-    {
-      const { call, close } = await connect(fakeFetch(routes, log), xEnv, { ...opts, paymentReceipt: "rcpt_abcdef123456" });
-      const r = await call("router_quote", args);
-      expect(r.isError).toBe(false);
-      expect(r.json.data.payment).toMatchObject({ receipt: "accepted", payer: WHO });
-      expect(auth).toBe("Bearer rk_test");
-      expect(log.filter((l) => !l.url.startsWith("https://pay.test")).every((l) => !JSON.stringify(l.init?.headers ?? {}).includes("rk_test"))).toBe(true);
-      await close();
-    }
-    {
-      const { call, close } = await connect(fakeFetch(routes), xEnv, { ...opts, paymentReceipt: "rcpt_abcdef123456" });
-      const r = await call("router_quote", args);
-      expect(r.json.error.code).toBe("payment_required");
-      expect(r.json.error.message).toMatch(/already used/);
-      await close();
-    }
+  it("on: inside the free limit nothing changes and nothing is asked of the RouterHouse API", async () => {
+    const log: { url: string }[] = [];
+    const { call, close } = await connect(fakeFetch(routerRoutes(), log), xEnv, opts);
+    const r = await call("router_quote", args);
+    expect(r.isError).toBe(false);
+    expect(r.json.data.paid).toBeUndefined();
+    expect(log.some((l) => l.url.startsWith("https://rh.test"))).toBe(false);
+    await close();
   });
 
-  it("refuses a receipt for another resource or one Gully Pay says is not valid", async () => {
-    for (const [v, re] of [[valid("https://other/x"), /different resource/], [{ valid: false }, /did not accept/]] as const) {
-      const { call, close } = await connect(fakeFetch(routerRoutes([pay(() => v)])), xEnv, { ...opts, paymentReceipt: "rcpt_zzzzzzzzz" });
-      const r = await call("router_quote", args);
-      expect(r.json.error.code).toBe("payment_required");
-      expect(r.json.error.message).toMatch(re);
+  it("past the free limit: payment_required with the server's own requirements", async () => {
+    const { call, close } = await connect(fakeFetch([limited, api(), ...routerRoutes()]), xEnv, opts);
+    const r = await call("router_quote", args);
+    expect(r.json.error.code).toBe("payment_required");
+    expect(r.json.error.details.accepts).toEqual(ACCEPTS);
+    expect(r.json.error.message).toMatch(/\$0\.001/);
+    await close();
+  });
+
+  it("a payment goes to the server as X-PAYMENT, the answer carries the receipt and the calls left; a receipt goes as X-Payment-Receipt", async () => {
+    const seen: Record<string, string>[] = [];
+    const { call, close } = await connect(fakeFetch([api(seen), ...routerRoutes()]), xEnv, opts);
+    const r = await call("router_quote", { ...args, payment: { txHash: "0x" + "ab".repeat(32), payer: WHO, network: "base" } });
+    expect(r.isError).toBe(false);
+    expect(r.json.data).toMatchObject({ paid: true, payment: { receipt: "rcpt_new_0123456789", callsRemaining: 4 }, quote: { amountOut: "2000" } });
+    expect(JSON.parse(Buffer.from(seen[0]!["x-payment"]!, "base64").toString())).toEqual({ x402Version: 1, scheme: "exact", network: "base", payload: { txHash: "0x" + "ab".repeat(32), payer: WHO } });
+    const r2 = await call("router_quote", { ...args, payment: { receipt: "rcpt_new_0123456789" } });
+    expect(r2.json.data.payment).toMatchObject({ receipt: null, callsRemaining: 4 });
+    expect(seen[1]!["x-payment-receipt"]).toBe("rcpt_new_0123456789");
+    await close();
+  });
+
+  it("HTTP mode: the request's own X-Payment-Receipt is passed on; a half-given payment is refused before any call", async () => {
+    const seen: Record<string, string>[] = [];
+    {
+      const { call, close } = await connect(fakeFetch([api(seen), ...routerRoutes()]), xEnv, { ...opts, paymentReceipt: "rcpt_abcdef123456" });
+      expect((await call("router_quote", args)).json.data.paid).toBe(true);
+      expect(seen[0]!["x-payment-receipt"]).toBe("rcpt_abcdef123456");
       await close();
-      _resetX402ForTests();
     }
+    const { call, close } = await connect(fakeFetch([api(seen), ...routerRoutes()]), xEnv, opts);
+    const r = await call("router_quote", { ...args, payment: { txHash: "0x" + "ab".repeat(32) } });
+    expect(r.json.error.code).toBe("bad_input");
+    expect(seen.length).toBe(1);
+    await close();
+  });
+
+  it("holds no Gully Pay key and keeps no receipts: there is nothing here to configure or replay", async () => {
+    const cfg = (await import("../src/config.js")).loadConfig({ GULLY_MCP_X402: "on", GULLY_MCP_X402_API_KEY: "rk_should_be_ignored" });
+    expect(Object.keys(cfg.x402).sort()).toEqual(["api", "on"]);
+    expect(JSON.stringify(cfg)).not.toContain("rk_should_be_ignored");
   });
 });
