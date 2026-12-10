@@ -36,6 +36,10 @@ If this is useful, star the repo and follow [@Gully_Labs on X](https://x.com/Gul
 
 ### RouterHouse tools (the Gully Core router)
 
+> RouterHouse now has its own MCP server: add `https://mcp.routerhouse.xyz/mcp` to your agent (no install), or run
+> `npx routerhouse mcp`. Code: `gully-labs/routerhouse-sdk` `packages/mcp`. Prefer it for swaps; the `router_*` tools below
+> stay here for current users.
+
 `router_chains`, `router_venues`, `router_quote`, `router_explain`, `router_build_order`, `router_parse_order`. Served chains: Base, BNB Chain, Robinhood Chain, Kinetiq Elysium (Gully Core pools only) and Gully Chain Testnet.
 
 - `router_quote`: every venue that priced the swap, the route the router chose, the router fee (read on chain), price impact, the minimum you get, and risk flags (Thin liquidity under $500, high price impact, unverified token, fee-on-transfer signs, stale quote).
