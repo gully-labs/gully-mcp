@@ -10,15 +10,17 @@ export interface Ctx {
   chain(chainId: number): ChainInfo;
   abiFor(chainId: number, address: string): Promise<{ abi: Abi; name: string | null; match: string | null } | null>;
   requireIndexer(chainId: number): void;
-  /** x402 receipt sent with this request (HTTP mode: X-Payment-Receipt header). */
+  /** x402 receipt sent with this request (HTTP mode: X-Payment-Receipt header). Passed on to the RouterHouse API. */
   paymentReceipt?: string;
+  /** x402 payment proof sent with this request (HTTP mode: X-PAYMENT header, as the agent wrote it). */
+  xPayment?: string;
   /** Unix seconds; injectable for tests. */
   now(): number;
 }
 
 const ABI_TTL_MS = 10 * 60_000;
 
-export function makeCtx(cfg: Config, http: Http, extra: { paymentReceipt?: string; now?: () => number } = {}): Ctx {
+export function makeCtx(cfg: Config, http: Http, extra: { paymentReceipt?: string; xPayment?: string; now?: () => number } = {}): Ctx {
   const abiCache = new Map<string, { at: number; v: { abi: Abi; name: string | null; match: string | null } | null }>();
   let rpcId = 1;
 
@@ -26,6 +28,7 @@ export function makeCtx(cfg: Config, http: Http, extra: { paymentReceipt?: strin
     cfg,
     http,
     ...(extra.paymentReceipt ? { paymentReceipt: extra.paymentReceipt } : {}),
+    ...(extra.xPayment ? { xPayment: extra.xPayment } : {}),
     now: extra.now ?? (() => Math.floor(Date.now() / 1000)),
     chain(chainId) {
       const c = chainById(chainId);

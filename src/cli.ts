@@ -71,10 +71,12 @@ async function main() {
       return send(400, { jsonrpc: "2.0", error: { code: -32700, message: "Parse error" }, id: null });
     }
     // stateless: a fresh server and transport per request, nothing is kept between calls
-    // x402 prototype (GULLY_MCP_X402=on): a Gully Pay receipt for one paid router quote
+    // paid quotes (GULLY_MCP_X402=on): the agent's proof of payment, passed on to the RouterHouse API as it came
     const receiptHeader = req.headers["x-payment-receipt"];
     const paymentReceipt = typeof receiptHeader === "string" && receiptHeader.length <= 200 ? receiptHeader : undefined;
-    const server = createServer(paymentReceipt ? { paymentReceipt } : {});
+    const proofHeader = req.headers["x-payment"];
+    const xPayment = typeof proofHeader === "string" && proofHeader.length <= 4000 ? proofHeader : undefined;
+    const server = createServer({ ...(paymentReceipt ? { paymentReceipt } : {}), ...(xPayment ? { xPayment } : {}) });
     const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined, enableJsonResponse: true });
     res.on("close", () => {
       void transport.close();

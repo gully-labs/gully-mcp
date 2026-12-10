@@ -75,9 +75,9 @@ export function createRunner(cfg?: Config, opts: { fetch?: FetchLike } = {}): Ru
   };
 }
 
-export function createServer(opts: { config?: Config; fetch?: FetchLike; paymentReceipt?: string; now?: () => number } = {}): McpServer {
+export function createServer(opts: { config?: Config; fetch?: FetchLike; paymentReceipt?: string; xPayment?: string; now?: () => number } = {}): McpServer {
   const cfg = opts.config ?? loadConfig();
-  const ctx = makeCtx(cfg, makeHttp(cfg, opts.fetch), { ...(opts.paymentReceipt ? { paymentReceipt: opts.paymentReceipt } : {}), ...(opts.now ? { now: opts.now } : {}) });
+  const ctx = makeCtx(cfg, makeHttp(cfg, opts.fetch), { ...(opts.paymentReceipt ? { paymentReceipt: opts.paymentReceipt } : {}), ...(opts.xPayment ? { xPayment: opts.xPayment } : {}), ...(opts.now ? { now: opts.now } : {}) });
   const server = new McpServer(
     { name: "gully-mcp", version: VERSION },
     {

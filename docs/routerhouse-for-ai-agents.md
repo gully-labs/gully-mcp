@@ -70,21 +70,27 @@ agent: router_build_order -> 1 unsigned transaction. "Open your wallet and read 
 { "mcpServers": { "gully": { "command": "npx", "args": ["-y", "github:gully-labs/gully-mcp"] } } }
 ```
 
-## Pay per quote (x402, prototype, off)
+## Pay per quote without a key (x402, off until switched on)
 
-Agents without an account can pay per quote through Gully Pay's x402 flow:
+An agent with no key gets the free limit. Past it, the RouterHouse Order API (`api.routerhouse.xyz`)
+sells the quote: $0.001 per quote, USDC on Base. The API does the charging and keeps the used receipts
+(on disk, so a receipt cannot be used twice, also after a restart). This server only carries the
+messages; it holds no payment key and keeps no receipts.
 
-1. Call `router_quote`. With payments on, the answer is `payment_required` with Gully Pay's
-   requirements (network, asset, amount, pay-to address).
-2. Pay on chain and post the transaction to Gully Pay `POST /x402/pay`. Gully Pay returns a receipt.
-3. Repeat the call over HTTP with `X-Payment-Receipt: <receipt>`. The server checks it with Gully Pay
-   and accepts each receipt once.
+1. Call `router_quote`. Past the free limit the answer is `payment_required` with the API's own
+   requirements: `accepts[]` (network, asset, amount in base units, pay-to address).
+2. Send the amount on chain to the pay-to address. Paying N times the amount buys N calls.
+3. Call `router_quote` again with `payment: { txHash, payer, network }`. The answer carries the quote,
+   `payment.receipt` and `payment.callsRemaining`.
+4. Later calls: `payment: { receipt }` until the calls are used or the receipt expires (one hour).
 
-**Price: PROPOSED, not set.** $0.001 per quote (USDC on Base), only for agents with no key. Developers
-with a Gully RPC key use their plan's quota (one key, one bill) and pay nothing per quote. Owner confirms.
+Only an answered quote is charged. Over HTTP the headers `X-PAYMENT` and `X-Payment-Receipt` work the
+same way and are passed on as they came. Developers with a key use their plan's quota (one key, one
+bill) and pay nothing per quote.
 
-Prototype limits: the used-receipt list is kept in memory by one process; production needs a shared
-store. Off unless `GULLY_MCP_X402=on`.
+Off unless `GULLY_MCP_X402=on` (`GULLY_MCP_ROUTERHOUSE_API` names the API, default
+`https://api.routerhouse.xyz`). Paid calls on the API itself are switched on separately; until then a
+call past the free limit is `rate_limited`, as before.
 
 ## Plain-language orders with a model (optional, off)
 

@@ -85,7 +85,13 @@ export function makeHttp(cfg: Config, fetchImpl: FetchLike = fetch as FetchLike)
     const text = await res.text();
     if (text.length > cfg.maxBytes) throw new GullyError("too_large", "Upstream answer is larger than the size cap.");
     try {
-      return keepErrors ? { __status: res.status, json: JSON.parse(text), headers: {} } : JSON.parse(text);
+      if (!keepErrors) return JSON.parse(text);
+      const headers: Record<string, string> = {};
+      for (const k of ["x-payment-receipt", "x-payment-calls-remaining", "x-payment-expires", "x-ratelimit-tier"]) {
+        const v = res.headers.get(k);
+        if (v) headers[k] = v.slice(0, 400);
+      }
+      return { __status: res.status, json: JSON.parse(text), headers };
     } catch {
       throw new GullyError("upstream_error", "Upstream answered something that is not JSON.");
     }
