@@ -3234,7 +3234,8 @@
      "collections": "chainId=solana|solana",
      "starters": "[Ss]olana",
      "sdk-types": "[Ss]olana",
-     "cli": "solana"
+     "cli": "solana",
+     "widget": "[Ss]olana"
     }
    },
    {
@@ -3259,7 +3260,8 @@
      "bot": "after (?:the )?network fee|netOut",
      "starters": "netOutAmount",
      "sdk-types": "ranking",
-     "docs-openapi": "ranking"
+     "docs-openapi": "ranking",
+     "widget": "netOutAmount|ranking"
     }
    },
    {
@@ -3377,6 +3379,20 @@
   ],
   "accept": [
    {
+    "repo": "routerhouse-sdk",
+    "check": "rh-features",
+    "item": "solana",
+    "until": "2027-01-15",
+    "reason": "the swap widget connects EVM wallets (EIP-6963) only; Solana needs a Wallet Standard connector in the widget (SDK, CLI, starters and clients already do Solana)"
+   },
+   {
+    "repo": "routerhouse-sdk",
+    "check": "rh-features",
+    "item": "net-out-ranking",
+    "until": "2027-01-15",
+    "reason": "the swap widget shows outAmount and the venue list; it should say the route is picked after the network fee (ranking.text)"
+   },
+   {
     "repo": "gully-ops",
     "check": "rh-chains",
     "item": "Anubis",
@@ -3419,6 +3435,6 @@
     "reason": "same as solana"
    }
   ],
-  "contentSha256": "bcdea0cb1e93620b9d18e4ad179fe35890d8dd1c5ef4baf4f2304704aaa34656"
+  "contentSha256": "016869c78ce968c8b2c784b2581db9fc19329ad1242785185fd80ed280294b08"
  }
 }
