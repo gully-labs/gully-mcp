@@ -194,7 +194,7 @@ export function run({ root, snapshot, checks, selfBytes, now = new Date() }) {
           if (!missing.length) pass(`${label}: every API path in ${where}`);
           else fail(`${label}: ${where} lacks ${missing.join(', ')}`);
         } else if (c.type === 'rh-chains') {
-          const txt = textOf(root, c.paths, c.exclude);
+          const txt = textOf(root, c.paths, c.exclude).replace(/\s+/g, ' '); // a name wrapped over two lines still counts
           const live = rh.chains.filter((x) => x.status === 'live');
           const missing = live.filter((x) => !txt.includes(c.by === 'id' ? x.id : x.name)).map((x) => (c.by === 'id' ? x.id : x.name)).filter((x) => !acc(x));
           if (!missing.length) pass(`${label}: ${live.length} live chain(s) named in ${where}`);

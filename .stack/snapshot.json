@@ -3,7 +3,7 @@
  "schema": 1,
  "registrySha256": "18756d397364fd4c90e735f3d2610e45aead24478156ea7fbc16c037c26d8de7",
  "stackCheck": {
-  "sha256": "6166cc2cc527d8e14ea74ec1685a89d7325988da0da904b2d0631074d1d0bd70"
+  "sha256": "5dd83e3959cfd601a4f9246922568ef2db2eac7bcb915285d83ed249dcc761c4"
  },
  "chains": [
   {
