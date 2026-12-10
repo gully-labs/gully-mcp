@@ -36,7 +36,7 @@ If this is useful, star the repo and follow [@Gully_Labs on X](https://x.com/Gul
 
 ### RouterHouse tools (the Gully Core router)
 
-`router_chains`, `router_venues`, `router_quote`, `router_explain`, `router_build_order`, `router_parse_order`. Served chains: Base, BNB Chain, Robinhood Chain, Kinetiq Elysium (Gully Core pools only) and Gully Chain Testnet.
+`router_chains`, `router_venues`, `router_quote`, `router_explain`, `router_build_order`, `router_parse_order`. Served chains: Base, BNB Chain, Robinhood Chain, Kinetiq Elysium and Gully Chain Testnet (Anubis and Solana are served by the RouterHouse API at https://api.routerhouse.xyz; the tools move there next).
 
 - `router_quote`: every venue that priced the swap, the route the router chose, the router fee (read on chain), price impact, the minimum you get, and risk flags (Thin liquidity under $500, high price impact, unverified token, fee-on-transfer signs, stale quote).
 - `router_explain`: the same quote in plain words, from fixed templates (no language model).

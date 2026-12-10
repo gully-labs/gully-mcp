@@ -31,7 +31,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && node .stack/stack-check.mjs",
     "integration": "node scripts/integration.mjs",
     "integration:router": "node scripts/router-integration.mjs",
     "prepublishOnly": "npm run typecheck && npm test && npm run build",

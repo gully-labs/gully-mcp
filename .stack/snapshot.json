@@ -1,0 +1,3424 @@
+{
+ "view": "public",
+ "schema": 1,
+ "registrySha256": "88826ab6424e414b43d7527898f284669d45a98d99a7ce159aae459cb279cf4d",
+ "stackCheck": {
+  "sha256": "6166cc2cc527d8e14ea74ec1685a89d7325988da0da904b2d0631074d1d0bd70"
+ },
+ "chains": [
+  {
+   "id": "485590",
+   "family": "evm",
+   "key": "gully-chain-testnet",
+   "name": "Gully Chain Testnet",
+   "kind": "testnet"
+  },
+  {
+   "id": "48559",
+   "family": "evm",
+   "key": "gully-chain",
+   "name": "Gully Chain",
+   "kind": "mainnet"
+  },
+  {
+   "id": "6714",
+   "family": "evm",
+   "key": "anubis",
+   "name": "Anubis Network",
+   "kind": "mainnet"
+  },
+  {
+   "id": "4663",
+   "family": "evm",
+   "key": "robinhood",
+   "name": "Robinhood Chain",
+   "kind": "mainnet"
+  },
+  {
+   "id": "8453",
+   "family": "evm",
+   "key": "base",
+   "name": "Base",
+   "kind": "mainnet"
+  },
+  {
+   "id": "56",
+   "family": "evm",
+   "key": "bnb",
+   "name": "BNB Smart Chain",
+   "kind": "mainnet"
+  },
+  {
+   "id": "99901",
+   "family": "evm",
+   "key": "elysium",
+   "name": "Kinetiq Elysium",
+   "kind": "mainnet"
+  },
+  {
+   "id": "999",
+   "family": "evm",
+   "key": "hyperevm",
+   "name": "HyperEVM",
+   "kind": "mainnet"
+  },
+  {
+   "id": "1",
+   "family": "evm",
+   "key": "ethereum",
+   "name": "Ethereum",
+   "kind": "mainnet"
+  },
+  {
+   "id": "42161",
+   "family": "evm",
+   "key": "arbitrum",
+   "name": "Arbitrum One",
+   "kind": "mainnet"
+  },
+  {
+   "id": "421614",
+   "family": "evm",
+   "key": "arbitrum-sepolia",
+   "name": "Arbitrum Sepolia",
+   "kind": "testnet"
+  },
+  {
+   "id": "solana-devnet",
+   "family": "solana",
+   "key": "solana-devnet",
+   "name": "Solana Devnet",
+   "kind": "devnet"
+  },
+  {
+   "id": "solana-mainnet",
+   "family": "solana",
+   "key": "solana",
+   "name": "Solana",
+   "kind": "mainnet"
+  }
+ ],
+ "products": [
+  {
+   "id": "gully-labs",
+   "name": "Gully Labs",
+   "bots": [
+    {
+     "username": "GullyLabsBot",
+     "name": "Gully Labs",
+     "menu": "commands",
+     "does": "Holder Map and Gully Security checks, Gully AI answers, the Gully Labs Mini App",
+     "docs": "https://gullylabs.xyz/projects",
+     "repo": "website"
+    }
+   ],
+   "repos": [
+    "website"
+   ],
+   "hosts": [
+    {
+     "url": "https://gullylabs.xyz/"
+    },
+    {
+     "url": "https://api.gullylabs.xyz/api/ask/knowledge"
+    },
+    {
+     "url": "https://status.gullylabs.xyz/"
+    },
+    {
+     "url": "https://ipfs.gullylabs.xyz/"
+    },
+    {
+     "url": "https://docs.gullylabs.xyz/"
+    },
+    {
+     "url": "https://go.gullylabs.xyz/",
+     "planned": true
+    }
+   ],
+   "chains": {}
+  },
+  {
+   "id": "gully-core",
+   "agentSkill": {
+    "name": "gully-core",
+    "version": "0.1.0",
+    "status": "prepared",
+    "index": "https://docs.gullycore.xyz/.well-known/agent-skills/index.json",
+    "skill": "https://docs.gullycore.xyz/skills/gully-core/SKILL.md",
+    "page": "https://docs.gullycore.xyz/ai-agents/",
+    "install": "npx skills add docs.gullycore.xyz",
+    "github": {
+     "repo": "gully-core-sdk",
+     "added": false
+    }
+   },
+   "name": "Gully Core",
+   "socials": {
+    "x": "https://x.com/gullycore",
+    "github": "https://github.com/gully-labs/gully-core-sdk"
+   },
+   "repos": [
+    "gully-core-sdk",
+    "gully-ops"
+   ],
+   "hosts": [
+    {
+     "url": "https://gullycore.xyz/"
+    },
+    {
+     "url": "https://docs.gullycore.xyz/"
+    },
+    {
+     "url": "https://app.gullycore.xyz/"
+    },
+    {
+     "url": "https://testnet.gullycore.xyz/"
+    },
+    {
+     "url": "https://gullycore.xyz/manifest.json"
+    },
+    {
+     "url": "https://pebble.gullycore.xyz/"
+    },
+    {
+     "url": "https://skylinepad.gullycore.xyz/"
+    },
+    {
+     "url": "https://tidalswap.gullycore.xyz/"
+    },
+    {
+     "url": "https://meridian.gullycore.xyz/"
+    },
+    {
+     "url": "https://keystone.gullycore.xyz/"
+    }
+   ],
+   "chains": {
+    "56": "live",
+    "999": "soon",
+    "4663": "live",
+    "6714": "live",
+    "8453": "live",
+    "99901": "live",
+    "485590": "testnet",
+    "solana-devnet": "devnet"
+   }
+  },
+  {
+   "id": "gully-core-solana",
+   "name": "Gully Core on Solana",
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://api.gullylabs.xyz/solana-router/devnet/health",
+     "expect": [
+      200,
+      404
+     ]
+    }
+   ],
+   "chains": {
+    "solana-devnet": "devnet",
+    "solana-mainnet": "soon"
+   }
+  },
+  {
+   "id": "gully-chain",
+   "agentSkill": {
+    "name": "gully-chain",
+    "version": "0.1.0",
+    "status": "prepared",
+    "index": "https://docs.gullychain.xyz/.well-known/agent-skills/index.json",
+    "skill": "https://docs.gullychain.xyz/skills/gully-chain/SKILL.md",
+    "page": "https://docs.gullychain.xyz/ai-agents/",
+    "install": "npx skills add docs.gullychain.xyz",
+    "github": {
+     "repo": "gully-mcp",
+     "added": false
+    }
+   },
+   "name": "Gully Chain",
+   "socials": {
+    "x": "https://x.com/Gully_Chain"
+   },
+   "bots": [
+    {
+     "username": "GullyBuyBot",
+     "name": "Gully Buybot",
+     "menu": "commands",
+     "does": "buy alerts for any Gully Chain token in your group",
+     "docs": "https://docs.gullychain.xyz/community/",
+     "addToGroup": true
+    },
+    {
+     "username": "GullyChainBot",
+     "name": "Gully Chain Bot",
+     "menu": "commands",
+     "does": "non-custodial trading from Telegram with a capped session key",
+     "docs": "https://docs.gullychain.xyz/copy-trading/"
+    },
+    {
+     "username": "GullyQuestBot",
+     "name": "Gully Quests",
+     "menu": "commands",
+     "does": "Gully Quests: open quests, verify, badges and points",
+     "docs": "https://docs.gullychain.xyz/quests/"
+    }
+   ],
+   "repos": [
+    "gully-ops",
+    "hyperlane-warp-ui-template",
+    "eth-faucet"
+   ],
+   "hosts": [
+    {
+     "url": "https://gullychain.xyz/"
+    },
+    {
+     "url": "https://docs.gullychain.xyz/"
+    },
+    {
+     "url": "https://dev.gullychain.xyz/"
+    },
+    {
+     "url": "https://testnet-bridge.gullychain.xyz/"
+    },
+    {
+     "url": "https://bridge.gullychain.xyz/"
+    },
+    {
+     "url": "https://faucet.gullychain.xyz/"
+    },
+    {
+     "url": "https://testnet.gullyscan.xyz/"
+    },
+    {
+     "url": "https://gullyscan.xyz/"
+    },
+    {
+     "url": "https://gullychain.xyz/oracle/"
+    },
+    {
+     "url": "https://indexer.gullychain.xyz/stats/chain"
+    },
+    {
+     "url": "https://verify.gullychain.xyz/"
+    },
+    {
+     "url": "https://sentry.gullychain.xyz/"
+    }
+   ],
+   "chains": {
+    "48559": "soon",
+    "421614": "testnet",
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "kre8",
+   "name": "kre8",
+   "bots": [
+    {
+     "username": "kre8_bot",
+     "name": "kre8",
+     "menu": "https://testnet.kre8.fun/tg",
+     "does": "the one kre8 bot: alerts, launches, rewards, sign in; in groups buy alerts (/setup) and the holder gate (/gate)",
+     "docs": "https://docs.kre8.fun/bots/",
+     "addToGroup": true
+    },
+    {
+     "username": "kre8buybot",
+     "name": "kre8buy",
+     "menu": "commands",
+     "does": "retiring: points groups to @kre8_bot",
+     "docs": "https://docs.kre8.fun/bots/",
+     "retiring": "2026-12-09"
+    }
+   ],
+   "socials": {
+    "x": "https://x.com/Kre8DotFun",
+    "instagram": "https://www.instagram.com/kre8fun",
+    "facebook": "https://www.facebook.com/kre8fun/",
+    "telegram": "https://t.me/kre8news",
+    "youtube": "https://www.youtube.com/@Kre8fun",
+    "medium": "https://medium.com/@kre8"
+   },
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://kre8.fun/"
+    },
+    {
+     "url": "https://testnet.kre8.fun/"
+    },
+    {
+     "url": "https://docs.kre8.fun/"
+    },
+    {
+     "url": "https://dev.kre8.fun/"
+    }
+   ],
+   "chains": {
+    "48559": "soon",
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "gully-id",
+   "agentSkill": {
+    "name": "gully-id",
+    "version": "0.1.0",
+    "status": "prepared",
+    "index": "https://gullyid.xyz/.well-known/agent-skills/index.json",
+    "skill": "https://gullyid.xyz/skills/gully-id/SKILL.md",
+    "page": "https://gullyid.xyz/developers/ai-agents",
+    "install": "npx skills add gullyid.xyz",
+    "github": {
+     "repo": "gully-id-sdk",
+     "added": false
+    }
+   },
+   "name": "Gully ID",
+   "bots": [
+    {
+     "username": "GullyIDBot",
+     "name": "Gully ID",
+     "menu": "commands",
+     "does": "Continue with Telegram sign-in, security and wallet alerts",
+     "docs": "https://gullyid.xyz/developers"
+    }
+   ],
+   "npm": [
+    {
+     "package": "@gullylabs/id",
+     "path": "sdk",
+     "published": "0.1.0",
+     "next": "0.2.0",
+     "publicSource": "https://github.com/gully-labs/gully-id-sdk"
+    },
+    {
+     "package": "@gullylabs/wallet",
+     "path": "wallet",
+     "published": null,
+     "next": "0.2.0",
+     "publicSource": "https://github.com/gully-labs/gully-id-sdk"
+    },
+    {
+     "package": "create-gully-app",
+     "path": "create-gully-app",
+     "published": null,
+     "next": "0.2.0",
+     "publicSource": "https://github.com/gully-labs/gully-id-sdk"
+    }
+   ],
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://gullyid.xyz/"
+    },
+    {
+     "url": "https://gullyid.xyz/sdk/manifest.json"
+    },
+    {
+     "url": "https://id.gullychain.xyz/health"
+    }
+   ],
+   "chains": {
+    "1": "live",
+    "56": "live",
+    "4663": "live",
+    "6714": "off",
+    "8453": "live",
+    "99901": "live",
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "gully-pay",
+   "agentSkill": {
+    "name": "gully-pay",
+    "version": "0.1.0",
+    "status": "prepared",
+    "index": "https://gullypay.xyz/docs/.well-known/agent-skills/index.json",
+    "skill": "https://gullypay.xyz/docs/skills/gully-pay/SKILL.md",
+    "page": "https://gullypay.xyz/docs/ai-agents",
+    "install": "npx skills add gullypay.xyz/docs"
+   },
+   "name": "Gully Pay",
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://gullypay.xyz/"
+    },
+    {
+     "url": "https://gullypay.xyz/docs"
+    },
+    {
+     "url": "https://checkout.gullypay.xyz/",
+     "expect": [
+      200,
+      301,
+      302,
+      307,
+      308
+     ]
+    }
+   ],
+   "chains": {
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "gully-rpc",
+   "name": "Gully RPC",
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://gullyrpc.xyz/"
+    },
+    {
+     "url": "https://gullyrpc.xyz/status.json"
+    },
+    {
+     "url": "https://app.gullyrpc.xyz/",
+     "expect": [
+      200,
+      302,
+      307
+     ]
+    },
+    {
+     "url": "https://rpc.gullyrpc.xyz/healthcheck"
+    },
+    {
+     "url": "https://api.gullyrpc.xyz/healthz"
+    }
+   ],
+   "chains": {
+    "1": "beta",
+    "56": "beta",
+    "999": "soon",
+    "4663": "beta",
+    "6714": "beta",
+    "8453": "beta",
+    "42161": "beta",
+    "48559": "soon",
+    "99901": "beta",
+    "485590": "beta"
+   }
+  },
+  {
+   "id": "swoop",
+   "agentSkill": {
+    "name": "swoop",
+    "version": "0.1.0",
+    "status": "prepared",
+    "index": "https://docs.swoopads.xyz/.well-known/agent-skills/index.json",
+    "skill": "https://docs.swoopads.xyz/skills/swoop/SKILL.md",
+    "page": "https://docs.swoopads.xyz/ai-agents/",
+    "install": "npx skills add docs.swoopads.xyz"
+   },
+   "name": "Swoop Ads",
+   "bots": [
+    {
+     "username": "SwoopAdsBot",
+     "name": "Swoop Ads",
+     "menu": "commands",
+     "does": "prices, spots, your numbers and opt-in alerts by role; group setup for offers",
+     "docs": "https://docs.swoopads.xyz/bot/"
+    }
+   ],
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://swoopads.xyz/"
+    },
+    {
+     "url": "https://app.swoopads.xyz/"
+    },
+    {
+     "url": "https://docs.swoopads.xyz/"
+    },
+    {
+     "url": "https://offers.kre8.fun/healthz"
+    }
+   ],
+   "chains": {
+    "4663": "soon",
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "multisig",
+   "name": "Gully Multisig",
+   "repos": [
+    "safe-wallet-monorepo"
+   ],
+   "hosts": [
+    {
+     "url": "https://gullymultisig.xyz/"
+    }
+   ],
+   "chains": {
+    "4663": "live",
+    "6714": "live",
+    "99901": "live",
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "gully-ai",
+   "agentSkill": {
+    "name": "gully-ai",
+    "version": "0.1.0",
+    "status": "prepared",
+    "index": "https://docs.gullyai.xyz/.well-known/agent-skills/index.json",
+    "skill": "https://docs.gullyai.xyz/skills/gully-ai/SKILL.md",
+    "page": "https://docs.gullyai.xyz/ai-agents/",
+    "install": "npx skills add docs.gullyai.xyz"
+   },
+   "name": "Gully AI",
+   "assistant": "Zayden",
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://gullyai.xyz/"
+    },
+    {
+     "url": "https://docs.gullyai.xyz/"
+    }
+   ],
+   "chains": {}
+  },
+  {
+   "id": "gully-security",
+   "name": "Gully Security",
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://gullysecurity.xyz/"
+    }
+   ],
+   "chains": {
+    "56": "live",
+    "4663": "live",
+    "8453": "live",
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "holdermaps",
+   "name": "HolderMaps",
+   "repos": [
+    "website"
+   ],
+   "hosts": [
+    {
+     "url": "https://holdermaps.xyz/"
+    }
+   ],
+   "chains": {
+    "56": "live",
+    "4663": "live",
+    "8453": "live",
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "gully-studio",
+   "name": "Gully Studio",
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://gullystudio.xyz/"
+    },
+    {
+     "url": "https://dev.gullystudio.xyz/"
+    },
+    {
+     "url": "https://docs.gullystudio.xyz/"
+    }
+   ],
+   "chains": {}
+  },
+  {
+   "id": "gully-devtools",
+   "name": "Gully developer tools (MCP server, CLI, extension)",
+   "repos": [
+    "gully-mcp",
+    "gully-devtools"
+   ],
+   "hosts": [],
+   "chains": {}
+  },
+  {
+   "id": "gully-bots",
+   "name": "Gully bots",
+   "repos": [],
+   "hosts": [],
+   "chains": {
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "peddleswap",
+   "name": "PeddleSwap",
+   "socials": {
+    "telegram": "https://t.me/PeddleSwap",
+    "github": "https://github.com/peddleswap"
+   },
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://peddleswap.xyz/"
+    },
+    {
+     "url": "https://docs.peddleswap.xyz/"
+    },
+    {
+     "url": "https://testnet.peddleswap.xyz/"
+    }
+   ],
+   "chains": {
+    "4663": "live",
+    "6714": "live",
+    "8453": "live",
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "cairn",
+   "agentSkill": {
+    "name": "cairn",
+    "version": "0.1.0",
+    "status": "prepared",
+    "index": "https://docs.cairnfeeds.xyz/.well-known/agent-skills/index.json",
+    "skill": "https://docs.cairnfeeds.xyz/skills/cairn/SKILL.md",
+    "page": "https://docs.cairnfeeds.xyz/ai-agents/",
+    "install": "npx skills add docs.cairnfeeds.xyz"
+   },
+   "name": "Cairn",
+   "repos": [
+    "gully-ops",
+    "gully-core-sdk"
+   ],
+   "hosts": [
+    {
+     "url": "https://cairnfeeds.xyz/"
+    },
+    {
+     "url": "https://app.cairnfeeds.xyz/"
+    },
+    {
+     "url": "https://docs.cairnfeeds.xyz/"
+    },
+    {
+     "url": "https://cairnfeeds.xyz/api/v1/status"
+    },
+    {
+     "url": "https://docs.cairnfeeds.xyz/api-reference/"
+    }
+   ],
+   "chains": {
+    "99901": "live",
+    "485590": "testnet"
+   }
+  },
+  {
+   "id": "routerhouse",
+   "agentSkill": {
+    "name": "routerhouse",
+    "version": "0.1.0",
+    "status": "prepared",
+    "index": "https://docs.routerhouse.xyz/.well-known/agent-skills/index.json",
+    "skill": "https://docs.routerhouse.xyz/skills/routerhouse/SKILL.md",
+    "page": "https://docs.routerhouse.xyz/ai-agents/",
+    "install": "npx skills add docs.routerhouse.xyz",
+    "github": {
+     "repo": "routerhouse-sdk",
+     "added": false
+    }
+   },
+   "name": "RouterHouse",
+   "repos": [
+    "gully-ops",
+    "routerhouse-sdk"
+   ],
+   "hosts": [
+    {
+     "url": "https://routerhouse.xyz/"
+    },
+    {
+     "url": "https://api.routerhouse.xyz/healthz"
+    }
+   ],
+   "bots": [
+    {
+     "username": "RouterHouseBot",
+     "name": "RouterHouse",
+     "menu": "commands",
+     "does": "read-only quotes (route, venues compared, router fee, the least you get), chains, status and opt-in account alerts; never signs or holds funds",
+     "docs": "https://docs.routerhouse.xyz/",
+     "pending": "owner creates the bot in BotFather and saves its token on admin.routerhouse.xyz > Bot (owner decision 2026-12-09)",
+     "repo": "gully-ops"
+    }
+   ],
+   "chains": {
+    "56": "live",
+    "4663": "live",
+    "8453": "live",
+    "99901": "live"
+   },
+   "npmOrg": "routerhouse",
+   "npm": [
+    {
+     "package": "routerhouse",
+     "path": "packages/cli",
+     "published": null,
+     "next": "0.1.0",
+     "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+     "repo": "routerhouse-sdk"
+    },
+    {
+     "package": "create-routerhouse",
+     "path": "packages/create-routerhouse",
+     "published": null,
+     "next": "0.1.0",
+     "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+     "repo": "routerhouse-sdk"
+    },
+    {
+     "package": "@routerhouse/sdk",
+     "path": "packages/sdk",
+     "published": null,
+     "next": "0.1.0",
+     "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+     "repo": "routerhouse-sdk"
+    },
+    {
+     "package": "@routerhouse/react",
+     "path": "packages/react",
+     "published": null,
+     "next": "0.1.0",
+     "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+     "repo": "routerhouse-sdk"
+    },
+    {
+     "package": "@routerhouse/widget",
+     "path": "packages/widget",
+     "published": null,
+     "next": "0.1.0",
+     "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+     "repo": "routerhouse-sdk"
+    },
+    {
+     "package": "@routerhouse/react-native",
+     "path": "packages/react-native",
+     "published": null,
+     "next": "0.1.0",
+     "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+     "repo": "routerhouse-sdk"
+    }
+   ]
+  },
+  {
+   "id": "gully-portal",
+   "name": "Gully Chain Portal",
+   "repos": [],
+   "hosts": [
+    {
+     "url": "https://app.gullychain.xyz/"
+    },
+    {
+     "url": "https://gullychain.xyz/portal/",
+     "expect": [
+      200,
+      301
+     ]
+    }
+   ],
+   "chains": {
+    "485590": "testnet"
+   }
+  }
+ ],
+ "socials": {
+  "gully-core": {
+   "x": "https://x.com/gullycore",
+   "github": "https://github.com/gully-labs/gully-core-sdk"
+  },
+  "gully-chain": {
+   "x": "https://x.com/Gully_Chain"
+  },
+  "kre8": {
+   "x": "https://x.com/Kre8DotFun",
+   "instagram": "https://www.instagram.com/kre8fun",
+   "facebook": "https://www.facebook.com/kre8fun/",
+   "telegram": "https://t.me/kre8news",
+   "youtube": "https://www.youtube.com/@Kre8fun",
+   "medium": "https://medium.com/@kre8"
+  },
+  "peddleswap": {
+   "telegram": "https://t.me/PeddleSwap",
+   "github": "https://github.com/peddleswap"
+  }
+ },
+ "bots": {
+  "gully-labs": [
+   {
+    "username": "GullyLabsBot",
+    "name": "Gully Labs",
+    "menu": "commands",
+    "does": "Holder Map and Gully Security checks, Gully AI answers, the Gully Labs Mini App",
+    "docs": "https://gullylabs.xyz/projects",
+    "repo": "website"
+   }
+  ],
+  "gully-chain": [
+   {
+    "username": "GullyBuyBot",
+    "name": "Gully Buybot",
+    "menu": "commands",
+    "does": "buy alerts for any Gully Chain token in your group",
+    "docs": "https://docs.gullychain.xyz/community/",
+    "addToGroup": true
+   },
+   {
+    "username": "GullyChainBot",
+    "name": "Gully Chain Bot",
+    "menu": "commands",
+    "does": "non-custodial trading from Telegram with a capped session key",
+    "docs": "https://docs.gullychain.xyz/copy-trading/"
+   },
+   {
+    "username": "GullyQuestBot",
+    "name": "Gully Quests",
+    "menu": "commands",
+    "does": "Gully Quests: open quests, verify, badges and points",
+    "docs": "https://docs.gullychain.xyz/quests/"
+   }
+  ],
+  "kre8": [
+   {
+    "username": "kre8_bot",
+    "name": "kre8",
+    "menu": "https://testnet.kre8.fun/tg",
+    "does": "the one kre8 bot: alerts, launches, rewards, sign in; in groups buy alerts (/setup) and the holder gate (/gate)",
+    "docs": "https://docs.kre8.fun/bots/",
+    "addToGroup": true
+   },
+   {
+    "username": "kre8buybot",
+    "name": "kre8buy",
+    "menu": "commands",
+    "does": "retiring: points groups to @kre8_bot",
+    "docs": "https://docs.kre8.fun/bots/",
+    "retiring": "2026-12-09"
+   }
+  ],
+  "gully-id": [
+   {
+    "username": "GullyIDBot",
+    "name": "Gully ID",
+    "menu": "commands",
+    "does": "Continue with Telegram sign-in, security and wallet alerts",
+    "docs": "https://gullyid.xyz/developers"
+   }
+  ],
+  "swoop": [
+   {
+    "username": "SwoopAdsBot",
+    "name": "Swoop Ads",
+    "menu": "commands",
+    "does": "prices, spots, your numbers and opt-in alerts by role; group setup for offers",
+    "docs": "https://docs.swoopads.xyz/bot/"
+   }
+  ],
+  "routerhouse": [
+   {
+    "username": "RouterHouseBot",
+    "name": "RouterHouse",
+    "menu": "commands",
+    "does": "read-only quotes (route, venues compared, router fee, the least you get), chains, status and opt-in account alerts; never signs or holds funds",
+    "docs": "https://docs.routerhouse.xyz/",
+    "pending": "owner creates the bot in BotFather and saves its token on admin.routerhouse.xyz > Bot (owner decision 2026-12-09)",
+    "repo": "gully-ops"
+   }
+  ]
+ },
+ "npm": {
+  "gully-id": [
+   {
+    "package": "@gullylabs/id",
+    "path": "sdk",
+    "published": "0.1.0",
+    "next": "0.2.0",
+    "publicSource": "https://github.com/gully-labs/gully-id-sdk"
+   },
+   {
+    "package": "@gullylabs/wallet",
+    "path": "wallet",
+    "published": null,
+    "next": "0.2.0",
+    "publicSource": "https://github.com/gully-labs/gully-id-sdk"
+   },
+   {
+    "package": "create-gully-app",
+    "path": "create-gully-app",
+    "published": null,
+    "next": "0.2.0",
+    "publicSource": "https://github.com/gully-labs/gully-id-sdk"
+   }
+  ],
+  "routerhouse": [
+   {
+    "package": "routerhouse",
+    "path": "packages/cli",
+    "published": null,
+    "next": "0.1.0",
+    "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+    "repo": "routerhouse-sdk"
+   },
+   {
+    "package": "create-routerhouse",
+    "path": "packages/create-routerhouse",
+    "published": null,
+    "next": "0.1.0",
+    "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+    "repo": "routerhouse-sdk"
+   },
+   {
+    "package": "@routerhouse/sdk",
+    "path": "packages/sdk",
+    "published": null,
+    "next": "0.1.0",
+    "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+    "repo": "routerhouse-sdk"
+   },
+   {
+    "package": "@routerhouse/react",
+    "path": "packages/react",
+    "published": null,
+    "next": "0.1.0",
+    "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+    "repo": "routerhouse-sdk"
+   },
+   {
+    "package": "@routerhouse/widget",
+    "path": "packages/widget",
+    "published": null,
+    "next": "0.1.0",
+    "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+    "repo": "routerhouse-sdk"
+   },
+   {
+    "package": "@routerhouse/react-native",
+    "path": "packages/react-native",
+    "published": null,
+    "next": "0.1.0",
+    "publicSource": "https://github.com/gully-labs/routerhouse-sdk",
+    "repo": "routerhouse-sdk"
+   }
+  ]
+ },
+ "features": {
+  "gully-core": {
+   "evm": {
+    "terminal": "live",
+    "router": "live",
+    "oracle": "live",
+    "embed": "live",
+    "launch": "live",
+    "launchpad": "live",
+    "dex": "live",
+    "stocks": "live",
+    "vaults": "live",
+    "hooks": "live",
+    "rewards": "live",
+    "locks": "live",
+    "splits": "live",
+    "fee": "live",
+    "domain": "live",
+    "safe": "live",
+    "verify": "live",
+    "badge": "live",
+    "signin": "live",
+    "sdk": "live",
+    "cli": "live",
+    "api": "live",
+    "listings": "testnet",
+    "mini": "soon",
+    "bot": "testnet"
+   },
+   "solana": {
+    "pools": "devnet",
+    "cl": "soon",
+    "launch": "devnet",
+    "launchTypes": "devnet",
+    "antiSnipe": "devnet",
+    "creatorTax": "devnet",
+    "launchFee": "devnet",
+    "launchpads": "devnet",
+    "locks": "devnet",
+    "airdrops": "devnet",
+    "splits": "devnet",
+    "vaults": "soon",
+    "orders": "soon",
+    "router": "devnet",
+    "hooks": "soon",
+    "stocks": "soon",
+    "multisig": "devnet",
+    "names": "soon",
+    "demos": "devnet"
+   },
+   "launchTypes": {
+    "evm": [
+     "standard",
+     "kit-v2",
+     "hook-pool",
+     "stock-market"
+    ],
+    "solana": [
+     "custom",
+     "fair-launch",
+     "anti-sniper",
+     "stealth",
+     "no-tax",
+     "standard",
+     "hosted-launchpad"
+    ]
+   },
+   "parity": [
+    {
+     "id": "pools",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "cl",
+     "evm": "live",
+     "solana": "soon"
+    },
+    {
+     "id": "launch",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "launchTypes",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "antiSnipe",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "creatorTax",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "launchFee",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "launchpads",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "locks",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "airdrops",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "splits",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "vaults",
+     "evm": "live",
+     "solana": "soon"
+    },
+    {
+     "id": "orders",
+     "evm": "live",
+     "solana": "soon"
+    },
+    {
+     "id": "router",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "hooks",
+     "evm": "live",
+     "solana": "soon"
+    },
+    {
+     "id": "stocks",
+     "evm": "live",
+     "solana": "soon"
+    },
+    {
+     "id": "multisig",
+     "evm": "live",
+     "solana": "devnet"
+    },
+    {
+     "id": "names",
+     "evm": "testnet",
+     "solana": "soon"
+    },
+    {
+     "id": "demos",
+     "evm": "testnet",
+     "solana": "devnet"
+    }
+   ]
+  },
+  "gully-id": {
+   "evm": {
+    "wallet": "live",
+    "swap": "live",
+    "bridge": "live",
+    "quick-pay": "testnet",
+    "sign-in-solana": "live",
+    "verified-connections": "live"
+   },
+   "solana": {
+    "sign-in": "live",
+    "wallet": "soon"
+   }
+  },
+  "gully-rpc": {
+   "evm": {
+    "gateway": "beta",
+    "keyless": "live",
+    "gully-internal": "live",
+    "dev-api": "beta"
+   },
+   "solana": {
+    "gateway": "soon"
+   }
+  },
+  "gully-pay": {
+   "evm": {
+    "checkout": "testnet",
+    "x402": "testnet",
+    "subscriptions": "testnet"
+   }
+  },
+  "kre8": {
+   "evm": {
+    "launch": "testnet",
+    "watch": "testnet",
+    "listen": "testnet",
+    "live": "testnet",
+    "names": "testnet",
+    "swoop-spots": "off",
+    "mirrors": "testnet",
+    "mirrors-arbitrum-sepolia": "testnet",
+    "mirrors-base-sepolia": "soon",
+    "mirrors-bsc-testnet": "soon",
+    "mirrors-robinhood-testnet": "soon",
+    "mirrors-auto": "off",
+    "mirror-pools": "off",
+    "multichain-launch": "soon"
+   },
+   "solana": {
+    "mirrors": "soon"
+   }
+  },
+  "swoop": {
+   "evm": {
+    "ads": "beta",
+    "actions": "off",
+    "referrals": "live",
+    "marketing": "live",
+    "network": "off",
+    "token-promo": "off",
+    "verify": "off",
+    "copilot": "off"
+   }
+  },
+  "multisig": {
+   "evm": {
+    "safe": "live",
+    "tx-builder": "live",
+    "core-apps": "live"
+   }
+  },
+  "gully-chain": {
+   "evm": {
+    "bridge-eth": "testnet",
+    "bridge-usdc": "testnet",
+    "faucet": "testnet",
+    "explorer": "testnet",
+    "dev-api": "beta",
+    "builder-fee-share": "off",
+    "oracle-price-feeds": "testnet"
+   }
+  }
+ },
+ "kits": [
+  {
+   "id": "gully-live-ui",
+   "version": "1.1.0",
+   "files": [
+    "gl-actions.js",
+    "gl-brand.js",
+    "gl-chart.js",
+    "gl-chips.js",
+    "gl-core.js",
+    "gl-live.js",
+    "gl-stat.js",
+    "gl-unavailable.js",
+    "index.js",
+    "react.js",
+    "tokens.css"
+   ],
+   "blobs": {
+    "gl-actions.js": "25b9aab089fded3d97c364722bb0881d54388098",
+    "gl-brand.js": "6e8e45994645addfb6fa8ca3fbdb67232f3b6c8d",
+    "gl-chart.js": "75bd516cb47f6c0e54b36cbbf4b422366703effe",
+    "gl-chips.js": "7fed45f2063d8f30ebedbc51638dde1ef35fcc7e",
+    "gl-core.js": "82a4bdc01898ad1573df1ba6d23847604cb5da8f",
+    "gl-live.js": "5dc900f62e1bb3f53d4e3f4657583d512e9f90f3",
+    "gl-stat.js": "5aa6a545e313e9907970c562cd4b980601ab73f8",
+    "gl-unavailable.js": "8540d4599a9f506bdf5b4476b1cd2c4152bc27a6",
+    "index.js": "c2d71a4f31ae6f023facd211646d8d5a8d569c3d",
+    "react.js": "22eb6be39f4e0af05ce14368b5d587851914fb3f",
+    "tokens.css": "f98fdf0bb29baa5b4bb857a3e74d369a4fc73dc3"
+   },
+   "sha256": {
+    "gl-actions.js": "f4519c881a4671896ff4223768770c05dbb9b7340d5a81c454c415dc0d9e95d7",
+    "gl-brand.js": "541b0943ac837645adff023acc0b3a63ee7c246f8048167cf51ff061d5a05caf",
+    "gl-chart.js": "9941bf0cf93d6f031583af123ab2543dbc57d0c76318c0f1cfc6bca9950e9342",
+    "gl-chips.js": "96150d952237f8c91cc171c4f5f9d0a3616551760b6d9c5b1248422913f741e9",
+    "gl-core.js": "f195b1852332e46c36a5e4f6aa0c7e70cff38fedb613d99baef0052a42d1ef0d",
+    "gl-live.js": "a139db844894f9b8a63fc26cc733f15fbc9b562beaa4ada6bcc9da4954f5e275",
+    "gl-stat.js": "0e49e34e641be3d98dbc89afd1b44ea90058cd2e60ad3b26bb44b9d03ab6a1c5",
+    "gl-unavailable.js": "97ac21c58941d10796afde999781ab04554b4730d600a4d506cf5f4100352e9e",
+    "index.js": "0e043b1662c6ce1bd2c6eeba35bb87a6e15ac403cbad911a9ece58459b029e1b",
+    "react.js": "b3178c03e0b0a79524b5fb674ca242b9e6731b670fbccf3d901975628300a7f9",
+    "tokens.css": "615ad0ecf015d444f4c0e4bdd3bd17acde3c455c7d6a102b1e8f96d509c85c60"
+   },
+   "canonicalVersion": "1.1.0",
+   "consumers": []
+  },
+  {
+   "id": "gc-chain-switcher",
+   "version": "1.0.7",
+   "files": [
+    "gc-chain-switcher.js"
+   ],
+   "blobs": {
+    "gc-chain-switcher.js": "d95df2e5c1d6a2767c1ff01d02528517a7c7999c"
+   },
+   "sha256": {
+    "gc-chain-switcher.js": "0bb505b9c2b07b021ce2385e99cd0d16ca2f359052e5387d8fea35b8149e5678"
+   },
+   "canonicalVersion": "1.0.7",
+   "consumers": []
+  },
+  {
+   "id": "gc-switcher",
+   "version": "main",
+   "files": [
+    "gc-switcher.js",
+    "GullyChainSwitcher.tsx"
+   ],
+   "blobs": {
+    "gc-switcher.js": "3c61de5b86476fb1d3bbf3ed0e6b7ca844497e68",
+    "GullyChainSwitcher.tsx": "08bb645341ce58cdf145c0e45288c0dd16fc8856"
+   },
+   "sha256": {
+    "gc-switcher.js": "548a3c53536ca5c018d82f6f73943c7235ae4f66f94260ce65a20c810abc8e00",
+    "GullyChainSwitcher.tsx": "4265751d1490618d4c97bbfef42a3a0fa00e4c78a34451f518a05db7ea13e14a"
+   },
+   "consumers": []
+  },
+  {
+   "id": "gc-nav",
+   "version": "1.0.12",
+   "files": [
+    "gc-nav-data.js",
+    "gc-nav.js",
+    "gc-nav-react.js",
+    "gc-nav.css",
+    "package.json"
+   ],
+   "blobs": {
+    "gc-nav-data.js": "a5f3205f31d98aa95d0e27354288832b438e9ee4",
+    "gc-nav.js": "cb36019b0b79dcf2b9e99c187723e225e8e566d6",
+    "gc-nav-react.js": "241a5d27b185fb85f4513ae28287b27e61fe59bd",
+    "gc-nav.css": "b36f69eb876e85751f61a4ec3a52ea979fc8aab6",
+    "package.json": "0738ef3c8d8f298041b0bf1a2f7b7ad545c3569d"
+   },
+   "sha256": {
+    "gc-nav-data.js": "fc42969ab578571e25dda91c2eef00835a8f781189464a2cbefbe7b2d1d8fc37",
+    "gc-nav.js": "e790ee7e0a6ed43f1af2e525e0c05dc72560bbd7ad8d4a66cbe4e201b603df26",
+    "gc-nav-react.js": "95c32c004673d582670ce56de5df1bfbf39314e089623856e2ee8b8fb47c35ca",
+    "gc-nav.css": "7d591a5f4cf04d022804d98d27862b182c85e75d1200b84761b90b1c96628db2",
+    "package.json": "949a7a0f48d8666af7a87bb13df354d89db186f6726df859ec4d180e2607ad7a"
+   },
+   "canonicalVersion": "1.0.12",
+   "consumers": []
+  },
+  {
+   "id": "gc-theme",
+   "version": "1.0.1",
+   "files": [
+    "boot.js",
+    "gc-theme.css",
+    "gc-theme.mjs",
+    "package.json"
+   ],
+   "blobs": {
+    "boot.js": "8a17b93dfe712abbb5740e0738b500a6c53402f7",
+    "gc-theme.css": "7db1400b0e99be85c7c4f7489ee592d6905a2ca2",
+    "gc-theme.mjs": "fe9d90d82fa92dfb4df633f37b4e4ecb04cd10e1",
+    "package.json": "79e008159740cd050fe0b5df359949414d6e39e0"
+   },
+   "sha256": {
+    "boot.js": "c5046047905c1a3db90c56e57be9d74f8fd6d5e016687e9f3658735b8eae5d50",
+    "gc-theme.css": "d397d9e1a16de1f93dcff2ac78434797b675d4c0e5b42f3fd144e9b67e31a0ee",
+    "gc-theme.mjs": "a86dd33e11b89792fdd76ded1e9781f2a74bc05b351e3bcfbfb539b4e122a056",
+    "package.json": "1545b5128fdbfebf16ad33609bf3cdaaabfa0861abf4466822f1ddb337e1537a"
+   },
+   "canonicalVersion": "1.0.1",
+   "consumers": []
+  },
+  {
+   "id": "gully-core-kit",
+   "version": "1.0.0",
+   "files": [
+    "gc-kit.css",
+    "gc-kit-button.css",
+    "kit.mjs",
+    "react.js"
+   ],
+   "blobs": {
+    "gc-kit.css": "396fc809b6425a686d42f6d920c120b54179e4bf",
+    "gc-kit-button.css": "d5ef31d703fc0bff633daf68fb236df443efa3b3",
+    "kit.mjs": "a60dc4a9e029fef98a2f9095f00c01c2d54b7ab9",
+    "react.js": "8abbbebe6e29b7de2283bde82dade88a6329e8e8"
+   },
+   "sha256": {
+    "gc-kit.css": "407170a5feaaf4cdd9d1769400770c99257680513a7b560171b26c7b1140406e",
+    "gc-kit-button.css": "1915f059b7f4c70d2b2918a08d3d1b07be53a27ce8d15a8c1200b3e0fdcbb70a",
+    "kit.mjs": "006a526d4f22bdfbdbe36228bd9cc87bf405594b95c7fce70204e11b5c8314a5",
+    "react.js": "51d3cff16f502331fb875a9df8ea19e499e25b77e955f70c268bcac1051624c4"
+   },
+   "canonicalVersion": "1.0.0",
+   "consumers": []
+  },
+  {
+   "id": "gully-core-theme",
+   "version": "main",
+   "files": [
+    "gc-theme.css",
+    "theme-toggle.js",
+    "tokens.mjs"
+   ],
+   "blobs": {
+    "gc-theme.css": "038d89b67246b2feed748ac3726c8ddccf11c856",
+    "theme-toggle.js": "9fd6ad91607c472563076df81336d60437f3163b",
+    "tokens.mjs": "ed05f7d46ccc807ec65fbae53bab0b742a2b9eed"
+   },
+   "sha256": {
+    "gc-theme.css": "ac02b147984ba15b3d750422dce0565de9351ecda83bc91a1451b2a1895f0942",
+    "theme-toggle.js": "d3e5132cb0a0dcc848fb9227279adfa9ec3dde05b16dd777d17a5a75f3e55c5e",
+    "tokens.mjs": "d2b35df0393406aa565c25714b219817c2cf28721e23a4749b344cf465425f4d"
+   },
+   "consumers": []
+  },
+  {
+   "id": "spot-kit",
+   "version": "2.1.0",
+   "files": [
+    "spot-kit.js",
+    "spot-kit.css",
+    "spot-house.js"
+   ],
+   "blobs": {
+    "spot-kit.js": "d368e05ccff21bfd7123afe2c987f893fdc816ba",
+    "spot-kit.css": "4fa332c70be9efc0e5451ea89087a744b37d3f76",
+    "spot-house.js": "9bda55d1d4abdbc78170b9cbdc842de3ea0df042"
+   },
+   "sha256": {
+    "spot-kit.js": "e7904bfd7e0fd8c9f480e268db68a0581bcfdc10172c4cf3df1cbc828b13f2a5",
+    "spot-kit.css": "0509518753c871ebb0098e0ebe79c21b6651c3b44d981bb24a0dfd83c5891cbe",
+    "spot-house.js": "c0e4ea760eac87122ba4e490af5fca4b45f6606288181117348646d93d325271"
+   },
+   "canonicalVersion": "2.1.0",
+   "consumers": []
+  },
+  {
+   "id": "gully-ui-kit",
+   "version": "1.2.1",
+   "files": [
+    "core.js",
+    "charts.js",
+    "live.js",
+    "price.js",
+    "table.js",
+    "pop.js",
+    "motion.js",
+    "lottie.js",
+    "hero3d.js",
+    "icons.js",
+    "tt.js",
+    "virtual.js",
+    "carousel.js",
+    "date.js",
+    "index.js",
+    "react.js",
+    "tokens.css",
+    "ui-kit.css",
+    "vendor/autoanimate.js",
+    "vendor/cally.js",
+    "vendor/echarts.js",
+    "vendor/embla.js",
+    "vendor/floating.js",
+    "vendor/lottie.js",
+    "vendor/lucide.js",
+    "vendor/lwc.js",
+    "vendor/motion.js",
+    "vendor/purify.js",
+    "vendor/tabulator.css",
+    "vendor/tabulator.js",
+    "vendor/three.js",
+    "vendor/uplot.css",
+    "vendor/uplot.js",
+    "vendor/virtual.js",
+    "fx.js",
+    "fx.css"
+   ],
+   "match": "folder",
+   "blobs": {
+    "core.js": "d3adb947e7742b531d4c786d740839c46bf426ec",
+    "charts.js": "474dc2b70f1a195da3ccb5b0f380c1e41327f380",
+    "live.js": "073474ee5e19a64e56f86c06be0f82ec67cde4d3",
+    "price.js": "6296c81c6a6049d20e53f9f84bfc3444a7d3ae90",
+    "table.js": "fc0d7ab02fa7d66fb2360cc99bfd5d84f2c1cd56",
+    "pop.js": "5eb8ec2deca6541d3d7e0338124905703ceff4bb",
+    "motion.js": "11d11fe8028f660a7029d5ae43706d836ab46d7e",
+    "lottie.js": "e58943c022f3022b2e30317943c78b0ed8a4bfa3",
+    "hero3d.js": "f56ee804982a49bbc6fa79c54250954eef785ab1",
+    "icons.js": "1984e7a08038523dee320ffe45e572be6826e325",
+    "tt.js": "582e33cb4b87110598b2427d2be4ff6195d33002",
+    "virtual.js": "820f53c314f2712bded0772222e2848e3246979f",
+    "carousel.js": "e1c07080c3b7ff24ae65c15f3c22b79fa85e02ce",
+    "date.js": "473f9241ab2eea6cf70b0fa3d072ddc607521d09",
+    "index.js": "9e32edbbec81dadc23cc26d7b5fb904775b89da5",
+    "react.js": "e02c82d1de6115a8cec3b0c720addf1fb5c97e85",
+    "tokens.css": "682c78bd183eefdb44b277e129fdfd2098b90895",
+    "ui-kit.css": "1547dc2353c3f0730d6a877d3c1b6a27b387fdcd",
+    "vendor/autoanimate.js": "3c7aaf408c0a6376565a9d7c687698cfae168bbf",
+    "vendor/cally.js": "dfddbb3bc483875e7b9288968d37c38e0b4f9cd7",
+    "vendor/echarts.js": "7fb998365ca737c28287af9ed0fccd7a9d2114f6",
+    "vendor/embla.js": "5f63f869980666d80eec4d265b6e177f0f3fb4fc",
+    "vendor/floating.js": "9463c9c0841270187df85fc25ed5504c1dbbfd78",
+    "vendor/lottie.js": "21d70dfe8b6644ce8c9f7baceaf823da06daf7ff",
+    "vendor/lucide.js": "7e238e737446a3cf83d1e799cea26e041f1428f2",
+    "vendor/lwc.js": "d04d2f0502952db6b6378785ea99be1c3352ecb4",
+    "vendor/motion.js": "ad017002b6f7c4d8f9f5044b19794f1dc5342593",
+    "vendor/purify.js": "e843886a5c28046965efe1fe1830262e959b4e1f",
+    "vendor/tabulator.css": "39c4b100586c16bc37c5eb2f35e0ab43cd30376d",
+    "vendor/tabulator.js": "081889351a469f602070d628f7e2da11d52ea02e",
+    "vendor/three.js": "e12847f55f2ebbec6cfe5516976acd6302034489",
+    "vendor/uplot.css": "a030d63f20dafd22c0edbd181002dade612c8f4a",
+    "vendor/uplot.js": "07020e36e43d6fc8f77c63a868299948ae42cdeb",
+    "vendor/virtual.js": "0df6f4364b077a3ff5c9f32ac5c51f267e6b0f29",
+    "fx.js": "436e942ea314158e90359930f9410ec996fc7aa0",
+    "fx.css": "9f0b5dd46204299abc6e120368dd96dc24479469"
+   },
+   "sha256": {
+    "core.js": "3f99cc05766fa7238ec413c8b42c1e50fb5fba8899fc5409f97aa1b4b02121c3",
+    "charts.js": "ee767686ea0aa6e1eb8b70daf57444d124701c032e4de7884db23ea90dc1fa21",
+    "live.js": "420115c31bebbadc0c49b5aa320a7bfd579a002fa305ea1ae884e964bbfedffc",
+    "price.js": "007a7754aa6a0133a2cf09f672dab0b8dccea857aa839d72cee6c63921dfd4f5",
+    "table.js": "6f5939edae8a8e18f488de82db054110b506f7d0f8c632ded44844a565c2828c",
+    "pop.js": "35f497768f18982c03592d2be059c1f351ec173f558bc23900b63f748244012c",
+    "motion.js": "24b325d5e01b2cb7fd0f648a5d389569f1dfd0ce6a37359f2ecdac7fb0a575d9",
+    "lottie.js": "7a63bf433e9ed52f3351c6f6b67f1907d8f3fa68201446beca4608d2376165ce",
+    "hero3d.js": "d9d304f7a81cd1a7d83c20347b5ca73e237ba46d7b008844b18d931e8d6a3a53",
+    "icons.js": "ab625ee6cd52f522ccdc810496ed6bb4d74441812db8929f1cbe16520137999d",
+    "tt.js": "ddc5cbc99e8e2e98d7da824e857bf6af65c6132c78bf00bbc700b2ae0a5af25c",
+    "virtual.js": "f1dcf688d5d2fe21321b04f15857af399489407999a3444589285b0037c3c48b",
+    "carousel.js": "34a0bdd0f613b7ef01a0dbe2a7fde977163eb939f64fcc5d2e662fc4c8ca04c7",
+    "date.js": "cb8af74b4df7aeffd84540fc076ff5bfc856540a9a320cfa91886999dbf889da",
+    "index.js": "93b08fcc06d0651fb899d75b05941d8c8c4de1c03c12465a544c5bfdc56af60d",
+    "react.js": "58e6c8670c95f5f92e2ecc908d106e811ccdb468c3ac8b60ce660cc0a0a4c6fe",
+    "tokens.css": "21bca8e47db8ce194ec476d6779a28e86d447617165c56acd7c6bcdc9e184393",
+    "ui-kit.css": "0e18caadf7b135dfffcb742656d25455096a1f9b819d0ed70f1a1278423bc905",
+    "vendor/autoanimate.js": "dc38bdfc88b811d1e947624d80a190b2fb4d4658b6b240355b3ce1328ac4a2be",
+    "vendor/cally.js": "30e677e8cbe54cc504c9998759f75df566a2d7adf4a91097325b5f38ea3d3862",
+    "vendor/echarts.js": "6dd698385a096efdb651bd7ee7642a6c1845d6a31f34019f1f51212eac1ecb31",
+    "vendor/embla.js": "6f54df4bbc8549508baebb15e3c1670ebb4cf964b1284249cd55e824a5bce868",
+    "vendor/floating.js": "df9d4eeb0bcf2548fe5379a6fd688c3c3d005e98332bc99714b62f8a678e6a3f",
+    "vendor/lottie.js": "2b51f38dee5b365b3db884e68d21c3e8e00cc594ca09ea0abe862980efe690b7",
+    "vendor/lucide.js": "857fe6cde6b45d29ffcc67829dabd991ef7f371befa28d09b84f60b1f371d81b",
+    "vendor/lwc.js": "085c4a40c89fc1eb5a152e44fbb52766415fdd406a74ff2bfffe7fa22dbc3ea8",
+    "vendor/motion.js": "bce82c8736d171fdf591e47b4b322d72b1cc23ae799f8112cf0e781a378c1c49",
+    "vendor/purify.js": "4cddabd78081e6cff562a3ea71ba6958546659d23c46079fa0d6ee89d5aff512",
+    "vendor/tabulator.css": "ff598d8e961398e09a8e52ab21740e5ed952c84feebbdacec8f8a362dd3f73db",
+    "vendor/tabulator.js": "5be756d33b323d9c33976fa5c4232a073dbfd3dd0b84366fd893c3b54529296f",
+    "vendor/three.js": "49ac6e78705f6a3f0f3fd5d753e40805ffd9d00b51be43b99639215c55f7ab27",
+    "vendor/uplot.css": "df630c6a8d6f8eeaff264b50f73ce5b114f646ffd9a0bb74f049b0a00135fa04",
+    "vendor/uplot.js": "55f0ce5f072a33b7a77127678f53ca68313e34397c7843b0916fa3bfbfc169c4",
+    "vendor/virtual.js": "5b238d5fbfe798eb9a56bc93e19f911a99b7e119cdece2fb08f1f75084671a4e",
+    "fx.js": "9368814c1ddc752d81019eb04c82f1e832899eb54e217a39428a1567709bb12a",
+    "fx.css": "e63a9b0d7068b6737d145b55cf87d0f3e81fa7bd9d078a4c669b56ddf6575a39"
+   },
+   "canonicalVersion": "1.2.1",
+   "consumers": []
+  },
+  {
+   "id": "signin-icons",
+   "version": "1.2.0",
+   "files": [
+    "apple-black.png",
+    "apple-white.png",
+    "discord.svg",
+    "email-dark.svg",
+    "email-light.svg",
+    "facebook.png",
+    "farcaster.png",
+    "github-black.svg",
+    "github-white.svg",
+    "google-dark.png",
+    "google-light.png",
+    "gullyid-on-dark.svg",
+    "gullyid-on-light.svg",
+    "instagram-black.svg",
+    "instagram-white.svg",
+    "passkey-dark.svg",
+    "passkey-light.svg",
+    "react.js",
+    "signin-icons.css",
+    "signin-icons.js",
+    "signin-icons.json",
+    "solana.svg",
+    "telegram.svg",
+    "tiktok.png",
+    "wallet-dark.svg",
+    "wallet-light.svg",
+    "x-black.png",
+    "x-white.png",
+    "youtube.png"
+   ],
+   "match": "folder",
+   "blobs": {
+    "apple-black.png": "e0820026fec7b987dcecf4d0b3cf599720719072",
+    "apple-white.png": "3dbf42f66016808d5feec344950f97c20fdd52b1",
+    "discord.svg": "b636d1508c3219093dfba69bed11db1bdee472c5",
+    "email-dark.svg": "bb8668412b7879792341c26cf58b719ef5eb6ac7",
+    "email-light.svg": "ad41f9211ef1f64d28deeaad218e3731dc9da3e8",
+    "facebook.png": "03056266f8bb9d259bddcda6ad4fe5bf7aaf6316",
+    "farcaster.png": "3a9fa442e0d5c69d14397635dde586819a695e19",
+    "github-black.svg": "4f46bf35718f15eed373514acb531d195f6cfe15",
+    "github-white.svg": "527ba11c505b1b20b1a7b0b73630b042eda16c93",
+    "google-dark.png": "5da55de7dfc0384165bc0cb4f7856b512f2d148e",
+    "google-light.png": "71a4b43515afb2ffda895779c249cd5e8bcfbd89",
+    "gullyid-on-dark.svg": "b7a8177afbcb97b9c54359937784964f861ebccb",
+    "gullyid-on-light.svg": "e85a2b091a144a0b06ed0d1e1957618dc2d8eaa7",
+    "instagram-black.svg": "482d4eb37ae8372eaf7901df8b928069e4a9132f",
+    "instagram-white.svg": "d9823da63e971fcbc3ea6b8f12e89b53b462ea29",
+    "passkey-dark.svg": "125a415f8c8a90347f712b4e37cda784a2bbd8cb",
+    "passkey-light.svg": "eab2e6d693d1d121eb44bdfe8c4ae482c602b5d1",
+    "react.js": "1f4ebfc1197aa2fcae1e1b76bd8c7587ffa1ff37",
+    "signin-icons.css": "7967388d439f7a49046a0896f6cc9b1567d849f0",
+    "signin-icons.js": "825b811788d041e8f900dbf7fe05c6d579f0cade",
+    "signin-icons.json": "7a86db48cedfd95f16256102ddc697646d8330e3",
+    "solana.svg": "81e7e82431c87bf2b5d03a206db87852e9bb3061",
+    "telegram.svg": "95e26ca25b6ae5cece11bb0b5dba5af4cf5bbb1c",
+    "tiktok.png": "37ac9316adf9c8f8a9724e6aed35b9e2ba0f3eaa",
+    "wallet-dark.svg": "ab1e79b1a0d121987b72028c14a489604747ae86",
+    "wallet-light.svg": "89124b9d9f13feb394fd19157b7326dce09f3057",
+    "x-black.png": "29552c1950c8326e81e21d3f61f389d0ac5627fb",
+    "x-white.png": "33f4c112d5cfeb2e23f6ce13f28e4d894bcec2bd",
+    "youtube.png": "e143c556e3bbbf795af8ec57fc976603d7258fc0"
+   },
+   "sha256": {
+    "apple-black.png": "3e2c8c49dfd2dbc5780481523d88bcc30681c8a1f013200d8fb4d843c537be17",
+    "apple-white.png": "909f5f364fab37e5675425b24959c15f9354745a9229bef43f66cd25661a483e",
+    "discord.svg": "d06eaa51e78a9984ebbd3fbc82f0245ac2ecb5bf0150f537204397c1da5c7bd8",
+    "email-dark.svg": "7984ec8371bde6548912ca6142fb8386971a9be6ed61797e74b151fc7997f036",
+    "email-light.svg": "1d4c2f4b9d48d936f1d091b019046a198f9c8e1d87f26dad8f973f41c5b98690",
+    "facebook.png": "2adfd474d91fd20c51084309ed000c1ae6cc7f5f70af14d375930f5a71301308",
+    "farcaster.png": "e3ca2981c83b7a2db13399f5bdd5f53fff4a56b1397bceeabee4fb185b7e7d28",
+    "github-black.svg": "693d7abe6f899646cc2e96856723b45e95f71885a54910b2749f6decdf7e1ee1",
+    "github-white.svg": "ccd84c89b1056345608fc3489357f8acc7397e49a3cdc2d418b6c8016911d47b",
+    "google-dark.png": "0da0f2b6250ddbde07200b1d49555111c314fe32bde94c9f7a306227650e50d5",
+    "google-light.png": "2bc2ae8e4c67de66d74bf1deed12cd8f22981270266a487576b671b0b4df361c",
+    "gullyid-on-dark.svg": "c998695fd80271e1f9db07be011f870c2bf21e3540a4a86a2d509f54533ce176",
+    "gullyid-on-light.svg": "6514c48ef7e216559108b24d2ddeb80bae4a75d0c4b5b882d6d112a21c92e034",
+    "instagram-black.svg": "a036f8197b3856b02d1e236e08dd1b50a4ed68cb148686beb274eabf29794d51",
+    "instagram-white.svg": "3347813e9e8f082cdf48495818bd370ccff94b687efb8aa1c8a7b36cfcfb8291",
+    "passkey-dark.svg": "a0819247fdd288363ce12089b0b90f06039b23f98d9ba89d9550d44fcc86c336",
+    "passkey-light.svg": "1e9aea6e77b5026a013a3d790e522a679bdaf039d20bf3128a885cc150ecac0e",
+    "react.js": "5af0861d4da58201a04318f2d94d9d394b410fc559e8ee18a1779a93eaae809b",
+    "signin-icons.css": "28e4852863d5e3715859d861c9efb1a0bf170191853ea755be4e33e890fc6e79",
+    "signin-icons.js": "a8d6596ad6ce98b86bac54dfbc818a99f4d44cb4330a397e76335807f37a42bd",
+    "signin-icons.json": "84f9b8626d707ff6ffff2bdc66df0fa34f6730239a9a98656847f6e7d3550825",
+    "solana.svg": "1b40f5023665185a7ec596084a5516851d02aa512b84a01ea68b95863c87f9f9",
+    "telegram.svg": "85059d5e5bf7bda91ebab30664993c49867a26be6b947834aca16c846581766a",
+    "tiktok.png": "a21b43e31bb9def6d01c8c433a577353ae3efc8003a6257e8f3db3fd2dc94e61",
+    "wallet-dark.svg": "f8654ba3487529c9648a2742076d2f6c5856e6fad590ac1539c871ecbd241d94",
+    "wallet-light.svg": "03b8d7a4721e5fc8617d763bb18d738db21886a58086a33cb04e8956c8dfd7bf",
+    "x-black.png": "bd95568509bfd8ce86c70cbee7a9b6059ed6833fcc5d02862252816c341ffde1",
+    "x-white.png": "e6ded464fddabf4dca2e4249e04558bef8e8681477022520db03259139d52a0e",
+    "youtube.png": "8639db0dbaa462e7bc11d7884c3a6cb84275dc988811cd2bfaf5cf2e65bc0fe0"
+   },
+   "canonicalVersion": "1.2.0",
+   "consumers": []
+  },
+  {
+   "id": "peddleswap-kit",
+   "version": "1.0.0",
+   "files": [
+    "SHA256SUMS",
+    "SOURCES.md",
+    "app-icon-192.png",
+    "app-icon-48.png",
+    "peddleswap-kit.json",
+    "peddleswap-mark-2x.png",
+    "peddleswap-mark-light-2x.png",
+    "peddleswap-mark-light.png",
+    "peddleswap-mark.png",
+    "peddleswap-wordmark-460.png",
+    "peddleswap-wordmark-690.png",
+    "peddleswap-wordmark-light-460.png",
+    "peddleswap-wordmark-light-690.png",
+    "powered-by-dark-600x160.png",
+    "powered-by-light-600x160.png"
+   ],
+   "match": "folder",
+   "blobs": {
+    "SHA256SUMS": "6a5b3d91756d7e6e5fe6039816b92407d326dd0b",
+    "SOURCES.md": "285fdf692911e3efc10b31d05118bdae981f2b28",
+    "app-icon-192.png": "54b5665d02317b9a9d09189e7304e5711740a377",
+    "app-icon-48.png": "5e2f18b4ff883b9cfc506f094ec420c3fbda39fc",
+    "peddleswap-kit.json": "fe1697ddc0aa219c71af050d7aa8e95990291245",
+    "peddleswap-mark-2x.png": "89ac3e3f908e753aeb69ce591327127c4b4b88b7",
+    "peddleswap-mark-light-2x.png": "57ec3396e6e101dee87f3dc5886ce574894577ab",
+    "peddleswap-mark-light.png": "893e465c828fdbedc4ae93b0ea79bb83e22ebcdb",
+    "peddleswap-mark.png": "398a41092facbb5ecaf206cd2cdbad84e9effdcc",
+    "peddleswap-wordmark-460.png": "6364ecf00a8f0eea5e69ea81bfd3bd8eeeb55eb2",
+    "peddleswap-wordmark-690.png": "1ac57ff8c32a7cef16f9f0dcd76e785edea09950",
+    "peddleswap-wordmark-light-460.png": "44f4c8b4e29dc9d6040b35259f49e54427c25450",
+    "peddleswap-wordmark-light-690.png": "9ac4a44aa5e45b371a8df10406f611435ade497d",
+    "powered-by-dark-600x160.png": "7d599407062644cc6524ae880f85de0f47fae527",
+    "powered-by-light-600x160.png": "855064acafb268d0f278a7228aed6f5a8e329fee"
+   },
+   "sha256": {
+    "SHA256SUMS": "aa5d5ce6c6c3ff5034b971ce221e53facf74a8aaaa211e07099f16faa9629c3b",
+    "SOURCES.md": "2735eae8fe49eb4dc066623b771470337b4b09cc494fcb3bd069caffa2fd8961",
+    "app-icon-192.png": "f773774bd341bcb8b6200bd8d2513ad67e8ec8fe38ab9e6df6d29942a5dd5239",
+    "app-icon-48.png": "941ae7e73038a3e9850c8bbe2c37385d5470a88de90764a4caa279ea804a855b",
+    "peddleswap-kit.json": "b1cf1553705123f71104dea978f76eff5a132380f4a3cbd2ccbff9ad1696cd36",
+    "peddleswap-mark-2x.png": "ad0c51bb25e82ed6c920ef17a9e6b5964e00e940b6dd6151f11ba6f6e895a568",
+    "peddleswap-mark-light-2x.png": "6f208bf591613f5d3dac8e0bc3a5b4cf37e873a94fa11f226be2cd28f3b56424",
+    "peddleswap-mark-light.png": "d09acaf86b5ecd7cfb7fa2391b72b9a0f10592105306f3fad07644e330b9599e",
+    "peddleswap-mark.png": "f7bde8c6a60453d3bb4d6995261de6555ecdb1d35b871d92e315d8ae9b8c142e",
+    "peddleswap-wordmark-460.png": "97f382a03651c3fcf20bcddc1891bc5ac0b76eaa1b0030c55a135ae9e4e56b94",
+    "peddleswap-wordmark-690.png": "9384bae60aae7506d703b748940388ae95f7d299b4ecf8eaaad1215ce81f51ea",
+    "peddleswap-wordmark-light-460.png": "1f7d0338f57f387e9d663baf03eb2127b24d6df7fc72d5a359c802956bff0be7",
+    "peddleswap-wordmark-light-690.png": "46d691583f339eb31f6ab131dc899fc883b9402890ded4803eb142a800d594ae",
+    "powered-by-dark-600x160.png": "afcc2c79bf5a6abe9ed27bf0479a5950b7ac3147971cd0738083b8054e1bc0d6",
+    "powered-by-light-600x160.png": "d710a88e17c6aa2d19852ff4bf268f8b064f86331565d9138591d9ddf8533e8f"
+   },
+   "canonicalVersion": "1.0.0",
+   "consumers": []
+  },
+  {
+   "id": "gully-id-sdk",
+   "version": "1.11.0",
+   "live": {
+    "manifest": "https://gullyid.xyz/sdk/manifest.json",
+    "latestKey": "latest"
+   },
+   "integrity": "sha384-eDLt5tv5Z0fOeQgTUjs+GNr7YPjAmqC9Uo0xqGVgD0hODuPqvg+98iFYvcbu0C38",
+   "consumers": []
+  },
+  {
+   "id": "gully-wallet-sdk",
+   "version": "1.3.0",
+   "live": {
+    "manifest": "https://gullyid.xyz/wallet-sdk/manifest.json",
+    "latestKey": "latest"
+   },
+   "integrity": "sha384-0R2MxJ4PRGqoKUj3BT0B6R3+VNyU901LkOOFdTBFEp6PNIAzUDv4SuKOE3ixLw7B",
+   "consumers": []
+  },
+  {
+   "id": "cairn-widgets",
+   "version": "0.1.0",
+   "match": "folder",
+   "files": [
+    "src/cairn-widgets.js",
+    "src/data.js",
+    "src/addresses.js",
+    "assets/mark-color-dark.svg",
+    "assets/mark-color-light.svg",
+    "assets/powered-by-cairn-dark.svg",
+    "assets/powered-by-cairn-light.svg"
+   ],
+   "blobs": {
+    "src/cairn-widgets.js": "8d27c7998b5aa66c90b1e436913a51198cb7a424",
+    "src/data.js": "1aa5a80239f788f2918abf5e1164f14aa8a67c06",
+    "src/addresses.js": "695dc761a09fc89ef324295561444092651ac7ae",
+    "assets/mark-color-dark.svg": "ce2cce76cecf180db7025cb068f9cd1252ea593e",
+    "assets/mark-color-light.svg": "da7f0581388ba30d256826d5fa0cce8a9a03128b",
+    "assets/powered-by-cairn-dark.svg": "087b8221cea9a69d52bf9585427cbfe5a2969c3a",
+    "assets/powered-by-cairn-light.svg": "34714d7fff326e9a100947c23203c5da2dc95b07"
+   },
+   "sha256": {
+    "src/cairn-widgets.js": "e286b0bab58021f6d58f0503bec0c5bce3b4aa70b155c057fc069f32dc20cd40",
+    "src/data.js": "6fd6e79faf3a4c775b0a127a3fbf3502c78483a9af7d2376b014aceddbd2b699",
+    "src/addresses.js": "f9af56d2fe74fa202229692753a991b7c4d179266659897d7bc35605550a41ea",
+    "assets/mark-color-dark.svg": "6c6b76a3202bcc326c565fc08e64c459c26abb074b8a0411bac54d27f057c5fa",
+    "assets/mark-color-light.svg": "da2f5c33765f293718a31fc51a213fbf7a4a86ab20598de85d6a706528f25346",
+    "assets/powered-by-cairn-dark.svg": "c97f4278f0d9f36316f6d91f1c71fb8a5e8e340ae465dbbc6fa68a3530829683",
+    "assets/powered-by-cairn-light.svg": "d6c53723262a7f161e04ff09003dbf2d031929c0b8038b076ab24ed0dc08d3a9"
+   },
+   "canonicalVersion": "0.1.0",
+   "consumers": []
+  },
+  {
+   "id": "swagger-kit",
+   "version": "1.0.1",
+   "match": "folder",
+   "files": [
+    "gully-swagger.js",
+    "gully-swagger.css",
+    "package.json",
+    "vendor/swagger-ui-bundle.js",
+    "vendor/swagger-ui.css",
+    "vendor/purify.es.js"
+   ],
+   "blobs": {
+    "gully-swagger.js": "7b9e17d59c225f0073a0057a1b057f15241d5600",
+    "gully-swagger.css": "78a903524574a7db5403b2e1a2afe83a9b80485b",
+    "package.json": "bd9c627c87ecb7cb80bef486975517d2b12b1524",
+    "vendor/swagger-ui-bundle.js": "cafec9bfd801f0903a8725406e11fbec1727746f",
+    "vendor/swagger-ui.css": "cfb9679b57b413f88c01dec08dd9d08ff8a4117a",
+    "vendor/purify.es.js": "edf51b2ade112e50feb6ef9f1dadf78019840f24"
+   },
+   "sha256": {
+    "gully-swagger.js": "0ede6a56a79328fd6dfe225ab606d5f952bb72a3a9b9cc965054b993a9ef8424",
+    "gully-swagger.css": "64da2e408ad0df501b6f82d875db96e3f6af98835960a3b728fb000fbca112fb",
+    "package.json": "44d01d9ba0cd225c3b62908d7b71f4bc9f052ffd7580fa5644c8a4a4cded17bf",
+    "vendor/swagger-ui-bundle.js": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88",
+    "vendor/swagger-ui.css": "a01738a00758ba669eb582273b80dd1d982b45069101af52c12fd68d27889eae",
+    "vendor/purify.es.js": "7d86ceda137fff72b0726a35241e92b6edb5610349d04992b625e48ee9871244"
+   },
+   "canonicalVersion": "1.0.1",
+   "consumers": []
+  },
+  {
+   "id": "swagger-ui",
+   "version": "1.0.0",
+   "match": "folder",
+   "files": [
+    "gully-swagger.js",
+    "gully-swagger.css",
+    "package.json",
+    "vendor/swagger-ui-bundle.js",
+    "vendor/swagger-ui.css",
+    "vendor/swagger-ui-bundle.js.LICENSE.txt",
+    "vendor/LICENSE",
+    "vendor/NOTICE"
+   ],
+   "blobs": {
+    "gully-swagger.js": "1766b8d4763ee869c25cb7655f4a69aeba77342f",
+    "gully-swagger.css": "de81895cdaa75b2597dc150edafe6b04fe9cc573",
+    "package.json": "ae744508ec559b8f3f9b8360bdc73321c9748257",
+    "vendor/swagger-ui-bundle.js": "cafec9bfd801f0903a8725406e11fbec1727746f",
+    "vendor/swagger-ui.css": "15baa4d2fb1c90807f5737a1cbc1a67222c9898c",
+    "vendor/swagger-ui-bundle.js.LICENSE.txt": "af846f2f48ea4af0268cdc745b318c25eb96a6da",
+    "vendor/LICENSE": "d645695673349e3947e8e5ae42332d0ac3164cd7",
+    "vendor/NOTICE": "ab788a27d5bf625faf500f547bd249c6d1873780"
+   },
+   "sha256": {
+    "gully-swagger.js": "d87956b0485f7b97fe9226a3ca93c723ec65fd5690feb0faa49054f281d689d2",
+    "gully-swagger.css": "52ca88f5c995897ec43e3214532d089a8f10c454fd8c64ce39df35805eefb692",
+    "package.json": "afc748dfab29dc7dd805d319c6ec73fb5cf4f8cbd58124b7c968841508377bf9",
+    "vendor/swagger-ui-bundle.js": "b164c5a22535e40dae08c00271674a67e437ec195098c55fcedf8ffac7ac3c88",
+    "vendor/swagger-ui.css": "7eb9f5a125e4bc9b3f0b71869b66d1a3d7c501f972f53d44ef91c2ae6c5bda5e",
+    "vendor/swagger-ui-bundle.js.LICENSE.txt": "37eb6e7e59aed57b2c1acf076574b818ea07b74265717e0bd67b59e0baf9abbb",
+    "vendor/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "vendor/NOTICE": "0d20d1adef18aee3f40dd258172155521ce702ac445cb5f7b7d60ed32dad2fb2"
+   },
+   "canonicalVersion": "1.0.0",
+   "consumers": []
+  }
+ ],
+ "addressBook": {
+  "56": {
+   "vault": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+   "clPoolManager": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+   "binPoolManager": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+   "clPoolManagerOwner": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+   "binPoolManagerOwner": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+   "clPositionDescriptor": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+   "clPositionManager": "0x35519E3e97c086Ae2A86AEDEc5Ea3fDc101158C6",
+   "binPositionManager": "0xC8D9E309B85702EDD34D0EeA1aaA2110dbe5a324",
+   "clQuoter": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+   "binQuoter": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+   "mixedQuoter": "0x100Bd86A918345027aD29B33396630D14fd41435",
+   "clTickLens": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+   "universalRouter": "0x142aEaf5f2c7Fd0A1d562a75A977d15a06523673",
+   "governanceSafe": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "registry": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+   "launchRegistry": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+   "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+   "launchTokenFactory": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+   "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+   "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+   "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+   "launchLegs": "0x72f5d873464899C163C7330909b371B452D37cA6",
+   "launchPolicy": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+   "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+   "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+   "dynamicFeeHook": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+   "binDynamicFeeHook": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+   "dexHook": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+   "oracleHook": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+   "revShareHook": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+   "tunerGate": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+   "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+   "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+   "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+   "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+   "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+   "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+   "launchAndBuy": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+   "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+   "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+   "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+   "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+   "managedVaultImplementation": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+   "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+   "padImplementation": "0x9199602A03696401bc7E15343E7D9CA00997Efb4"
+  },
+  "4663": {
+   "vault": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+   "clPoolManager": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+   "binPoolManager": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+   "clPoolManagerOwner": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+   "binPoolManagerOwner": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+   "clPositionDescriptor": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+   "clPositionManager": "0x37FDD4837436a5085D800FCAF88A3736dAA668cf",
+   "binPositionManager": "0xc691B4F3DfFB408Cd18fa65E4B45d88eD00A50A0",
+   "clQuoter": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+   "binQuoter": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+   "mixedQuoter": "0xd87f1125411831c2C5B914116401539761AD65Ee",
+   "clTickLens": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+   "universalRouter": "0xFaa8dde77A6EE0c654078f5490aFA19e86e2712b",
+   "governanceSafe": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "registry": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+   "launchRegistry": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+   "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+   "launchTokenFactory": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+   "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+   "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+   "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+   "launchLegs": "0x72f5d873464899C163C7330909b371B452D37cA6",
+   "launchPolicy": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+   "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+   "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+   "dynamicFeeHook": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+   "binDynamicFeeHook": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+   "dexHook": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+   "oracleHook": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+   "revShareHook": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+   "tunerGate": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+   "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+   "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+   "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+   "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+   "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+   "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+   "launchAndBuy": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+   "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+   "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+   "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+   "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+   "managedVaultImplementation": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+   "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+   "padImplementation": "0x9199602A03696401bc7E15343E7D9CA00997Efb4"
+  },
+  "6714": {
+   "governanceSafe": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "vault": "0x080afe8C30e48e126e9EFAd6F455BaF53c16Ec91",
+   "clPoolManager": "0xC85Edc14Fc6053151066f6D497B11E6982946a50",
+   "binPoolManager": "0x4f5c8F759912BbcE685B2315136615Bb13DDe509",
+   "clPoolManagerOwner": "0x90A2f18177d6f26989A68243878C2F75DccAefad",
+   "binPoolManagerOwner": "0x3cfA5C87C0C87c91cA0d74d55a4ef537b9B85f85",
+   "clPositionDescriptor": "0x698F2f44853EfF532a64C4eB5E28E1ED7d100367",
+   "clPositionManager": "0xD6b8c02DF7439EC9375A788eC0170e2C6165d66f",
+   "binPositionManager": "0xC1AeDb36E3A7aa65ed6e57C6a92e4F77CF4A1059",
+   "clQuoter": "0xDf09efdcD7fCe3161b4827451438F326A876Ab85",
+   "binQuoter": "0x22e92D7CAACD03240ac5112e0fcDDD637723bF4a",
+   "mixedQuoter": "0x692FFd043C357E5d9b54A5558Ce69d73F1e5c923",
+   "clTickLens": "0x889d17041635DAbaecE32862f831Bffc1bc93872",
+   "universalRouter": "0xB364DE5817a37507D1E83A113Ed738f8c01d4bF6",
+   "registry": "0x25f7B2B9e5875CdB338D90B9e5D8049919b5179e",
+   "launchRegistry": "0x2B8Fde685b5Cb053F1A02B0918c33471b30EA79b",
+   "lpLocker": "0x0a8448CdbbAEE70F70C05aA6e724F65a0137C7ac",
+   "launchTokenFactory": "0x5d5Ff065fBE83F2aD5710A1A5919B90720AAc7de",
+   "binLpLocker": "0xbecB073A8726F2c8D115281E9416b11d11b6D843",
+   "launchGuardHook": "0xC456f2870c38131823d165F53b52954c6B275313",
+   "binLaunchGuardHook": "0x24E6fc761907293336521C5bf9658B04F80275dd",
+   "launchLegs": "0x10bE54546E0462a998AA6F5251B4E84816e1Ec00",
+   "launchPolicy": "0x2812776ff40Ee0d2849E2F85458855f615011d13",
+   "launchpadKitV2": "0xb0BBe5b05A97Bd57DccF3fBd9CF420483b441a23",
+   "feeControllerV5": "0xC576eBFE93B3e524b2310d283E5eA6A91869cc7F",
+   "dynamicFeeHook": "0x899a4142927E87650f1aE36771acaf53da673c1A",
+   "binDynamicFeeHook": "0x77847893f16CC3d6D71f7A4dB121Dbfbc4fb7eeD",
+   "dexHook": "0xEb5213F79280d64E93521dB81b4DbCD32016D239",
+   "oracleHook": "0x9A8ecfF94Bc5e1381A74Bcfb71d5E0d6bc194C7C",
+   "revShareHook": "0xC3B2E38Bc1Ed53D2B759E70308EAC2c89C57c4CB",
+   "tunerGate": "0x204CE69ED339A4A304ff99cb07B9935e19642023",
+   "padFactory": "0x5b86f33c0EE370e898aEdAc5183aF988A8D9ed78",
+   "splitFactory": "0x60C2042F1F2dFC40854746D580c17B69E8D6A87E",
+   "positionLock": "0x26B21b16A406c2B49764b8D5b8DCbFD2E18A8e16",
+   "tokenLock": "0x21083D362A572852ca8B554BBA68C3219716e570",
+   "multisend": "0x71A999Cf87C6D55d5F01D630d9796dccF20c8e38",
+   "dropFactory": "0x267dB93A69dB8B9aCF9fda6fF38c7A087427fa0A",
+   "launchAndBuy": "0x899A91d4821484cf7D21184dA95EB98F579E8eaE",
+   "fillRouter": "0x40f2a66CaBFa88380a47A1f9368Bb0896Fc6FAB8",
+   "rangeOrders": "0xe829227F33631c0aE0ef56Ed60E24D8CAC0E88c6",
+   "dca": "0xCAEe747229149bA8BAf030f86DB8585752a32a70",
+   "vaultFactory": "0xE7824a44A624E77563d8bF739504F5F72Ff5b877",
+   "managedVaultImplementation": "0x7677f401973f11478042Cd9e15C2A3233807fAe7",
+   "liquidityRewardsHook": "0xCb3A1c38B34607373c0C2E82faF458FF6d638cea",
+   "padImplementation": "0xAe1C538aAfC81A50842A70539145C6A8e2abe5cf",
+   "createX": "0x657c2DEeA3f5250cb0CC2a486A7ada028dE3e405",
+   "permit2": "0xFB8D25F84898b6Cd01468c6cc8692cf950784838",
+   "multicall3": "0x72119Ec596C04f6696ADF9b49EDC219232Ac5513"
+  },
+  "8453": {
+   "vault": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+   "clPoolManager": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+   "binPoolManager": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+   "clPoolManagerOwner": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+   "binPoolManagerOwner": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+   "clPositionDescriptor": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+   "clPositionManager": "0x280199Ba005Ec176119013E92a53BEf69710a7c2",
+   "binPositionManager": "0x5D7A825b95d734d787574AF8078E217B810D86c9",
+   "clQuoter": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+   "binQuoter": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+   "mixedQuoter": "0x733673ab38a076ebAdf91B2887435E5190F9EfEc",
+   "clTickLens": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+   "universalRouter": "0xf3Db66192Eb693E7Aa579B318FA7629fd258c81D",
+   "governanceSafe": "0xaaa3ee4e1c7b6241156516D4B630A3bF2541f786",
+   "registry": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+   "launchRegistry": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+   "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+   "launchTokenFactory": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+   "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+   "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+   "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+   "launchLegs": "0x72f5d873464899C163C7330909b371B452D37cA6",
+   "launchPolicy": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+   "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+   "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+   "dynamicFeeHook": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+   "binDynamicFeeHook": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+   "dexHook": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+   "oracleHook": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+   "revShareHook": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+   "tunerGate": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+   "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+   "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+   "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+   "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+   "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+   "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+   "launchAndBuy": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+   "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+   "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+   "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+   "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+   "managedVaultImplementation": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+   "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+   "padImplementation": "0x9199602A03696401bc7E15343E7D9CA00997Efb4"
+  },
+  "99901": {
+   "governanceSafe": "0xeeA52db4B0233c4170cca7ef109aE70FE8f67F4c",
+   "vault": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+   "clPoolManager": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+   "binPoolManager": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+   "clPoolManagerOwner": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+   "binPoolManagerOwner": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+   "clPositionDescriptor": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+   "clPositionManager": "0xb943e41CB331722c21bD5905B7F3EEc8aBC8f040",
+   "binPositionManager": "0x824Fa9019B69BBCCB86066D9BA6590B13Dcb70B1",
+   "clQuoter": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+   "binQuoter": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+   "mixedQuoter": "0x167737D0d044808d7b786D6E1Ead25Bd6B75C2Ce",
+   "clTickLens": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+   "universalRouter": "0x202965D0Bd6735050bE2A6EfDB9b9F04f4Df2B90",
+   "registry": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+   "launchRegistry": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+   "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+   "launchTokenFactory": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+   "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+   "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+   "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+   "launchLegs": "0x72f5d873464899C163C7330909b371B452D37cA6",
+   "launchPolicy": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+   "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+   "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95",
+   "dynamicFeeHook": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+   "binDynamicFeeHook": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+   "dexHook": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+   "oracleHook": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+   "revShareHook": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+   "tunerGate": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+   "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+   "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+   "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+   "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+   "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+   "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+   "launchAndBuy": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+   "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+   "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+   "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+   "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+   "managedVaultImplementation": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+   "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+   "padImplementation": "0x9199602A03696401bc7E15343E7D9CA00997Efb4"
+  },
+  "485590": {
+   "governanceSafe": "0xC5526E28B5cDe3C5962A224896804a499d5bb240",
+   "vault": "0x90c882D9C307c2bF7E961bC279b0929f92997dD4",
+   "clPoolManager": "0x6D0721230b6beD4bc9eeb65E200B6f90c2C9aEE6",
+   "binPoolManager": "0x4255B0B14F3dd4e2350954Da78707E3fA6c94E2B",
+   "clPoolManagerOwner": "0xAC57987b453533e3D67881026dA5CA271A7c7438",
+   "binPoolManagerOwner": "0xF8b4B5b1444fC2843BcA72b56d094a947b63654a",
+   "clPositionDescriptor": "0x8504aD36c38D34b31B431169530eC56340e1dF5f",
+   "clPositionManager": "0x337c8E7B40132B677db2b99445EbC6B3835fd7A4",
+   "binPositionManager": "0xC1EEF3aaf142dffDe6551a557E9700DB12817719",
+   "clQuoter": "0xAFFd2FcE14990C624aDf076C479a098Fa37b35eb",
+   "binQuoter": "0x4206Bb61C793027EcfB2d56e91Be78a5ba3b0BDB",
+   "mixedQuoter": "0x8b9F914e7a6CF966D6826dAC965499E43a91e55F",
+   "clTickLens": "0x46B2C141271f676c1bdd1174BB05120e48990e64",
+   "universalRouter": "0xb6ab6f0D23c769329DB4b3CFB947fDe3a9e797A5",
+   "feeControllerV2": "0x241F54124d43A6c921c5f6e8D2915b6a1DD94592",
+   "registry": "0x352e2881Ae34bCcF8e6bB3BC38dC0Ffe9e99Aa2a",
+   "launchRegistry": "0x232B22f21cF12Db740df21DE09915eC7F6e61039",
+   "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+   "launchTokenFactory": "0xc43AcDa7f74AA372Cab96E58C97Eb9a62cf1BE70",
+   "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+   "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+   "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+   "launchLegs": "0x72f5d873464899C163C7330909b371B452D37cA6",
+   "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+   "feeControllerV4": "0xffCB8992d5B221ED85c05b0Fe642bF329b3A4cf4",
+   "dynamicFeeHook": "0xB2Fc45D22683beC1e72Ec5D316d910294551bA00",
+   "binDynamicFeeHook": "0x8664b12e10a5A1FE86c47481333Bf56894b68BBd",
+   "dexHook": "0x26F5e7144dBe0ADB6767D7889b79e50693d50E5D",
+   "oracleHook": "0xA8F9049ec5a0b8D4451a3915606ac83278798eB9",
+   "revShareHook": "0xFcf532aFA09F822BC5c89f7a004CBd4d0BDCBf1c",
+   "tunerGate": "0xED0C799f0fe1BfDf85E9298BF6383d0526331Cd0",
+   "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+   "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+   "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+   "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+   "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+   "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+   "launchAndBuy": "0xA2098A55A9C6A01aBFcd71F56c018014f6a7Ea9C",
+   "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+   "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+   "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+   "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+   "managedVaultImplementation": "0xe0Dc3211294F5e00677051B00816015934cCD835",
+   "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+   "launchGuardHookV1": "0xAc79571DB68bF84012Ea986d25Bd09c6de6d4935",
+   "binLaunchGuardHookV1": "0x01c7F3E6d9715FB5240b666ef963C61138694Cab",
+   "launchLegsV1": "0xE3e49aF19f2ed8Dfe8F0380e70796e7Bd69Cf777",
+   "launchpadKitV2V1": "0xd46543Fcb42878868eBA0C62ea1F7801a357B12D",
+   "feeControllerV4V1": "0x31bC6C47df76225f3A3172A239B9BB485224b847",
+   "padFactoryV1": "0x2D7dcdfC94C014f64E5F23b7A3E79df759183080",
+   "launchAndBuyV1": "0x3A447F552146Aa05262fd98603C9B1394267ce5B",
+   "lpLockerV1": "0x0Ca509787bf2C6a241761586d02885b9719aca5f",
+   "binLpLockerV1": "0x444719a68d039639655EDC943F1826cC2835c5a5",
+   "launchTokenFactoryV1": "0xC36E33Ef98Bf83d4D3A016dBa32822303f30cCB8",
+   "launchGuardHookV2": "0x0Cf9A6a75F7C83dDb8B22b59757d7118931aE2A9",
+   "binLaunchGuardHookV2": "0x9a8dD4f4710708cAEE94E5704e5D45b93235b59B",
+   "launchLegsV2": "0xFfF4ac7F8Dcf9a9d74691099fc2FEdd67F6E19f9",
+   "launchpadKitV2V2": "0xE8Bbf42a7583C71085F26dd5c31Cb1e5448B0545",
+   "padFactoryV2": "0xfDC3c29332ED2E77663178A9E85F6844961928D2",
+   "launchAndBuyV2": "0xB75Cf5dbAFde7E896412Cd9b8a4cE22f881B593a",
+   "launchPolicy": "0xf63a3359f9174C37131adbd2D3AB17b3e9De4041",
+   "padImplementation": "0x9199602A03696401bc7E15343E7D9CA00997Efb4",
+   "padImplementationV1": "0xC7dbdf8f76A7b3b9A32ac278c80aeE5368cd89cf",
+   "padImplementationV2": "0x3642DB547c0B2D967242a4BA2c74362A4c87Eb76",
+   "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95"
+  },
+  "solana-devnet": {
+   "cpSwap": "JBguvgwdAn4RexixPqBu8y4hfMzRZi3hm5y5oisnyEzR",
+   "launch": "7qWhkFQxe58ojmUSUwDh24rFtjmJdscGnp5AUM37SGNa",
+   "lock": "CtyMoAv9sD1YycnAnqe35ifJfW4QxvNV96BXvczBEJjJ",
+   "airdrop": "7XCpJvdyuqa1MKNnMazeSC7Qqw7MgBYsaWKKd7YKMg6Y",
+   "split": "G8R846EdtZszS8b3uWgVSpycovnzCWkXGYiTxY8vy3gp"
+  }
+ },
+ "fees": {
+  "layers": [
+   {
+    "id": "launchFeeCap",
+    "contract": "launchpadKitV2",
+    "selector": "0x566ece9b",
+    "fmt": "wei",
+    "all": "10000000000000000"
+   },
+   {
+    "id": "launchFeeNotice",
+    "contract": "launchpadKitV2",
+    "selector": "0xfd60b9ee",
+    "fmt": "dur",
+    "all": "604800"
+   },
+   {
+    "id": "gullyTradeShare",
+    "contract": "launchpadKitV2",
+    "selector": "0xec97b381",
+    "fmt": "bps",
+    "all": "5000"
+   },
+   {
+    "id": "minTradeFee",
+    "contract": "launchpadKitV2",
+    "selector": "0x082ee566",
+    "fmt": "pips",
+    "all": "10000"
+   },
+   {
+    "id": "creatorTaxFloor",
+    "contract": "launchpadKitV2",
+    "selector": "0x91d997bd",
+    "fmt": "bps",
+    "all": "1000"
+   },
+   {
+    "id": "integratorLaunchFeeCap",
+    "contract": "launchpadKitV2",
+    "selector": "0xd847c4a9",
+    "fmt": "wei",
+    "all": "1000000000000000"
+   },
+   {
+    "id": "creatorTaxCap",
+    "contract": "launchGuardHook",
+    "selector": "0x2c597de9",
+    "fmt": "bps",
+    "all": "1000"
+   },
+   {
+    "id": "guardLpShare",
+    "contract": "launchGuardHook",
+    "selector": "0xbd8e6f37",
+    "fmt": "bps",
+    "all": "0"
+   },
+   {
+    "id": "binGuardLpShare",
+    "contract": "binLaunchGuardHook",
+    "selector": "0xbd8e6f37",
+    "fmt": "bps",
+    "all": "0"
+   },
+   {
+    "id": "lockerMinProtocol",
+    "contract": "lpLocker",
+    "selector": "0x8a5308df",
+    "fmt": "bps",
+    "all": "0"
+   },
+   {
+    "id": "lockerMaxProtocol",
+    "contract": "lpLocker",
+    "selector": "0x3156b29c",
+    "fmt": "bps",
+    "all": "5000"
+   },
+   {
+    "id": "binLockerMinProtocol",
+    "contract": "binLpLocker",
+    "selector": "0x8a5308df",
+    "fmt": "bps",
+    "all": "0"
+   },
+   {
+    "id": "binLockerMaxProtocol",
+    "contract": "binLpLocker",
+    "selector": "0x3156b29c",
+    "fmt": "bps",
+    "all": "5000"
+   },
+   {
+    "id": "positionLockFee",
+    "contract": "positionLock",
+    "selector": "0x428c090b",
+    "fmt": "wei",
+    "all": "10000000000000",
+    "except": {
+     "6714": "0"
+    }
+   },
+   {
+    "id": "tokenLockFee",
+    "contract": "tokenLock",
+    "selector": "0x428c090b",
+    "fmt": "wei",
+    "all": "10000000000000",
+    "except": {
+     "6714": "0"
+    }
+   },
+   {
+    "id": "lockFeeCap",
+    "contract": "positionLock",
+    "selector": "0x46bfa520",
+    "fmt": "wei",
+    "all": "100000000000000"
+   },
+   {
+    "id": "vaultPerformanceFee",
+    "contract": "vaultFactory",
+    "selector": "0xb9d4e879",
+    "fmt": "bps",
+    "all": "700"
+   },
+   {
+    "id": "vaultPerformanceFeeCap",
+    "contract": "vaultFactory",
+    "selector": "0x390b7fce",
+    "fmt": "bps",
+    "all": "2000"
+   },
+   {
+    "id": "vaultCreationFee",
+    "contract": "vaultFactory",
+    "selector": "0x428c090b",
+    "fmt": "wei",
+    "all": "10000000000000",
+    "except": {
+     "6714": "0"
+    }
+   },
+   {
+    "id": "vaultCreationFeeCap",
+    "contract": "vaultFactory",
+    "selector": "0x46bfa520",
+    "fmt": "wei",
+    "all": "100000000000000"
+   },
+   {
+    "id": "rangeOrdersFee",
+    "contract": "rangeOrders",
+    "selector": "0x35659fb8",
+    "fmt": "bps",
+    "all": "10"
+   },
+   {
+    "id": "dcaFee",
+    "contract": "dca",
+    "selector": "0x35659fb8",
+    "fmt": "bps",
+    "all": "10"
+   },
+   {
+    "id": "ordersFeeCap",
+    "contract": "rangeOrders",
+    "selector": "0xf6e2d5a6",
+    "fmt": "bps",
+    "all": "50"
+   },
+   {
+    "id": "fillRouterFee",
+    "contract": "fillRouter",
+    "selector": "0x24a9d853",
+    "fmt": "bps",
+    "all": "15"
+   },
+   {
+    "id": "fillRouterFeeCap",
+    "contract": "fillRouter",
+    "selector": "0xbf769a3f",
+    "fmt": "bps",
+    "all": "50"
+   },
+   {
+    "id": "splitFee",
+    "contract": "splitFactory",
+    "selector": "0x6596180d",
+    "fmt": "wei",
+    "all": "10000000000000",
+    "except": {
+     "6714": "0"
+    }
+   },
+   {
+    "id": "splitShare",
+    "contract": "splitFactory",
+    "selector": "0x37ed3f1e",
+    "fmt": "bps",
+    "all": "50"
+   },
+   {
+    "id": "dropFee",
+    "contract": "dropFactory",
+    "selector": "0x428c090b",
+    "fmt": "wei",
+    "all": "10000000000000",
+    "except": {
+     "6714": "0"
+    }
+   },
+   {
+    "id": "multisendFee",
+    "contract": "multisend",
+    "selector": "0x428c090b",
+    "fmt": "wei",
+    "all": "10000000000000",
+    "except": {
+     "6714": "0"
+    }
+   },
+   {
+    "id": "lpRewardsFee",
+    "contract": "liquidityRewardsHook",
+    "selector": "0x35659fb8",
+    "fmt": "bps",
+    "all": "100"
+   },
+   {
+    "id": "lpRewardsFeeCap",
+    "contract": "liquidityRewardsHook",
+    "selector": "0xf6e2d5a6",
+    "fmt": "bps",
+    "all": "300"
+   },
+   {
+    "id": "siteFee",
+    "contract": "padFactory",
+    "selector": "0x675cbff9",
+    "fmt": "wei",
+    "all": "0"
+   },
+   {
+    "id": "siteFeeCap",
+    "contract": "padFactory",
+    "selector": "0xe1737fdc",
+    "fmt": "wei",
+    "all": "10000000000000000"
+   },
+   {
+    "id": "builderFee",
+    "contract": "feeControllerV5",
+    "selector": "0x2957789c",
+    "fmt": "pips",
+    "all": "3000"
+   },
+   {
+    "id": "builderFeeCap",
+    "contract": "feeControllerV5",
+    "selector": "0xb8ca3b83",
+    "fmt": "pips",
+    "all": "4000"
+   },
+   {
+    "id": "builderFeeNotice",
+    "contract": "feeControllerV5",
+    "selector": "0x9f9d65ed",
+    "fmt": "dur",
+    "all": "604800"
+   }
+  ],
+  "contracts": {
+   "56": {
+    "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+    "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+    "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+    "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+    "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+    "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+    "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+    "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+    "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+    "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+    "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+    "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+    "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+    "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+    "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+    "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+    "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95"
+   },
+   "4663": {
+    "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+    "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+    "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+    "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+    "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+    "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+    "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+    "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+    "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+    "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+    "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+    "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+    "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+    "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+    "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+    "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+    "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95"
+   },
+   "6714": {
+    "launchpadKitV2": "0xb0BBe5b05A97Bd57DccF3fBd9CF420483b441a23",
+    "launchGuardHook": "0xC456f2870c38131823d165F53b52954c6B275313",
+    "binLaunchGuardHook": "0x24E6fc761907293336521C5bf9658B04F80275dd",
+    "lpLocker": "0x0a8448CdbbAEE70F70C05aA6e724F65a0137C7ac",
+    "binLpLocker": "0xbecB073A8726F2c8D115281E9416b11d11b6D843",
+    "positionLock": "0x26B21b16A406c2B49764b8D5b8DCbFD2E18A8e16",
+    "tokenLock": "0x21083D362A572852ca8B554BBA68C3219716e570",
+    "vaultFactory": "0xE7824a44A624E77563d8bF739504F5F72Ff5b877",
+    "rangeOrders": "0xe829227F33631c0aE0ef56Ed60E24D8CAC0E88c6",
+    "dca": "0xCAEe747229149bA8BAf030f86DB8585752a32a70",
+    "fillRouter": "0x40f2a66CaBFa88380a47A1f9368Bb0896Fc6FAB8",
+    "splitFactory": "0x60C2042F1F2dFC40854746D580c17B69E8D6A87E",
+    "dropFactory": "0x267dB93A69dB8B9aCF9fda6fF38c7A087427fa0A",
+    "multisend": "0x71A999Cf87C6D55d5F01D630d9796dccF20c8e38",
+    "liquidityRewardsHook": "0xCb3A1c38B34607373c0C2E82faF458FF6d638cea",
+    "padFactory": "0x5b86f33c0EE370e898aEdAc5183aF988A8D9ed78",
+    "feeControllerV5": "0xC576eBFE93B3e524b2310d283E5eA6A91869cc7F"
+   },
+   "8453": {
+    "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+    "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+    "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+    "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+    "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+    "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+    "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+    "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+    "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+    "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+    "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+    "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+    "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+    "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+    "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+    "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+    "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95"
+   },
+   "99901": {
+    "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+    "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+    "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+    "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+    "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+    "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+    "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+    "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+    "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+    "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+    "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+    "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+    "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+    "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+    "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+    "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+    "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95"
+   },
+   "485590": {
+    "launchpadKitV2": "0xb204c2c6CB7Ad0758Fa90B73E1B0e2405A510636",
+    "launchGuardHook": "0xB4553D0e24E4d541c620612A99c816a89aA4f30A",
+    "binLaunchGuardHook": "0x9D3B43CD5c5df9810B044b0694669b206646A70E",
+    "lpLocker": "0x9a88B84193F790CD3E8d99594d67F83cE6900097",
+    "binLpLocker": "0x98A0dC1FE694DB36eEdf767f976792eA00F20e68",
+    "positionLock": "0x7b63b4C482E23C423ED65a8648358C5417703Ea3",
+    "tokenLock": "0x593a98b20A78538432571cb90704A234fa9D7ED5",
+    "vaultFactory": "0xDB61faBF2B15654edB01c25E162ae579f729407F",
+    "rangeOrders": "0x66a92Db09eB576bb90C0d1C209AeB160bAdE91E9",
+    "dca": "0x5D39079CE27819682613b67D3EB13D88B3A1146F",
+    "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+    "splitFactory": "0x6e38c46A7f836896E635c28afE98b022f93D01df",
+    "dropFactory": "0x3259f54374e4970c908112c1682F000612d5D422",
+    "multisend": "0x0D13fC3102079CBA6c2629c8de003DD3cB333bc4",
+    "liquidityRewardsHook": "0xb6E700a7fdC274f85E521A49159503d54E23fE4e",
+    "padFactory": "0xFB740b71F8548b013f921dC331e5662f8bc5b7BD",
+    "feeControllerV5": "0x8aE0C023A4e345Ff9D14E123848816ad332fDe95"
+   }
+  },
+  "launchFeeUsd": 2,
+  "launchFeeWei": {
+   "56": "2900000000000000",
+   "4663": "980000000000000",
+   "6714": "0",
+   "8453": "980000000000000",
+   "99901": "10000000000000000",
+   "485590": "980000000000000"
+  }
+ },
+ "swap": {
+  "chains": [
+   {
+    "chainId": "6714",
+    "family": "evm",
+    "status": "live"
+   },
+   {
+    "chainId": "485590",
+    "family": "evm",
+    "status": "testnet"
+   },
+   {
+    "chainId": "4663",
+    "family": "evm",
+    "status": "live"
+   },
+   {
+    "chainId": "8453",
+    "family": "evm",
+    "status": "live"
+   },
+   {
+    "chainId": "56",
+    "family": "evm",
+    "status": "live"
+   },
+   {
+    "chainId": "999",
+    "family": "evm",
+    "status": "soon"
+   },
+   {
+    "chainId": "99901",
+    "family": "evm",
+    "status": "live"
+   },
+   {
+    "chainId": "1",
+    "family": "evm",
+    "status": "soon"
+   },
+   {
+    "chainId": "solana-mainnet",
+    "family": "solana",
+    "status": "soon"
+   }
+  ]
+ },
+ "rules": {
+  "rpcServesEvery": [
+   "56",
+   "4663",
+   "6714",
+   "8453",
+   "99901",
+   "485590"
+  ],
+  "keylessChains": [
+   "56",
+   "4663",
+   "6714",
+   "8453",
+   "99901",
+   "485590"
+  ],
+  "assistant": {
+   "gully-ai": "Zayden"
+  },
+  "brandForbidden": [
+   {
+    "re": "GullyAI(?!Bot)",
+    "why": "the product is \"Gully AI\", two words (the Telegram handle @GullyAIBot and domains are fine)"
+   },
+   {
+    "re": "Gully (Swift|Sage|Canvas|Echo)(?![a-z])",
+    "why": "unapproved model names (owner 2026-11-24)"
+   }
+  ]
+ },
+ "llms": {
+  "app.gullychain.xyz": "# Gully Chain app\n\n> The Gully Chain app: one Gully ID pass for every app on Gully Chain, with your balance, names, badges and the apps you\n> trust. Gully Chain runs on testnet today (chain ID 485590).\n\nDiscover apps by what you can do on them (create, trade, launch a coin, earn, names), swap, claim a .gully name and follow Gully Season 1. Season 1 pays points and badges only: no token and no money value.\n\n## App\n- [Gully Chain app](https://app.gullychain.xyz/)\n- [Discover](https://app.gullychain.xyz/discover): apps on Gully Chain by use case\n- [Rewards and Season 1](https://app.gullychain.xyz/rewards): quests, points and badges\n\n## More\n- [Gully Chain](https://gullychain.xyz/)\n- [List your app](https://docs.gullychain.xyz/list-your-app/)\n- [Gully ID](https://gullyid.xyz/): the account behind the pass\n\n## Official accounts\n- [Gully Chain on X](https://x.com/Gully_Chain)\n- [@GullyBuyBot](https://t.me/GullyBuyBot): buy alerts for any Gully Chain token in your group\n- [@GullyChainBot](https://t.me/GullyChainBot): non-custodial trading from Telegram with a capped session key\n- [@GullyQuestBot](https://t.me/GullyQuestBot): Gully Quests: open quests, verify, badges and points\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "cairnfeeds.xyz": "# Cairn\n\n> Cairn by Gully Labs: signed price feeds for chains and coins without one. Several signers, one price, and it fails\n> closed when it is not sure.\n\nLive on Kinetiq Elysium (chain 99901) as a beta: HYPE/USD, ETH/USD, BTC/USD, USDC/USD and perp-implied stock feeds. Beta, signers run by Gully Labs. Reading a feed on chain is free; paid extras (custom feeds, on-demand updates, chain-sponsored feeds) open soon.\n\n## Use it\n- Every feed with its latest round: `GET https://cairnfeeds.xyz/api/v1/feeds`\n- One feed: `GET https://cairnfeeds.xyz/api/v1/feeds/{slug}`\n- Round history of a feed: `GET https://cairnfeeds.xyz/api/v1/feeds/{slug}/rounds`\n- On chain (Kinetiq Elysium, chain 99901): `latestRoundData() on the feed address, the AggregatorV3 interface`\n\n## Product\n- [Cairn](https://cairnfeeds.xyz/)\n- [Feeds app](https://app.cairnfeeds.xyz/): a page per feed with rounds, signers and freshness\n- [Pricing](https://cairnfeeds.xyz/pricing/)\n\n## Developers\n- [Docs](https://docs.cairnfeeds.xyz/)\n- [Price feeds on Kinetiq Elysium](https://docs.cairnfeeds.xyz/elysium-price-feeds/): addresses and how to read them with viem, Solidity or one HTTP call\n- [API reference](https://docs.cairnfeeds.xyz/api-reference/)\n- [HTTP API](https://cairnfeeds.xyz/api/v1/feeds): read-only JSON: feeds, latest round, history, status\n- [OpenAPI](https://cairnfeeds.xyz/api/openapi.yaml)\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "dev.gullychain.xyz": "# Gully Chain developers\n\n> Build on Gully Chain, an Arbitrum Orbit L3 for creators and culture by Gully Labs. The testnet is live: chain ID\n> 485590, gas in ETH. Mainnet (chain 48559) is not live yet.\n\nThis site has a live view of the testnet, a five-step quickstart (network, test ETH, deploy, verify, index), the tools on the chain, RPC keys, deployed contracts, grants and bounties. Bounties and quests pay points and badges, not tokens.\n\nFull text of the docs in one file: https://docs.gullychain.xyz/llms-full.txt\n\n## Use it\n- Testnet RPC (chain ID 485590, gas in ETH): `https://testnet-rpc.gullychain.xyz`\n- Install the SDK: `npm install @gullylabs/chain`\n- Chain data API: `GET https://indexer.gullychain.xyz/stats/chain`\n- MCP server for AI agents (read-only tools, needs Node 20+): `npx -y github:gully-labs/gully-mcp`\n\n## Start\n- [Developer portal](https://dev.gullychain.xyz/)\n- [Quickstart](https://dev.gullychain.xyz/quickstart/): add the network, get test ETH, deploy, verify, index\n- [Starter kit](https://dev.gullychain.xyz/starter-kit/): Foundry contracts and a Vite, React and viem app\n- [Integrate](https://dev.gullychain.xyz/integrate/): Gully ID sign-in, Gully Pay, RPC and the chain data\n- [Live dashboard](https://dev.gullychain.xyz/dashboard/)\n- [Ecosystem](https://dev.gullychain.xyz/ecosystem/)\n- [Grants](https://dev.gullychain.xyz/grants/)\n- [Bounties](https://dev.gullychain.xyz/bounties/)\n\n## Docs and tools\n- [Gully Chain docs](https://docs.gullychain.xyz/): full docs index at https://docs.gullychain.xyz/llms.txt\n- [Developer hub (OpenAPI)](https://docs.gullychain.xyz/developers/)\n- [Etherscan-compatible API](https://docs.gullychain.xyz/etherscan-compatible-api/)\n- [MCP server](https://docs.gullychain.xyz/mcp-server/): read-only tools for AI agents, source at https://github.com/gully-labs/gully-mcp\n- [Explorer (testnet)](https://testnet.gullyscan.xyz/)\n- [Verify a contract](https://verify.gullychain.xyz/)\n- [Faucet (testnet)](https://faucet.gullychain.xyz/)\n- [Gully RPC](https://gullyrpc.xyz/): one key for RPC and the Gully Chain API\n\n## Official accounts\n- [Gully Chain on X](https://x.com/Gully_Chain)\n- [@GullyBuyBot](https://t.me/GullyBuyBot): buy alerts for any Gully Chain token in your group\n- [@GullyChainBot](https://t.me/GullyChainBot): non-custodial trading from Telegram with a capped session key\n- [@GullyQuestBot](https://t.me/GullyQuestBot): Gully Quests: open quests, verify, badges and points\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "docs.cairnfeeds.xyz": "# Cairn docs\n\n> How to read a Cairn price feed, check its freshness and understand how rounds are signed. Cairn is live on Kinetiq\n> Elysium (chain 99901) as a beta, with signers run by Gully Labs.\n\n## Use it\n- Every feed with its latest round: `GET https://cairnfeeds.xyz/api/v1/feeds`\n- One feed: `GET https://cairnfeeds.xyz/api/v1/feeds/{slug}`\n- Round history of a feed: `GET https://cairnfeeds.xyz/api/v1/feeds/{slug}/rounds`\n- On chain (Kinetiq Elysium, chain 99901): `latestRoundData() on the feed address, the AggregatorV3 interface`\n\n## Docs\n- [Cairn docs](https://docs.cairnfeeds.xyz/)\n- [Price feeds on Kinetiq Elysium](https://docs.cairnfeeds.xyz/elysium-price-feeds/): every feed address, viem and Solidity examples\n- [API reference](https://docs.cairnfeeds.xyz/api-reference/)\n- [OpenAPI](https://cairnfeeds.xyz/api/openapi.yaml)\n\n## Product\n- [Cairn](https://cairnfeeds.xyz/)\n- [Feeds app](https://app.cairnfeeds.xyz/)\n- [Pricing](https://cairnfeeds.xyz/pricing/): reading feeds is free\n\n## AI agents\n- [For AI agents](https://docs.cairnfeeds.xyz/ai-agents/): agent skill, CLI and MCP lines for Cairn\n- [Agent skill: cairn](https://docs.cairnfeeds.xyz/skills/cairn/SKILL.md): Read Cairn price feeds (crypto and perp-implied stock feeds on Kinetiq Elysium) on chain or over the Cairn HTTP API, with correct staleness handling.\n- [Agent skills index](https://docs.cairnfeeds.xyz/.well-known/agent-skills/index.json): install with `npx skills add docs.cairnfeeds.xyz`\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "docs.gullyai.xyz": "# Gully AI API docs\n\n> How to call the Gully AI API: base URL https://api.gullyai.xyz/v1, model gully-ai, OpenAI SDK for Node and Python,\n> streaming, reasoning, tool calling, credits, x402 pay-per-call, cold starts, Ask Zayden and errors.\n\n## Use it\n- API base URL (OpenAI-compatible, model gully-ai): `https://api.gullyai.xyz/v1`\n- MCP server for AI agents (read-only tools, needs Node 20+): `npx -y github:gully-labs/gully-mcp`\n\n## Docs\n- [Gully AI API docs](https://docs.gullyai.xyz/)\n- [Gully AI](https://gullyai.xyz/): ask Zayden in the browser\n- [OpenAPI](https://docs.gullychain.xyz/developers/specs/gully-ai.json)\n\n## AI agents\n- [For AI agents](https://docs.gullyai.xyz/ai-agents/): agent skill, CLI and MCP lines for Gully AI\n- [Agent skill: gully-ai](https://docs.gullyai.xyz/skills/gully-ai/SKILL.md): Ask Zayden, the Gully AI assistant, questions about any Gully product's docs through the public docs API (api.gullyai.xyz/v1/ask) and get cited doc sections back.\n- [Agent skills index](https://docs.gullyai.xyz/.well-known/agent-skills/index.json): install with `npx skills add docs.gullyai.xyz`\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "docs.routerhouse.xyz": "# RouterHouse docs\n\n> How to use the RouterHouse Order API: quote a swap with every venue compared, build the order, let the user's own\n> wallet sign it, and follow its status. One API for Base, BNB Chain, Robinhood Chain, Kinetiq Elysium, Anubis and\n> Solana.\n\n## Use it\n- Chains and venues: `GET https://api.routerhouse.xyz/v1/chains`\n- Quote with every venue compared: `GET https://api.routerhouse.xyz/v1/quote?chainId=&inputToken=&outputToken=&amount=`\n- Build the order to sign: `GET https://api.routerhouse.xyz/v1/order?chainId=&inputToken=&outputToken=&amount=`\n- Order status: `GET https://api.routerhouse.xyz/v1/status/{tx}?chainId=`\n- MCP server for AI agents (router_quote, router_build_order; never signs; needs Node 20+): `npx -y github:gully-labs/gully-mcp`\n\n## Docs\n- [Quickstart](https://docs.routerhouse.xyz/)\n- [Quote](https://docs.routerhouse.xyz/quote/)\n- [Order](https://docs.routerhouse.xyz/order/)\n- [Chains](https://docs.routerhouse.xyz/chains/)\n- [Fees](https://docs.routerhouse.xyz/fees/)\n- [Limits](https://docs.routerhouse.xyz/limits/)\n- [SDKs](https://docs.routerhouse.xyz/sdks/)\n- [API reference](https://docs.routerhouse.xyz/api-reference/)\n- [OpenAPI](https://api.routerhouse.xyz/openapi.json)\n\n## Product\n- [RouterHouse](https://routerhouse.xyz/)\n- [App](https://app.routerhouse.xyz/)\n- [Status](https://status.routerhouse.xyz/)\n\n## Official accounts\n- [@RouterHouseBot](https://t.me/RouterHouseBot): read-only quotes (route, venues compared, router fee, the least you get), chains, status and opt-in account alerts; never signs or holds funds\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "docs.swoopads.xyz": "# Swoop Ads docs\n\n> Documentation for Swoop Ads: how creators earn, how sponsors reach people, how to install the tag and use the API.\n\n## Use it\n- Ad tag (one script line; pinned build and SRI hash on the Install the tag page): `https://swoopads.xyz/t.js`\n- Swoop Check widget: `https://swoopads.xyz/c.js`\n\n## Start\n- [Docs](https://docs.swoopads.xyz/)\n- [For creators](https://docs.swoopads.xyz/start/creators/)\n- [For sponsors](https://docs.swoopads.xyz/start/sponsors/)\n- [Create your first campaign](https://docs.swoopads.xyz/tutorials/create-your-first-campaign/)\n\n## Developers\n- [Install the tag](https://docs.swoopads.xyz/tag/)\n- [SDK](https://docs.swoopads.xyz/sdk/)\n- [Mobile](https://docs.swoopads.xyz/mobile/)\n- [Swoop Check](https://docs.swoopads.xyz/check/)\n- [Plugins](https://docs.swoopads.xyz/plugins/)\n- [API](https://docs.swoopads.xyz/api/)\n- [OpenAPI](https://docs.swoopads.xyz/openapi.json)\n\n## AI agents\n- [For AI agents](https://docs.swoopads.xyz/ai-agents/): agent skill, CLI and MCP lines for Swoop\n- [Agent skill: swoop](https://docs.swoopads.xyz/skills/swoop/SKILL.md): Add Swoop Ads to a website with the sponsor unit tag, the free Swoop Check human check for forms, and the server-side verify call.\n- [Agent skills index](https://docs.swoopads.xyz/.well-known/agent-skills/index.json): install with `npx skills add docs.swoopads.xyz`\n\n## Official accounts\n- [@SwoopAdsBot](https://t.me/SwoopAdsBot): prices, spots, your numbers and opt-in alerts by role; group setup for offers\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "gullyai.xyz": "# Gully AI\n\n> Gully AI: ask anything about Gully Chain, Gully Pay, Gully Core and every Gully product. Zayden, the Gully AI\n> assistant made by Gully Labs, answers from the docs and links the page it came from. Free, no sign-in.\n\n## Use it\n- MCP server for AI agents (read-only tools, needs Node 20+): `npx -y github:gully-labs/gully-mcp`\n\n## Product\n- [Gully AI](https://gullyai.xyz/)\n- [Pricing](https://gullyai.xyz/pricing)\n\n## Developers\n- [API docs](https://docs.gullyai.xyz/)\n- [MCP server](https://github.com/gully-labs/gully-mcp): read-only MCP tools for the Gully ecosystem\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "gullychain.xyz": "# Gully Chain\n\n> Gully Chain is an Arbitrum Orbit L3 for creators and culture by Gully Labs: passkey accounts, sponsored gas, USDC.e, a\n> fast bridge and the Gully Core launchpad. The testnet is live (chain ID 485590, gas in ETH); mainnet (chain 48559) is\n> not live yet.\n\nFull text of the docs in one file: https://docs.gullychain.xyz/llms-full.txt\n\n## Use it\n- Testnet RPC (chain ID 485590, gas in ETH): `https://testnet-rpc.gullychain.xyz`\n- Install the SDK: `npm install @gullylabs/chain`\n- Chain data API: `GET https://indexer.gullychain.xyz/stats/chain`\n- MCP server for AI agents (read-only tools, needs Node 20+): `npx -y github:gully-labs/gully-mcp`\n\n## Gully Chain\n- [Gully Chain](https://gullychain.xyz/)\n- [Gully Chain app](https://app.gullychain.xyz/)\n- [Ecosystem](https://gullychain.xyz/ecosystem/): PeddleSwap is the official DEX of Gully Chain\n- [Testnet](https://gullychain.xyz/testnet/): network settings and contracts\n- [Stats](https://gullychain.xyz/stats/)\n- [Price feeds](https://gullychain.xyz/oracle/)\n- [Press](https://gullychain.xyz/press/)\n\n## Build\n- [Docs](https://docs.gullychain.xyz/): full docs index at https://docs.gullychain.xyz/llms.txt\n- [Developers](https://dev.gullychain.xyz/)\n- [Explorer (testnet)](https://testnet.gullyscan.xyz/)\n- [Bridge (testnet)](https://testnet-bridge.gullychain.xyz/)\n- [Faucet (testnet)](https://faucet.gullychain.xyz/)\n\n## Official accounts\n- [Gully Chain on X](https://x.com/Gully_Chain)\n- [@GullyBuyBot](https://t.me/GullyBuyBot): buy alerts for any Gully Chain token in your group\n- [@GullyChainBot](https://t.me/GullyChainBot): non-custodial trading from Telegram with a capped session key\n- [@GullyQuestBot](https://t.me/GullyQuestBot): Gully Quests: open quests, verify, badges and points\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "gullycore.xyz": "# Gully Core\n\n> Gully Core is the launchpad and DEX core for any chain. Launch tokens, run a launchpad, DEX or stock market. Outside\n> builders pay Gully a flat 0.30% of every trade and nothing else.\n\nLive on Anubis, Robinhood Chain, Base, BNB Chain and Kinetiq Elysium; Solana is coming. Built on PancakeSwap Infinity's audited core.\n\n## Use it\n- Install the SDK: `npm install @gullylabs/core-sdk`\n- Run the CLI: `npx @gullylabs/core-cli --help`\n- Start an app from the template: `npx @gullylabs/create-core-app my-app`\n- Chains, contracts and fees as JSON: `GET https://gullycore.xyz/manifest.json`\n- Swap quote (chainId 8453, 56, 4663, 99901 or 6714): `GET https://app.gullycore.xyz/v1/chains/{chainId}/quote?tokenIn=&tokenOut=&amount=`\n- MCP server for AI agents (read-only tools, needs Node 20+): `npx -y github:gully-labs/gully-mcp`\n\n## Product\n- [Gully Core](https://gullycore.xyz/)\n- [App](https://app.gullycore.xyz/)\n- [Manifest](https://gullycore.xyz/manifest.json): chains, contracts and fees in one JSON file\n\n## Developers\n- [Docs](https://docs.gullycore.xyz/): full docs index at https://docs.gullycore.xyz/llms.txt\n- [API reference](https://docs.gullycore.xyz/api/)\n- [SDK](https://docs.gullycore.xyz/sdk/)\n- [CLI](https://docs.gullycore.xyz/cli/)\n- [OpenAPI](https://docs.gullychain.xyz/developers/specs/gully-core.json)\n\n## Official accounts\n- [Gully Core on X](https://x.com/gullycore)\n- [Gully Core on GitHub](https://github.com/gully-labs/gully-core-sdk)\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "gullyid.xyz": "# Gully ID\n\n> Gully ID is one account for kre8, Swoop, Gully Pay, Gully Core and every Gully app: sign in with a passkey, an email\n> code, a browser wallet or Solana, get one wallet address on Base, BNB Chain, Robinhood Chain, Kinetiq Elysium and\n> Ethereum, and recover without a seed phrase.\n\n## Use it\n- Install the SDK: `npm install @gullylabs/id`\n- Hosted sign-in SDK (pin a version with SRI from the Sign-in SDK page): `https://gullyid.xyz/sdk/v1.js`\n- OpenID Connect discovery: `GET https://gullyid.xyz/.well-known/openid-configuration`\n- Sign-in options that are on today: `GET https://gullyid.xyz/v1/auth/methods`\n\n## Product\n- [Gully ID](https://gullyid.xyz/)\n- [About](https://gullyid.xyz/about)\n- [Security](https://gullyid.xyz/security)\n\n## Developers\n- [Developer docs](https://gullyid.xyz/developers)\n- [Quickstart](https://gullyid.xyz/developers/quickstart)\n- [Sign-in options](https://gullyid.xyz/developers/sign-in-options)\n- [OpenID Connect](https://gullyid.xyz/developers/oidc)\n- [Sign-in SDK](https://gullyid.xyz/developers/sdk)\n- [Wallet SDK](https://gullyid.xyz/developers/wallet-sdk)\n- [Pay with Gully](https://gullyid.xyz/developers/pay-with-gully)\n- [API reference](https://gullyid.xyz/developers/api)\n- [SDK source](https://github.com/gully-labs/gully-id-sdk): MIT\n- [OpenAPI](https://docs.gullychain.xyz/developers/specs/gully-id.json)\n\n## AI agents\n- [For AI agents](https://gullyid.xyz/developers/ai-agents): agent skill, CLI and MCP lines for Gully ID\n- [Agent skill: gully-id](https://gullyid.xyz/skills/gully-id/SKILL.md): Add Gully ID sign-in (passkey, email code, wallet, Solana and more) and the Gully Wallet to a web app, pin the hosted SDKs with SRI hashes from the live manifests, run the OpenID Connect flow, and read the shared public profile.\n- [Agent skills index](https://gullyid.xyz/.well-known/agent-skills/index.json): install with `npx skills add gullyid.xyz`\n\n## Official accounts\n- [@GullyIDBot](https://t.me/GullyIDBot): Continue with Telegram sign-in, security and wallet alerts\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "gullymultisig.xyz": "# Gully Multisig\n\n> Gully Multisig is a Safe multisig for teams and treasuries on Kinetiq Elysium, Robinhood Chain and Anubis Network.\n> Several owners, a confirmation threshold, built on Safe.\n\n## Product\n- [Gully Multisig](https://gullymultisig.xyz/)\n- [Open the app](https://gullymultisig.xyz/welcome)\n- [Works with the Gully family](https://gullymultisig.xyz/gully-services)\n- [Transaction Builder](https://gullymultisig.xyz/tx-builder/)\n- [Privacy](https://gullymultisig.xyz/privacy/)\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "gullypay.xyz": "# Gully Pay\n\n> Gully Pay: accept USDC and USDT on Base, Ethereum, BNB Chain and Solana, and let AI agents pay your API over x402.\n> Fees from 0.85%, no monthly fee.\n\nPay with Gully lets a buyer pay from a Gully ID wallet on Base, BNB Chain and Robinhood Chain; the buyer pays a small network fee. Payments go straight to the merchant's own wallets.\n\n## Use it\n- Install the SDK: `npm install @gullylabs/pay`\n\n## Product\n- [Gully Pay](https://gullypay.xyz/)\n- [Checkout](https://gullypay.xyz/checkout)\n- [x402 pay-per-call](https://gullypay.xyz/x402)\n- [Pricing](https://gullypay.xyz/pricing): stablecoins 0.85%, x402 0.85%, no monthly or setup fee\n- [Integrations](https://gullypay.xyz/integrations): WooCommerce, Shopify, Magento, OpenCart, WordPress, Wix\n- [Status](https://gullypay.xyz/status)\n\n## Developers\n- [Developers](https://gullypay.xyz/developers)\n- [Docs](https://gullypay.xyz/docs)\n- [API reference](https://gullypay.xyz/docs/reference)\n- [OpenAPI](https://docs.gullychain.xyz/developers/specs/gully-pay.json)\n\n## AI agents\n- [For AI agents](https://gullypay.xyz/docs/ai-agents): agent skill, CLI and MCP lines for Gully Pay\n- [Agent skill: gully-pay](https://gullypay.xyz/docs/skills/gully-pay/SKILL.md): Take crypto payments with Gully Pay, create a hosted checkout session from a server, verify signed webhooks, and use the x402 pay-per-request flow.\n- [Agent skills index](https://gullypay.xyz/docs/.well-known/agent-skills/index.json): install with `npx skills add gullypay.xyz/docs`\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "gullyrpc.xyz": "# Gully RPC\n\n> Gully RPC: one API key for Gully Chain, Kinetiq Elysium, Anubis, Robinhood, Arbitrum, BNB Chain, Base and Ethereum.\n> Failover between upstreams, live usage per key, a free tier with open sign-up and USD plans through Gully Pay.\n\nThe same key also opens the Gully Chain API (Etherscan-compatible calls and the indexer data). Gully Chain testnet calls are free; mainnet calls count against your plan.\n\n## Use it\n- RPC with your key: `POST https://rpc.gullyrpc.xyz/{project}/evm/{chainId}`\n- Gully Chain API (Etherscan-compatible): `GET https://api.gullyrpc.xyz/api?module=proxy&action=eth_blockNumber&apikey={key}`\n- MCP server for AI agents (read-only tools, needs Node 20+): `npx -y github:gully-labs/gully-mcp`\n\n## Product\n- [Gully RPC](https://gullyrpc.xyz/)\n- [Pricing](https://gullyrpc.xyz/pricing/)\n- [Status](https://gullyrpc.xyz/status/)\n- [Dashboard](https://app.gullyrpc.xyz/): sign up, keys and usage\n\n## Developers\n- [Docs](https://gullyrpc.xyz/docs/)\n- [API reference](https://gullyrpc.xyz/docs/api/)\n- [Gully Chain API](https://gullyrpc.xyz/docs/api/chain-api/)\n- [OpenAPI](https://docs.gullychain.xyz/developers/specs/gully-rpc.json)\n- [OpenAPI (Gully Chain API)](https://docs.gullychain.xyz/developers/specs/gully-chain-api.json)\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "gullystudio.xyz": "# Gully Studio\n\n> Gully Studio makes 3D games you play with friends in your browser and on your phone: Gully Poker, Blackjack, Spades\n> and the free Gully Arcade. One Gully ID.\n\n## Games\n- [Gully Studio](https://gullystudio.xyz/)\n- [Gully Arcade](https://gullystudio.xyz/arcade/): free games in the browser\n- [Chess](https://gullystudio.xyz/arcade/chess/)\n- [Run](https://gullystudio.xyz/arcade/run/)\n- [Golf](https://gullystudio.xyz/arcade/golf/)\n- [Blocks](https://gullystudio.xyz/arcade/blocks/)\n- [Racer](https://gullystudio.xyz/arcade/racer/)\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "kre8.fun": "# kre8\n\n> kre8 is where creators post films, music and Shorts, get tipped, launch a coin and keep the money. Try the app on\n> testnet today. Mainnet is not live yet.\n\n## Use it\n- Embed kre8 content in your site: `npm install @gullylabs/kre8-embed`\n\n## kre8\n- [kre8](https://kre8.fun/)\n- [kre8 app (testnet)](https://testnet.kre8.fun/)\n- [Docs](https://docs.kre8.fun/)\n- [Terms](https://kre8.fun/terms)\n- [Content policy](https://kre8.fun/content-policy)\n\n## Official accounts\n- [kre8 on X](https://x.com/Kre8DotFun)\n- [kre8 on Instagram](https://www.instagram.com/kre8fun)\n- [kre8 on Facebook](https://www.facebook.com/kre8fun/)\n- [kre8 on Telegram](https://t.me/kre8news)\n- [kre8 on YouTube](https://www.youtube.com/@Kre8fun)\n- [kre8 on Medium](https://medium.com/@kre8)\n- [@kre8_bot](https://t.me/kre8_bot): the one kre8 bot: alerts, launches, rewards, sign in; in groups buy alerts (/setup) and the holder gate (/gate)\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "routerhouse.xyz": "# RouterHouse by Gully Core\n\n> RouterHouse by Gully Core is a swap aggregator and router API. It compares venues on each chain, splits an order where\n> a split gives more, and hands back one order for the user's own wallet to sign. Live on Base, BNB Chain, Robinhood\n> Chain, Kinetiq Elysium, Anubis and Solana. Integration is free. Router fee: 0% on Gully Core pools, 0.15% on fills at\n> other venues.\n\n## Use it\n- Chains and venues: `GET https://api.routerhouse.xyz/v1/chains`\n- Quote with every venue compared: `GET https://api.routerhouse.xyz/v1/quote?chainId=&inputToken=&outputToken=&amount=`\n- Build the order to sign: `GET https://api.routerhouse.xyz/v1/order?chainId=&inputToken=&outputToken=&amount=`\n- Order status: `GET https://api.routerhouse.xyz/v1/status/{tx}?chainId=`\n- MCP server for AI agents (router_quote, router_build_order; never signs; needs Node 20+): `npx -y github:gully-labs/gully-mcp`\n\n## Product\n- [RouterHouse](https://routerhouse.xyz/): what it is, where it routes, fees\n- [App](https://app.routerhouse.xyz/): swap and see every venue compared\n- [Stocks](https://app.routerhouse.xyz/stocks/): quotes only\n\n## Developers\n- [Docs](https://docs.routerhouse.xyz/): quote and build a swap in two calls\n- [API reference](https://docs.routerhouse.xyz/api-reference/)\n- [OpenAPI](https://api.routerhouse.xyz/openapi.json)\n- [SDKs](https://docs.routerhouse.xyz/sdks/)\n- [SDK and swap widget source](https://github.com/gully-labs/routerhouse-sdk): MIT\n- [Status](https://status.routerhouse.xyz/)\n\n## Official accounts\n- [@RouterHouseBot](https://t.me/RouterHouseBot): read-only quotes (route, venues compared, router fee, the least you get), chains, status and opt-in account alerts; never signs or holds funds\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "swoopads.xyz": "# Swoop Ads\n\n> Swoop Ads connects sponsors with creators: ad spots, video ads, Swoop Check and a Telegram bot. Ad campaigns are paid\n> in USD; offers and sponsored gas are coming soon.\n\n## Use it\n- Ad tag (one script line; pinned build and SRI hash on the Install the tag page): `https://swoopads.xyz/t.js`\n- Swoop Check widget: `https://swoopads.xyz/c.js`\n\n## Product\n- [Swoop Ads](https://swoopads.xyz/)\n- [Market](https://swoopads.xyz/market/)\n- [Creators](https://swoopads.xyz/creators/)\n- [Spots](https://swoopads.xyz/spots/): every ad spot with a live demo\n- [Pricing](https://swoopads.xyz/pricing/)\n- [Swoop Check](https://swoopads.xyz/check/): a free human check instead of a captcha\n- [App](https://app.swoopads.xyz/)\n\n## Developers\n- [Docs](https://docs.swoopads.xyz/)\n- [Install the tag](https://docs.swoopads.xyz/tag/)\n- [API](https://docs.swoopads.xyz/api/)\n- [Mobile SDKs](https://github.com/gully-labs/swoop-mobile): Android, iOS, React Native, Unity; MIT\n- [OpenAPI](https://docs.swoopads.xyz/openapi.json)\n\n## Official accounts\n- [@SwoopAdsBot](https://t.me/SwoopAdsBot): prices, spots, your numbers and opt-in alerts by role; group setup for offers\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "testnet.gullyscan.xyz": "# Gully Explorer (testnet)\n\n> Gully Explorer is the block explorer for Gully Chain Testnet (chain ID 485590): live blocks, decoded transactions,\n> tokens, .gully names and contracts.\n\n## Explorer\n- [Explorer](https://testnet.gullyscan.xyz/)\n- [Blocks](https://testnet.gullyscan.xyz/blocks)\n- [Transactions](https://testnet.gullyscan.xyz/txs)\n- [Tokens](https://testnet.gullyscan.xyz/tokens)\n- [Verified contracts](https://testnet.gullyscan.xyz/contracts)\n- [Stats](https://testnet.gullyscan.xyz/stats)\n\n## Developers\n- [Etherscan-compatible API](https://docs.gullychain.xyz/etherscan-compatible-api/): same calls as Etherscan, with a Gully RPC key\n- [Verify a contract](https://verify.gullychain.xyz/)\n- [Gully Chain docs](https://docs.gullychain.xyz/)\n\n## Official accounts\n- [Gully Chain on X](https://x.com/Gully_Chain)\n- [@GullyBuyBot](https://t.me/GullyBuyBot): buy alerts for any Gully Chain token in your group\n- [@GullyChainBot](https://t.me/GullyChainBot): non-custodial trading from Telegram with a capped session key\n- [@GullyQuestBot](https://t.me/GullyQuestBot): Gully Quests: open quests, verify, badges and points\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n",
+  "testnet.kre8.fun": "# kre8 app (testnet)\n\n> The kre8 app on testnet: watch and listen, post films, music and Shorts, tip creators, launch a coin and join Gully\n> Season 1. Testnet, no real money. Mainnet is not live yet.\n\n## App\n- [kre8 app](https://testnet.kre8.fun/)\n- [Watch](https://testnet.kre8.fun/watch)\n- [Listen](https://testnet.kre8.fun/listen)\n- [Markets](https://testnet.kre8.fun/markets)\n- [Quests](https://testnet.kre8.fun/quests)\n- [Blog](https://testnet.kre8.fun/blog)\n\n## More\n- [kre8](https://kre8.fun/)\n- [Docs](https://docs.kre8.fun/)\n\n## Official accounts\n- [kre8 on X](https://x.com/Kre8DotFun)\n- [kre8 on Instagram](https://www.instagram.com/kre8fun)\n- [kre8 on Facebook](https://www.facebook.com/kre8fun/)\n- [kre8 on Telegram](https://t.me/kre8news)\n- [kre8 on YouTube](https://www.youtube.com/@Kre8fun)\n- [kre8 on Medium](https://medium.com/@kre8)\n- [@kre8_bot](https://t.me/kre8_bot): the one kre8 bot: alerts, launches, rewards, sign in; in groups buy alerts (/setup) and the holder gate (/gate)\n\n## Gully Labs\n- [Gully Labs](https://gullylabs.xyz/): the company behind every Gully product\n- [Gully Labs on X](https://x.com/Gully_Labs)\n- [Gully Labs on GitHub](https://github.com/gully-labs): public SDKs and tools\n- Contact: team@gullylabs.xyz\n"
+ },
+ "routerhouse": {
+  "format": 1,
+  "source": "https://api.routerhouse.xyz",
+  "api": {
+   "title": "RouterHouse Order API",
+   "version": "1.0.0",
+   "openapiSha256": "3cea967176a685338ac7daff2a8beb5e1b15fafeeeb1b63a12672648a59b58c6",
+   "operations": [
+    {
+     "op": "DELETE /v1/webhooks/{id}",
+     "operationId": "deleteWebhook"
+    },
+    {
+     "op": "GET /v1/chains",
+     "operationId": "getChains"
+    },
+    {
+     "op": "GET /v1/chains/{chainId}/venues",
+     "operationId": "getVenues"
+    },
+    {
+     "op": "GET /v1/order",
+     "operationId": "getOrder"
+    },
+    {
+     "op": "GET /v1/orders/{orderId}",
+     "operationId": "getTrackedOrder"
+    },
+    {
+     "op": "GET /v1/public/{figure}",
+     "operationId": "getPublicFigure"
+    },
+    {
+     "op": "GET /v1/quote",
+     "operationId": "getQuote"
+    },
+    {
+     "op": "GET /v1/status/{tx}",
+     "operationId": "getStatus"
+    },
+    {
+     "op": "GET /v1/stocks",
+     "operationId": "getStocks"
+    },
+    {
+     "op": "GET /v1/stocks/quote",
+     "operationId": "getStockQuote"
+    },
+    {
+     "op": "GET /v1/webhooks",
+     "operationId": "listWebhooks"
+    },
+    {
+     "op": "GET /v1/webhooks/{id}",
+     "operationId": "getWebhook"
+    },
+    {
+     "op": "GET /v1/webhooks/{id}/deliveries",
+     "operationId": "listWebhookDeliveries"
+    },
+    {
+     "op": "GET /v1/webhooks/deliveries",
+     "operationId": "listAllWebhookDeliveries"
+    },
+    {
+     "op": "PATCH /v1/webhooks/{id}",
+     "operationId": "updateWebhook"
+    },
+    {
+     "op": "POST /v1/webhooks",
+     "operationId": "createWebhook"
+    },
+    {
+     "op": "POST /v1/webhooks/{id}/rotate-secret",
+     "operationId": "rotateWebhookSecret"
+    },
+    {
+     "op": "POST /v1/webhooks/{id}/test",
+     "operationId": "testWebhook"
+    },
+    {
+     "op": "POST /v1/webhooks/deliveries/{deliveryId}/resend",
+     "operationId": "resendWebhookDelivery"
+    }
+   ],
+   "schemas": [
+    "Approval",
+    "Chain",
+    "ChainList",
+    "Error",
+    "FairPrice",
+    "Order",
+    "OrderState",
+    "Quote",
+    "ReferenceSide",
+    "Safety",
+    "SolanaOrder",
+    "SolanaQuote",
+    "Status",
+    "StockList",
+    "StockQuote",
+    "Transaction",
+    "Venue",
+    "VenueList",
+    "VenueQuote",
+    "WebhookDelivery",
+    "WebhookEndpoint",
+    "WebhookEndpointWithSecret",
+    "WebhookEvent",
+    "WrapperFacts"
+   ],
+   "quoteFields": [
+    "blockNumber",
+    "chainId",
+    "expiresAt",
+    "fairPrice",
+    "gas",
+    "inAmount",
+    "inputToken",
+    "minOutAmount",
+    "notes",
+    "outAmount",
+    "outputToken",
+    "platformFee",
+    "priceImpactBps",
+    "quotedAt",
+    "ranking",
+    "requestId",
+    "route",
+    "routerFee",
+    "safety",
+    "slippageBps",
+    "slippageMode",
+    "slippageRule",
+    "tradable",
+    "tradableReason",
+    "venues"
+   ],
+   "orderParams": [
+    "amount",
+    "batch",
+    "chainId",
+    "dexes",
+    "excludeVenues",
+    "feeAccount",
+    "feeRecipient",
+    "inputToken",
+    "outputToken",
+    "platformFeeBps",
+    "private",
+    "recipient",
+    "slippageBps",
+    "taker",
+    "venues"
+   ]
+  },
+  "chains": [
+   {
+    "id": "8453",
+    "name": "Base",
+    "family": "evm",
+    "status": "live",
+    "nativeToken": "ETH",
+    "routerFeeBps": 15,
+    "gullyCorePoolFeeBps": 0,
+    "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+    "outsideVenues": 6,
+    "venues": [
+     {
+      "id": "AERODROME_SLIPSTREAM",
+      "name": "Aerodrome Slipstream (Initial)",
+      "routed": true
+     },
+     {
+      "id": "AERODROME_SLIPSTREAM_GC",
+      "name": "Aerodrome Slipstream (Gauge Caps)",
+      "routed": true
+     },
+     {
+      "id": "AERODROME_SLIPSTREAM_GV3",
+      "name": "Aerodrome Slipstream (Gauges V3)",
+      "routed": true
+     },
+     {
+      "id": "GULLYCORE_INFINITY_BIN",
+      "name": "Gully Core Bin",
+      "routed": true
+     },
+     {
+      "id": "GULLYCORE_INFINITY_CL",
+      "name": "Gully Core CL",
+      "routed": true
+     },
+     {
+      "id": "PANCAKESWAP_V3",
+      "name": "PancakeSwap v3",
+      "routed": true
+     },
+     {
+      "id": "PEDDLESWAP_V2",
+      "name": "PeddleSwap V2",
+      "routed": false
+     },
+     {
+      "id": "PEDDLESWAP_V3",
+      "name": "PeddleSwap V3",
+      "routed": false
+     },
+     {
+      "id": "UNISWAP_V2",
+      "name": "Uniswap v2",
+      "routed": true
+     },
+     {
+      "id": "UNISWAP_V3",
+      "name": "Uniswap v3",
+      "routed": true
+     }
+    ]
+   },
+   {
+    "id": "56",
+    "name": "BNB Chain",
+    "family": "evm",
+    "status": "live",
+    "nativeToken": "BNB",
+    "routerFeeBps": 15,
+    "gullyCorePoolFeeBps": 0,
+    "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+    "outsideVenues": 3,
+    "venues": [
+     {
+      "id": "GULLYCORE_INFINITY_BIN",
+      "name": "Gully Core Bin",
+      "routed": true
+     },
+     {
+      "id": "GULLYCORE_INFINITY_CL",
+      "name": "Gully Core CL",
+      "routed": true
+     },
+     {
+      "id": "PANCAKESWAP_V2",
+      "name": "PancakeSwap v2",
+      "routed": true
+     },
+     {
+      "id": "PANCAKESWAP_V3",
+      "name": "PancakeSwap v3",
+      "routed": true
+     },
+     {
+      "id": "PEDDLESWAP_V2",
+      "name": "PeddleSwap V2",
+      "routed": false
+     },
+     {
+      "id": "PEDDLESWAP_V3",
+      "name": "PeddleSwap V3",
+      "routed": false
+     },
+     {
+      "id": "UNISWAP_V3",
+      "name": "Uniswap v3",
+      "routed": true
+     }
+    ]
+   },
+   {
+    "id": "4663",
+    "name": "Robinhood Chain",
+    "family": "evm",
+    "status": "live",
+    "nativeToken": "ETH",
+    "routerFeeBps": 15,
+    "gullyCorePoolFeeBps": 0,
+    "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+    "outsideVenues": 3,
+    "venues": [
+     {
+      "id": "GULLYCORE_INFINITY_BIN",
+      "name": "Gully Core Bin",
+      "routed": true
+     },
+     {
+      "id": "GULLYCORE_INFINITY_CL",
+      "name": "Gully Core CL",
+      "routed": true
+     },
+     {
+      "id": "PEDDLESWAP_V2",
+      "name": "PeddleSwap V2",
+      "routed": false
+     },
+     {
+      "id": "PEDDLESWAP_V3",
+      "name": "PeddleSwap V3",
+      "routed": false
+     },
+     {
+      "id": "RAMSES_CL",
+      "name": "Ramses CL",
+      "routed": true
+     },
+     {
+      "id": "UNISWAP_V2",
+      "name": "Uniswap v2",
+      "routed": true
+     },
+     {
+      "id": "UNISWAP_V3",
+      "name": "Uniswap v3",
+      "routed": true
+     }
+    ]
+   },
+   {
+    "id": "99901",
+    "name": "Kinetiq Elysium",
+    "family": "evm",
+    "status": "live",
+    "nativeToken": "HYPE",
+    "routerFeeBps": 15,
+    "gullyCorePoolFeeBps": 0,
+    "fillRouter": "0x7577aEcB9862a7a6022Dcf1D3a3623ED91EdD9c6",
+    "outsideVenues": 5,
+    "venues": [
+     {
+      "id": "BOXA_V3",
+      "name": "BOXA V3",
+      "routed": true
+     },
+     {
+      "id": "ELYSPUMP_V3",
+      "name": "ElysPump V3",
+      "routed": true
+     },
+     {
+      "id": "GULLYCORE_INFINITY_BIN",
+      "name": "Gully Core Bin",
+      "routed": true
+     },
+     {
+      "id": "GULLYCORE_INFINITY_CL",
+      "name": "Gully Core CL",
+      "routed": true
+     },
+     {
+      "id": "PEDDLESWAP_V2",
+      "name": "PeddleSwap V2",
+      "routed": false
+     },
+     {
+      "id": "PEDDLESWAP_V3",
+      "name": "PeddleSwap V3",
+      "routed": false
+     },
+     {
+      "id": "RAMSES_CL",
+      "name": "Ramses CL",
+      "routed": true
+     },
+     {
+      "id": "UNISWAP_V2",
+      "name": "Uniswap v2",
+      "routed": true
+     },
+     {
+      "id": "UNISWAP_V3",
+      "name": "Uniswap v3",
+      "routed": true
+     }
+    ]
+   },
+   {
+    "id": "6714",
+    "name": "Anubis",
+    "family": "evm",
+    "status": "live",
+    "nativeToken": "gasDAI",
+    "routerFeeBps": 15,
+    "gullyCorePoolFeeBps": 0,
+    "fillRouter": "0x40f2a66CaBFa88380a47A1f9368Bb0896Fc6FAB8",
+    "outsideVenues": 0,
+    "venues": [
+     {
+      "id": "GULLYCORE_INFINITY_BIN",
+      "name": "Gully Core Bin",
+      "routed": true
+     },
+     {
+      "id": "GULLYCORE_INFINITY_CL",
+      "name": "Gully Core CL",
+      "routed": true
+     }
+    ]
+   },
+   {
+    "id": "solana",
+    "name": "Solana",
+    "family": "svm",
+    "status": "live",
+    "nativeToken": "SOL",
+    "routerFeeBps": 15,
+    "gullyCorePoolFeeBps": 0,
+    "fillRouter": null,
+    "outsideVenues": 7,
+    "venues": [
+     {
+      "id": "DEEP_CURVE",
+      "name": "DEEP Curve",
+      "routed": true,
+      "status": "on"
+     },
+     {
+      "id": "DEEPSWAP",
+      "name": "DeepSwap",
+      "routed": true,
+      "status": "on"
+     },
+     {
+      "id": "GULLY_CP_SWAP",
+      "name": "Gully CP-Swap",
+      "routed": false,
+      "status": "off"
+     },
+     {
+      "id": "METEORA_DAMM_V2",
+      "name": "Meteora DAMM v2",
+      "routed": true,
+      "status": "on"
+     },
+     {
+      "id": "METEORA_DLMM",
+      "name": "Meteora DLMM",
+      "routed": true,
+      "status": "on"
+     },
+     {
+      "id": "ORCA_WHIRLPOOLS",
+      "name": "Orca Whirlpools",
+      "routed": false,
+      "status": "off"
+     },
+     {
+      "id": "RAYDIUM_AMM_V4",
+      "name": "Raydium AMM v4",
+      "routed": true,
+      "status": "testing"
+     },
+     {
+      "id": "RAYDIUM_CLMM",
+      "name": "Raydium CLMM",
+      "routed": true,
+      "status": "testing"
+     },
+     {
+      "id": "RAYDIUM_CPMM",
+      "name": "Raydium CPMM",
+      "routed": true,
+      "status": "testing"
+     }
+    ]
+   }
+  ],
+  "prices": {
+   "routerFees": {
+    "swap": {
+     "bps": 15,
+     "status": "live"
+    },
+    "limitOrdersDca": {
+     "bps": 8.5,
+     "status": "whenLive"
+    },
+    "crossChain": {
+     "bps": 21,
+     "status": "whenLive"
+    }
+   },
+   "listing": {
+    "standard": {
+     "usdCents": 0
+    },
+    "express": {
+     "usdCents": 127500
+    },
+    "profile": {
+     "usdCents": 16900,
+     "per": "30 days"
+    },
+    "launchBoost": {
+     "usdCents": 59500,
+     "per": "7 days"
+    }
+   },
+   "apiPlans": {
+    "free": {
+     "usdMonthly": 0,
+     "usdYearly": 0
+    },
+    "developer": {
+     "usdMonthly": 42,
+     "usdYearly": 408
+    },
+    "business": {
+     "usdMonthly": 169,
+     "usdYearly": 1692
+    },
+    "scale": {
+     "usdMonthly": 425,
+     "usdYearly": 4250,
+     "status": "whenLive"
+    },
+    "dataAddon": {
+     "usdMonthly": 25,
+     "usdYearly": 250,
+     "status": "whenLive"
+    },
+    "enterprise": {
+     "usdMonthly": null,
+     "usdYearly": null
+    }
+   },
+   "checkout": {
+    "open": false
+   }
+  },
+  "features": [
+   {
+    "id": "evm-chains",
+    "title": "Routing on Base, BNB Chain, Robinhood Chain, Kinetiq Elysium and Anubis",
+    "state": "live"
+   },
+   {
+    "id": "elysium-venues",
+    "title": "Kinetiq Elysium routes through outside venues as well as Gully Core pools",
+    "state": "live"
+   },
+   {
+    "id": "solana",
+    "title": "Solana quotes and orders (chainId=solana)",
+    "state": "live",
+    "surfaces": {
+     "skill": "chainId=solana",
+     "llms": "Solana",
+     "mcp": "[Ss]olana",
+     "bot": "[Ss]olana",
+     "status": "chainId=solana",
+     "collections": "chainId=solana|solana",
+     "starters": "[Ss]olana",
+     "sdk-types": "[Ss]olana",
+     "cli": "solana"
+    }
+   },
+   {
+    "id": "venue-compare",
+    "title": "Every quote lists the venues the router compared",
+    "state": "live",
+    "surfaces": {
+     "skill": "venues",
+     "llms": "venue",
+     "mcp": "venue",
+     "bot": "compared",
+     "starters": "venues"
+    }
+   },
+   {
+    "id": "net-out-ranking",
+    "title": "Routes ranked on netOutAmount (out after the route's network fee); every quote says so in ranking.text",
+    "state": "live",
+    "surfaces": {
+     "skill": "netOutAmount|after (?:the )?network fee",
+     "mcp": "netOutAmount|ranking",
+     "bot": "after (?:the )?network fee|netOut",
+     "starters": "netOutAmount",
+     "sdk-types": "ranking",
+     "docs-openapi": "ranking"
+    }
+   },
+   {
+    "id": "fair-price-safety",
+    "title": "A fair-price check and a token safety check on every quote and order",
+    "state": "live",
+    "surfaces": {
+     "skill": "fairPrice",
+     "mcp": "fairPrice|fair.price",
+     "sdk-types": "fairPrice",
+     "docs-openapi": "fairPrice"
+    }
+   },
+   {
+    "id": "batch-order",
+    "title": "batch=true answers approvals and swap as one wallet batch",
+    "state": "live",
+    "surfaces": {
+     "skill": "batch=true|batch",
+     "sdk-types": "batch"
+    }
+   },
+   {
+    "id": "private-mode",
+    "title": "Private mode (private=1 or X-RouterHouse-Private)",
+    "state": "live",
+    "surfaces": {
+     "sdk-types": "private"
+    }
+   },
+   {
+    "id": "webhooks",
+    "title": "Signed order webhooks (order.filled, order.failed, order.expired)",
+    "state": "live",
+    "surfaces": {
+     "skill": "webhook",
+     "collections": "/v1/webhooks",
+     "starters": "webhook",
+     "sdk-types": "webhook|Webhook",
+     "status": "webhook",
+     "docs-openapi": "/v1/webhooks"
+    }
+   },
+   {
+    "id": "stocks-quote-only",
+    "title": "RouterHouse Stocks: quotes only; /v1/order refuses tokenised stocks on mainnets",
+    "state": "live",
+    "surfaces": {
+     "skill": "/v1/stocks",
+     "collections": "/v1/stocks",
+     "docs-openapi": "/v1/stocks",
+     "llms": "[Ss]tocks"
+    }
+   },
+   {
+    "id": "orca-off",
+    "title": "Orca Whirlpools is not routed on Solana (counsel)",
+    "state": "live",
+    "surfaces": {
+     "skill": "Orca[^\\n]{0,60}not"
+    }
+   },
+   {
+    "id": "venue-listing",
+    "title": "Venue listing: free Standard review, paid Express and profiles",
+    "state": "live"
+   },
+   {
+    "id": "x402",
+    "title": "Pay per call without a key (x402, $0.001 per quote)",
+    "state": "soon"
+   },
+   {
+    "id": "alerts-portfolio-follow",
+    "title": "Price alerts, portfolio + trade history, token checks, follow a wallet",
+    "state": "soon"
+   },
+   {
+    "id": "limit-orders-dca",
+    "title": "Signed limit orders and DCA (0.085 %)",
+    "state": "soon"
+   },
+   {
+    "id": "cross-chain",
+    "title": "Cross-chain orders filled by a solver (21 bps)",
+    "state": "soon"
+   },
+   {
+    "id": "integrator-fee",
+    "title": "Integrator fee on routed fills (FillRouter v2)",
+    "state": "soon"
+   },
+   {
+    "id": "plans-checkout",
+    "title": "Buy a RouterHouse plan or listing in the app",
+    "state": "soon"
+   }
+  ],
+  "stale": [
+   {
+    "feature": "elysium-venues",
+    "regex": "Elysium[^.;,\\n]{0,40}(?:Gully )?Core pools only",
+    "why": "Elysium has outside venues since 2026-12-08"
+   },
+   {
+    "feature": "solana",
+    "regex": "Ethereum and Solana: swaps open soon",
+    "why": "Solana is live since 2026-12-09"
+   },
+   {
+    "feature": "solana",
+    "regex": "Solana[^.\\n]{0,30}\\b(?:opens? soon|coming soon|not yet)\\b",
+    "why": "Solana is live since 2026-12-09"
+   }
+  ],
+  "accept": [
+   {
+    "repo": "gully-ops",
+    "check": "rh-chains",
+    "item": "Anubis",
+    "until": "2027-03-01",
+    "reason": "status.routerhouse.xyz: Anubis has no Gully Core pool yet, so a quote check would only answer NO_ROUTE; the Chain list check reads it. Add a quote check with its first pool (the page data is recaptured then)"
+   },
+   {
+    "repo": "gully-mcp",
+    "check": "rh-features",
+    "item": "solana",
+    "until": "2026-12-31",
+    "reason": "gully-mcp router tools read the Gully Core router per EVM chain; Solana through api.routerhouse.xyz is a tool change (issue opened by the sync lane)"
+   },
+   {
+    "repo": "gully-mcp",
+    "check": "rh-features",
+    "item": "net-out-ranking",
+    "until": "2026-12-31",
+    "reason": "same: the tools read the Gully Core router answer, which has no ranking block"
+   },
+   {
+    "repo": "gully-mcp",
+    "check": "rh-features",
+    "item": "fair-price-safety",
+    "until": "2026-12-31",
+    "reason": "same: fairPrice/safety are api.routerhouse.xyz fields"
+   },
+   {
+    "repo": "gully-mcp",
+    "check": "rh-chains",
+    "item": "Anubis",
+    "until": "2026-12-31",
+    "reason": "same: the tools list 8453/56/4663/99901 (+ the testnet); Anubis comes with the move to api.routerhouse.xyz"
+   },
+   {
+    "repo": "gully-mcp",
+    "check": "rh-chains",
+    "item": "Solana",
+    "until": "2026-12-31",
+    "reason": "same as solana"
+   }
+  ],
+  "contentSha256": "bcdea0cb1e93620b9d18e4ad179fe35890d8dd1c5ef4baf4f2304704aaa34656"
+ }
+}
