@@ -1,3 +1,30 @@
+<!-- gully-header:start (generated: gully-labs/.github brand/readme, do not edit by hand) -->
+<a href="https://gullylabs.xyz">
+  <picture>
+    <source media="(prefers-color-scheme: dark) and (max-width: 600px)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-mcp-dark-narrow.svg">
+    <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-mcp-light-narrow.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-mcp-dark.svg">
+    <img alt="Gully Labs: gully-mcp. Gully data for your AI agent. Read-only MCP server for Gully Chain, Gully Core, Gully RPC, Holder Map and Gully Security. Nothing signs or sends." src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/banners/gully-mcp-light.svg" width="100%">
+  </picture>
+</a>
+
+<p align="center">
+  <a href="https://docs.gullychain.xyz/mcp-server/"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/docs-chain-mcp-dark.svg"><img alt="MCP server guide on docs.gullychain.xyz" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/docs-chain-mcp-light.svg" height="40"></picture></a>
+  <a href="https://gullylabs.xyz"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/site-dark.svg"><img alt="Website: gullylabs.xyz" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/site-light.svg" height="40"></picture></a>
+  <a href="https://x.com/Gully_Labs"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/x-dark.svg"><img alt="Gully Labs on X" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/x-light.svg" height="40"></picture></a>
+  <a href="https://github.com/gully-labs"><picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/github-dark.svg"><img alt="Gully Labs on GitHub" src="https://raw.githubusercontent.com/gully-labs/.github/main/brand/readme/buttons/labs/github-light.svg" height="40"></picture></a>
+</p>
+<p align="center">
+  <a href="https://github.com/gully-labs/gully-mcp/blob/HEAD/LICENSE"><img alt="Licence" src="https://img.shields.io/github/license/gully-labs/gully-mcp?color=3754A0"></a>
+</p>
+
+**What it is:** A read-only [Model Context Protocol](https://modelcontextprotocol.io) server for the Gully ecosystem. Not on npm yet: it runs straight from GitHub.  
+**Install:** `claude mcp add gully -- npx -y github:gully-labs/gully-mcp`  
+**First call:** `npx -y github:gully-labs/gully-mcp --http`: streamable HTTP on http://127.0.0.1:3333/mcp
+
+---
+<!-- gully-header:end -->
+
 # gully-mcp
 
 Read-only [Model Context Protocol](https://modelcontextprotocol.io) server for the Gully ecosystem. It lets Claude, Cursor, VS Code and any MCP client read Gully Chain, Gully Core, Gully RPC, the indexer, Holder Map and Gully Security. It is the same read-only tool layer that Zayden, the Gully AI assistant, uses. MIT, TypeScript, Node 20+, no GPU, no telemetry.
