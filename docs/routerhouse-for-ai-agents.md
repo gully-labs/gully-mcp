@@ -18,7 +18,7 @@ client, or your own agent) to it through the Gully MCP server.
 
 ## Chains
 
-Base 8453, BNB Chain 56, Robinhood Chain 4663, Kinetiq Elysium 99901 (Gully Core pools only today) and
+Base 8453, BNB Chain 56, Robinhood Chain 4663, Kinetiq Elysium 99901 and
 Gully Chain Testnet 485590 (no real value). `router_chains` reads the live list. The native coin is
 `0x0000000000000000000000000000000000000000` in every tool.
 

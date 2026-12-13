@@ -1,0 +1,10 @@
+{
+ "$comment": "gully-mcp promises held to the stack registry snapshot (gully-ops stack/). rh-* = the RouterHouse feature manifest generated from the live API (gully-ops stack/routerhouse); the router tools must name every live RouterHouse chain and feature. Exceptions (dated) live in the registry, never here.",
+ "repo": "gully-mcp",
+ "product": "gully-devtools",
+ "checks": [
+  { "type": "rh-features", "paths": ["src/router", "README.md", "docs"], "surface": "mcp" },
+  { "type": "rh-chains", "paths": ["src/router"], "by": "name" },
+  { "type": "rh-stale", "paths": ["src", "README.md", "docs"] }
+ ]
+}
