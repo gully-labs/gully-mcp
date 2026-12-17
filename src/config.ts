@@ -49,6 +49,8 @@ export interface Config {
   };
   /** Optional model-backed order parser. OFF unless GULLY_MCP_ORDER_MODEL=on and a URL + key are set. */
   orderModel: { on: boolean; url: string | undefined; key: string | undefined; model: string };
+  /** Zayden API (docs answers, explain). No key is sent. `explain` lists zayden_explain (GULLY_MCP_ZAYDEN_EXPLAIN=on). */
+  zayden: { api: string; explain: boolean };
 }
 
 const num = (v: string | undefined, d: number) => {
@@ -72,7 +74,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
     timeoutMs: num(env.GULLY_MCP_TIMEOUT_MS, 10_000),
     maxBytes: num(env.GULLY_MCP_MAX_BYTES, 1_000_000),
     maxResultChars: num(env.GULLY_MCP_MAX_RESULT_CHARS, 20_000),
-    userAgent: "gully-mcp/0.2.0",
+    userAgent: "gully-mcp/0.3.0",
     x402: {
       on: env.GULLY_MCP_X402 === "on",
       api: trim(env.GULLY_MCP_ROUTERHOUSE_API ?? "https://api.routerhouse.xyz"),
@@ -82,6 +84,10 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): Config {
       url: env.GULLY_MCP_ORDER_MODEL_URL ? trim(env.GULLY_MCP_ORDER_MODEL_URL) : undefined,
       key: env.GULLY_MCP_ORDER_MODEL_KEY?.trim() || undefined,
       model: env.GULLY_MCP_ORDER_MODEL_NAME ?? "gully-ai",
+    },
+    zayden: {
+      api: trim(env.ZAYDEN_API_URL ?? "https://api.askzayden.xyz"),
+      explain: env.GULLY_MCP_ZAYDEN_EXPLAIN === "on",
     },
   };
 }

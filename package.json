@@ -1,7 +1,8 @@
 {
   "name": "@gullylabs/mcp",
-  "version": "0.2.0",
-  "description": "Model Context Protocol server for the Gully ecosystem: read-only chain, token, contract and Gully Core data for Claude, Cursor and other MCP clients. The same tool layer Zayden, the Gully AI assistant, uses.",
+  "version": "0.3.0",
+  "mcpName": "io.github.gully-labs/gully-mcp",
+  "description": "Model Context Protocol server for the Gully ecosystem: read-only chain, token, contract and Gully Core data for Claude, Cursor and other MCP clients. Shown to assistants as Zayden MCP: docs answers with sources from Zayden, the Gully AI assistant.",
   "license": "MIT",
   "author": "Gully Labs",
   "homepage": "https://github.com/gully-labs/gully-mcp#readme",

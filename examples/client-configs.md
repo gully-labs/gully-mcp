@@ -2,12 +2,9 @@
 
 Use `npx -y github:gully-labs/gully-mcp` today (the installed command is `gully-mcp`); after the npm release, `npx -y @gullylabs/mcp` works the same. Or run it from a checkout (`node /path/to/gully-mcp/dist/cli.js`) or the Docker image.
 
-NOTE: only the Claude Desktop format is verified (see its heading). The Claude Code, Cursor and VS Code formats are written from the clients' documented conventions as of 2026-11 and were NOT re-checked against the live docs by the author (the docs sites were unreachable from the build environment). Check the links before publishing:
-- MCP specification: https://modelcontextprotocol.io/specification
-- Claude Desktop: https://modelcontextprotocol.io/quickstart/user
-- Claude Code: https://docs.claude.com/en/docs/claude-code/mcp
-- Cursor: https://docs.cursor.com/context/model-context-protocol
-- VS Code: https://code.visualstudio.com/docs/copilot/chat/mcp-servers
+Format checks (2026-12-17): Claude Code against https://code.claude.com/docs/en/mcp (`claude mcp add [options] <name> -- <command> [args...]`, `--scope local|project|user`); VS Code against https://code.visualstudio.com/docs/agents/reference/mcp-configuration (top-level `servers`, `type: "stdio"`); Claude Desktop against modelcontextprotocol.io/quickstart/user (2026-11-23). Cursor's docs link now redirects off-site, so its format (`mcpServers` in `.cursor/mcp.json`) was not re-checked.
+
+The server shows up in your assistant as "Zayden MCP". The examples name the entry `gully`; any name works (the README uses `zayden`).
 
 The optional key goes in the `env` block: `GULLY_API_KEY` (a Gully RPC key). Never paste it in chat.
 
@@ -28,9 +25,9 @@ The optional key goes in the `env` block: `GULLY_API_KEY` (a Gully RPC key). Nev
 ## Claude Code
 
 ```sh
-claude mcp add gully -- npx -y github:gully-labs/gully-mcp
+claude mcp add --transport stdio gully -- npx -y github:gully-labs/gully-mcp
 # with a key:
-claude mcp add gully --env GULLY_API_KEY=your-key -- npx -y github:gully-labs/gully-mcp
+claude mcp add --env GULLY_API_KEY=your-key --transport stdio gully -- npx -y github:gully-labs/gully-mcp
 # remote streamable HTTP server you run yourself:
 claude mcp add --transport http gully http://127.0.0.1:3333/mcp
 ```

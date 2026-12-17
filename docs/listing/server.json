@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gully-labs/gully-mcp",
+  "title": "Zayden MCP",
+  "description": "Ask Zayden about Gully products (docs answers with sources) and read Gully chains, tokens and routes.",
+  "repository": {
+    "url": "https://github.com/gully-labs/gully-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://github.com/gully-labs/gully-mcp#readme",
+  "version": "0.3.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@gullylabs/mcp",
+      "version": "0.3.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "GULLY_API_KEY", "description": "Optional Gully RPC key for higher RPC limits. Sent only to Gully RPC.", "isRequired": false, "isSecret": true },
+        { "name": "ZAYDEN_API_URL", "description": "Zayden API base. Default https://api.askzayden.xyz", "isRequired": false, "isSecret": false }
+      ]
+    }
+  ]
+}
