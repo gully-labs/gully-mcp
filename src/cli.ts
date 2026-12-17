@@ -12,7 +12,7 @@ const opt = (n: string, d: string) => {
 };
 
 if (flag("--help") || flag("-h")) {
-  console.error(`gully-mcp ${VERSION}: read-only MCP server for the Gully ecosystem
+  console.error(`Zayden MCP (gully-mcp ${VERSION}): read-only MCP server for the Gully ecosystem
 
   gully-mcp                      stdio transport (Claude Desktop, Claude Code, Cursor, VS Code)
   gully-mcp --http [--port 3333] [--host 127.0.0.1]
@@ -20,7 +20,8 @@ if (flag("--help") || flag("-h")) {
 
 Environment (all optional): GULLY_API_KEY (higher RPC limits, never logged), GULLY_RPC_URL, GULLY_INDEXER_URL,
 GULLY_SOURCIFY_URL, GULLY_HOLDERMAP_URL, GULLY_CORE_API_URL, GULLY_MCP_TIMEOUT_MS, GULLY_MCP_MAX_RESULT_CHARS,
-GULLY_MCP_HTTP_TOKEN (require "Authorization: Bearer <token>" on /mcp), GULLY_MCP_ALLOWED_ORIGINS (comma list).
+GULLY_MCP_HTTP_TOKEN (require "Authorization: Bearer <token>" on /mcp), GULLY_MCP_ALLOWED_ORIGINS (comma list),
+ZAYDEN_API_URL (default https://api.askzayden.xyz). GULLY_MCP_ZAYDEN_EXPLAIN=on lists zayden_explain (not open yet).
 Prototypes, OFF by default: GULLY_MCP_X402=on (+ GULLY_MCP_X402_PAY_URL, GULLY_MCP_X402_RESOURCE, GULLY_MCP_X402_API_KEY:
 pay-per-call router quotes, receipt in the X-Payment-Receipt header); GULLY_MCP_ORDER_MODEL=on (+ _URL, _KEY, _NAME:
 model help for plain-language orders, always checked against the user's words).`);

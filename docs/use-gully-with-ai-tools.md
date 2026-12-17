@@ -5,17 +5,17 @@ description: Connect Claude, Cursor, VS Code and other MCP clients to Gully Chai
 
 # Use Gully with AI tools (MCP)
 
-`gully-mcp` is an open-source (MIT) Model Context Protocol server. It lets an AI assistant read the Gully ecosystem: chains, balances, transactions, verified contracts, tokens, holders, trades and Gully Core addresses. It is read-only: it cannot sign or send anything and never asks for a key.
+`gully-mcp` (shown to your assistant as "Zayden MCP") is an open-source (MIT) Model Context Protocol server. It lets an AI assistant read the Gully ecosystem: chains, balances, transactions, verified contracts, tokens, holders, trades and Gully Core addresses. It is read-only: it cannot sign or send anything and never asks for a key.
 
 ## Install
 
 Add it to your client (no account needed):
 
 ```json
-{ "mcpServers": { "gully": { "command": "npx", "args": ["-y", "@gullylabs/mcp"] } } }
+{ "mcpServers": { "gully": { "command": "npx", "args": ["-y", "github:gully-labs/gully-mcp"] } } }
 ```
 
-Claude Code: `claude mcp add gully -- npx -y @gullylabs/mcp`. Cursor, VS Code and Docker examples are in the repository's `examples/client-configs.md`.
+Claude Code: `claude mcp add --transport stdio gully -- npx -y github:gully-labs/gully-mcp`. The npm package `@gullylabs/mcp` opens when published. Cursor, VS Code and Docker examples are in the repository's `examples/client-configs.md`.
 
 ## What you can ask
 
@@ -44,6 +44,7 @@ Claude Code: `claude mcp add gully -- npx -y @gullylabs/mcp`. Cursor, VS Code an
 | `quote_swap` | Read-only router quote where the router serves the chain |
 | `resolve_name` | Primary .gully name of an address |
 | `search_docs` | Search the Gully docs index |
+| `zayden_ask` | Ask Zayden a question; the answer comes from the Gully docs with numbered sources (free, no key, limited per IP) |
 | `security_scan_summary` | Gully Score for a token (Base, BNB, Gully Chain Testnet) |
 
 ## Limits and safety

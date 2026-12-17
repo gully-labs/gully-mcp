@@ -23,6 +23,8 @@ export interface Tool {
   title: string;
   description: string;
   inputSchema: z.ZodRawShape;
+  /** Listed only when this returns true (default: always). */
+  enabled?: (cfg: import("./config.js").Config) => boolean;
   run(ctx: Ctx, args: any): Promise<{ data: unknown; notes?: string[]; source?: string; chainId?: number }>;
 }
 

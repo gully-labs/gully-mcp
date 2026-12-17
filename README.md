@@ -25,11 +25,17 @@
 ---
 <!-- gully-header:end -->
 
-# gully-mcp
+# Zayden MCP
 
-Read-only [Model Context Protocol](https://modelcontextprotocol.io) server for the Gully ecosystem. It lets Claude, Cursor, VS Code and any MCP client read Gully Chain, Gully Core, Gully RPC, the indexer, Holder Map and Gully Security. It is the same read-only tool layer that Zayden, the Gully AI assistant, uses. MIT, TypeScript, Node 20+, no GPU, no telemetry.
+Zayden MCP is the read-only [Model Context Protocol](https://modelcontextprotocol.io) server of Zayden, the Gully AI assistant. It lets Claude, Cursor, VS Code and any MCP client ask Zayden about Gully products (answers from the Gully docs, with sources) and read Gully Chain, Gully Core, RouterHouse, Gully RPC, the indexer, Holder Map and Gully Security. MIT, TypeScript, Node 20+, no GPU, no telemetry.
+
+**About the name:** your assistant sees it as "Zayden MCP". The repository stays `gully-mcp`, the npm package `@gullylabs/mcp` and the command `gully-mcp`, because most tools serve Gully ecosystem data, not only Zayden.
 
 Built with `@modelcontextprotocol/sdk` 1.32.x (stdio and streamable HTTP transports) and `viem`, `zod` 4.
+
+## Status
+
+Live from source (GitHub); npm package opens when published. `zayden_ask` answers today from the public Zayden API. `zayden_explain` is not open yet.
 
 ## Quick start
 
@@ -40,18 +46,56 @@ npx -y github:gully-labs/gully-mcp          # stdio, the command is gully-mcp
 npx -y github:gully-labs/gully-mcp --http   # streamable HTTP on http://127.0.0.1:3333/mcp (stateless)
 ```
 
-Add it to Claude Code in one line:
+Or from a checkout: `git clone https://github.com/gully-labs/gully-mcp && cd gully-mcp && npm install && node dist/cli.js`.
+
+npm package `@gullylabs/mcp`: opens when published. Then `npx -y @gullylabs/mcp` does the same as the GitHub command.
+
+### Claude Code
 
 ```sh
-claude mcp add gully -- npx -y github:gully-labs/gully-mcp
+claude mcp add --transport stdio zayden -- npx -y github:gully-labs/gully-mcp
+# share it with your team (writes .mcp.json): add --scope project
 ```
 
-The npm package `@gullylabs/mcp` is not published yet; once it is, `npx -y @gullylabs/mcp` does the same.
+### Claude Desktop (`claude_desktop_config.json`)
 
-Client configs (Claude Desktop, Claude Code, Cursor, VS Code, Docker): [examples/client-configs.md](examples/client-configs.md).
-Full guide: [MCP server for EVM chains](https://docs.gullychain.xyz/mcp-server/?utm_source=github&utm_medium=readme&utm_campaign=gully-mcp) on docs.gullychain.xyz. Write-mode design (not built): [docs/WRITE-MODE-DESIGN.md](docs/WRITE-MODE-DESIGN.md).
+```json
+{
+  "mcpServers": {
+    "zayden": { "command": "npx", "args": ["-y", "github:gully-labs/gully-mcp"] }
+  }
+}
+```
+
+### Cursor (`.cursor/mcp.json` in the project, or `~/.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "zayden": { "command": "npx", "args": ["-y", "github:gully-labs/gully-mcp"] }
+  }
+}
+```
+
+### VS Code (`.vscode/mcp.json`)
+
+```json
+{
+  "servers": {
+    "zayden": { "type": "stdio", "command": "npx", "args": ["-y", "github:gully-labs/gully-mcp"] }
+  }
+}
+```
+
+More (keys, Docker, HTTP mode): [examples/client-configs.md](examples/client-configs.md).
+Full guide: [MCP server for EVM chains](https://docs.gullychain.xyz/mcp-server/?utm_source=github&utm_medium=readme&utm_campaign=gully-mcp) on docs.gullychain.xyz. Write-mode design (not built): [docs/WRITE-MODE-DESIGN.md](docs/WRITE-MODE-DESIGN.md). Directory listing texts: [docs/listing/](docs/listing/).
 
 If this is useful, star the repo and follow [@Gully_Labs on X](https://x.com/Gully_Labs) for releases.
+
+## Zayden tools
+
+- `zayden_ask`: ask a question about any Gully product. The answer comes only from the public Gully docs and carries numbered sources with links; when the docs do not cover it, it says so. While the Zayden model is not answering, it returns the matching doc sections instead (`mode: retrieval_only`). Free, no key, limited per minute and per day for each network address. Calls `POST https://api.askzayden.xyz/v1/ask`.
+- `zayden_explain`: what a transaction, address or call data does, in plain words. Not open yet: it is listed only with `GULLY_MCP_ZAYDEN_EXPLAIN=on`, and until Zayden opens the feature it answers `not_available` ("Zayden Explain is not open yet."). Use `explain_transaction` meanwhile.
 
 ## Tools (none signs or sends, strict zod schemas)
 
@@ -91,7 +135,7 @@ Every tool answers `{ok, tool, network, source, notes, data}` or `isError` with 
 
 ## Configuration (all optional)
 
-`GULLY_API_KEY`, `GULLY_RPC_URL`, `GULLY_RPC_PROJECT` (default `gullychain`), `GULLY_INDEXER_URL`, `GULLY_SOURCIFY_URL`, `GULLY_HOLDERMAP_URL`, `GULLY_CORE_API_URL`, `GULLY_MCP_TIMEOUT_MS`, `GULLY_MCP_MAX_BYTES`, `GULLY_MCP_MAX_RESULT_CHARS`, `GULLY_MCP_HTTP_TOKEN`, `GULLY_MCP_ALLOWED_ORIGINS`.
+`ZAYDEN_API_URL` (default `https://api.askzayden.xyz`), `GULLY_MCP_ZAYDEN_EXPLAIN=on` (lists `zayden_explain`), `GULLY_API_KEY`, `GULLY_RPC_URL`, `GULLY_RPC_PROJECT` (default `gullychain`), `GULLY_INDEXER_URL`, `GULLY_SOURCIFY_URL`, `GULLY_HOLDERMAP_URL`, `GULLY_CORE_API_URL`, `GULLY_MCP_TIMEOUT_MS`, `GULLY_MCP_MAX_BYTES`, `GULLY_MCP_MAX_RESULT_CHARS`, `GULLY_MCP_HTTP_TOKEN`, `GULLY_MCP_ALLOWED_ORIGINS`.
 
 Off by default: `GULLY_MCP_X402=on` (+ `GULLY_MCP_ROUTERHOUSE_API`, default `https://api.routerhouse.xyz`) lets `router_quote` use the RouterHouse Order API's pay-per-call path (x402) once the free limit is used up: the API's payment requirements come back as `payment_required`, and `payment: { txHash, payer, network }` or `payment: { receipt }` (HTTP mode: the `X-PAYMENT` / `X-Payment-Receipt` headers) is passed on to it. This server holds no payment key and keeps no receipts. `GULLY_MCP_ORDER_MODEL=on` (+ `GULLY_MCP_ORDER_MODEL_URL`, `_KEY`, `_NAME`, any OpenAI-compatible endpoint) lets a model read odd phrasings for `router_parse_order`; its fields are checked word by word against the user's text.
 

@@ -1,0 +1,38 @@
+{
+  "state": "not_provisioned",
+  "index": {
+    "builtAt": "2026-12-15T01:11:04.356Z",
+    "chunks": 2104
+  },
+  "mode": "retrieval_only",
+  "answer": "The Gully AI model is not switched on yet, so here are the doc sections that match your question.\n\n[1] Which RPC to use: Endpoint Use it for https://testnet-rpc.gullychain.xyz prototypes, the editor, samples. Free and rate-limited . https://rpc.gullyrpc.xyz/<project>/evm/485590 shipped games and game servers. Your own Gully RPC project key...\n[2] Using a Gully RPC key: The public RPC https://testn",
+  "citations": [
+    {
+      "n": 1,
+      "title": "Gully Chain",
+      "section": "Which RPC to use",
+      "url": "https://docs.gullystudio.xyz/chain/#which-rpc-to-use",
+      "product": "Gully Studio"
+    },
+    {
+      "n": 2,
+      "title": "Starter kit",
+      "section": "Using a Gully RPC key",
+      "url": "https://docs.gullychain.xyz/starter-kit/#using-a-gully-rpc-key",
+      "product": "Gully Chain"
+    }
+  ],
+  "grounded": true,
+  "unsupported": [],
+  "passages": [
+    {
+      "n": 1,
+      "title": "Gully Chain",
+      "section": "Which RPC to use",
+      "product": "Gully Studio",
+      "url": "https://docs.gullystudio.xyz/chain/#which-rpc-to-use",
+      "updated": "2026-10-27",
+      "snippet": "Endpoint Use it for https://testnet-rpc.gullychain.xyz prototypes, the editor, samples. Free and rate-limited . https://rpc.gullyrpc.xyz/<project>/evm/485590 shipped games and game servers. Your own Gully RPC project key, with its own limits and metrics. Create a project key in..."
+    }
+  ]
+}
