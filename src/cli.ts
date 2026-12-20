@@ -3,6 +3,7 @@ import http from "node:http";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { StreamableHTTPServerTransport } from "@modelcontextprotocol/sdk/server/streamableHttp.js";
 import { createServer, VERSION } from "./server.js";
+import { LINKS, banner, bannerOn, versionLine } from "./brand.js";
 
 const args = process.argv.slice(2);
 const flag = (n: string) => args.includes(n);
@@ -11,7 +12,16 @@ const opt = (n: string, d: string) => {
   return i >= 0 && args[i + 1] ? args[i + 1]! : d;
 };
 
+if (flag("--version") || flag("-v")) {
+  const b = banner(bannerOn(process.stdout, process.env), VERSION);
+  if (b) console.log(b);
+  console.log(versionLine(VERSION));
+  process.exit(0);
+}
 if (flag("--help") || flag("-h")) {
+  // help goes to stderr: stdout is the protocol channel of this command
+  const b = banner(bannerOn(process.stderr, process.env), VERSION);
+  if (b) console.error(b);
   console.error(`Zayden MCP (gully-mcp ${VERSION}): read-only MCP server for the Gully ecosystem
 
   gully-mcp                      stdio transport (Claude Desktop, Claude Code, Cursor, VS Code)
@@ -24,7 +34,13 @@ GULLY_MCP_HTTP_TOKEN (require "Authorization: Bearer <token>" on /mcp), GULLY_MC
 ZAYDEN_API_URL (default https://api.askzayden.xyz). GULLY_MCP_ZAYDEN_EXPLAIN=on lists zayden_explain (not open yet).
 Prototypes, OFF by default: GULLY_MCP_X402=on (+ GULLY_MCP_X402_PAY_URL, GULLY_MCP_X402_RESOURCE, GULLY_MCP_X402_API_KEY:
 pay-per-call router quotes, receipt in the X-Payment-Receipt header); GULLY_MCP_ORDER_MODEL=on (+ _URL, _KEY, _NAME:
-model help for plain-language orders, always checked against the user's words).`);
+model help for plain-language orders, always checked against the user's words).
+
+  gully-mcp --version            prints the version and the docs address
+
+Links
+  site  ${LINKS.site}
+  docs  ${LINKS.docs}`);
   process.exit(0);
 }
 
