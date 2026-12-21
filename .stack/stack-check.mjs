@@ -14,7 +14,8 @@
 //        in the file equals the registry address book for that chain (records in gully-ops); complete = no contract missing either
 //   { "type": "hosts", "file": "<path>", "domains": ["gullycore.xyz", ...] }  every https host of those domains is a registry host
 //   { "type": "socials", "file": "<path>", "product": "<id>" }       the file links every registry social of the product (default
-//        this repo's product) and links no other account of that product on the same social sites (e.g. an old X handle)
+//        this repo's product) and links no other account of that product on the same social sites (e.g. an old X handle),
+//        nor any account the registry lists in the product's notSocials (e.g. Zayden and x.com/Gully_Labs)
 //   RouterHouse surfaces (2026-12-10), against snapshot.routerhouse (the feature manifest generated from the live API by
 //   gully-ops stack/routerhouse/gen-manifest.mjs). `paths` = files or folders (text files, read recursively):
 //   { "type": "rh-openapi", "file": "<json>" }                       the copy of openapi.json == the live API's (canonical hash)
@@ -170,6 +171,12 @@ export function run({ root, snapshot, checks, selfBytes, now = new Date() }) {
         const known = new Set(want.map((s) => norm(s.href)));
         const re = new RegExp(`https://(?:www\.)?(?:${sites.map((h) => h.replace(/\./g, '\.')).join('|')})/[A-Za-z0-9_.]+/?`, 'g');
         const other = [...new Set([...txt.matchAll(re)].map((m) => m[0]))].filter((u) => !known.has(norm(u)) && u.toLowerCase().includes(pid.toLowerCase()));
+        // accounts the registry marks as NOT this product's (notSocials, 2026-12-21: Zayden's X is x.com/askzayden, never @Gully_Labs)
+        const low = txt.toLowerCase();
+        for (const [k, list] of Object.entries(prod?.notSocials || {})) if (k !== '$comment') for (const u of list) {
+          const bare = norm(u).replace(/^https:\/\/(www\.)?/, '');
+          if (new RegExp(`${bare.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9_])`).test(low)) other.push(u);
+        }
         if (!missing.length && !other.length) pass(`${label}: ${want.length} ${pid} social(s) = registry`);
         else fail(`${label}: ${missing.length ? `missing ${missing.join(',')} ` : ''}${other.length ? `not the registry's ${pid} account: ${other.join(', ')}` : ''}`.trim());
       } else if (c.type.startsWith('rh-')) {
